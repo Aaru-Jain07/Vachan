@@ -1,0 +1,4 @@
+- three.js r188, MIT (web/vendor/LICENSE-three.txt)
+- PDF.js, Apache 2.0 (web/vendor/LICENSE-pdfjs.txt)
+- Tiro Devanagari Marathi and Mukta, SIL Open Font License 1.1 (web/fonts/OFL.txt)
+- Facts from published agreements, court orders and state directions are given in our own words with a link to each paper (vachan/papers.py)

@@ -1,0 +1,286 @@
+// key|English|हिन्दी|मराठी
+const R = `
+home|Home|होम|मुख्य
+feat|What it does|क्या करता है|काय करते
+cases|Real cases|असली मामले|खरी प्रकरणे
+faq|Questions|सवाल|प्रश्न
+open|Open my building|मेरी बिल्डिंग खोलें|माझी इमारत उघडा
+try|Try it with a real agreement|असली करारनामे के साथ आज़माएँ|खऱ्या करारासह करून पाहा
+back|Back|पीछे|मागे
+next|Next|आगे|पुढे
+save|Save|सहेजें|जतन करा
+cancel|Cancel|रद्द करें|रद्द करा
+edit|Change|बदलें|बदला
+add|Add|जोड़ें|जोडा
+fam|Family|परिवार|कुटुंब
+com|Committee|कमेटी|कमिटी
+bld|Builder|बिल्डर|बिल्डर
+s_choose|Choose|चुनना|निवड
+s_sign|Sign|करार|करार
+s_move|Move out|घर छोड़ना|घर सोडणे
+s_rent|Rent|किराया|भाडे
+s_build|Build|निर्माण|बांधकाम
+s_keys|Keys|चाबी|चावी
+s_file|File|फ़ाइल|फाइल
+w_ok|All received|सब मिला|सर्व मिळाले
+w_ask|Not marked yet|अभी दर्ज नहीं|अजून नोंद नाही
+w_said|Builder says paid|बिल्डर कहता है दे दिया|बिल्डर म्हणतो दिले
+w_red|Did not come|नहीं आया|आले नाही
+w_wait|Nothing due yet|अभी कुछ देय नहीं|अजून काही देय नाही
+rent|Monthly rent|महीने का किराया|दरमहा भाडे
+shifting|Shifting money|सामान ले जाने का पैसा|सामान हलवण्याचे पैसे
+brokerage|Brokerage|दलाली|दलाली
+deposit|Deposit for the rented home|किराये के घर का डिपॉज़िट|भाड्याच्या घराची अनामत
+hardship|Hardship money|तकलीफ़ का मुआवज़ा|त्रासाची भरपाई
+corpus|Corpus|कॉर्पस फंड|कॉर्पस फंड
+guarantee|Bank guarantee|बैंक गारंटी|बँक हमी
+months|Time to finish|काम पूरा होने का समय|काम पूर्ण होण्याची मुदत
+grace|Extra time allowed|अतिरिक्त समय|वाढीव मुदत
+penalty|Penalty for delay|देरी का जुर्माना|विलंबाचा दंड
+interest|Interest on late payment|देर से पैसे पर ब्याज|उशिरा पैशांवरील व्याज
+area|New flat size|नए घर का साइज़|नव्या घराचे क्षेत्रफळ
+short|Payment for missing area|कम जगह का पैसा|कमी जागेचे पैसे
+defect|Free repair after keys|चाबी के बाद मुफ़्त मरम्मत|चावीनंतर मोफत दुरुस्ती
+parking|Parking|पार्किंग|पार्किंग
+up|Yearly rent increase|किराये में बढ़ोतरी|भाड्यात वाढ
+u_mon|a month|महीना|दरमहा
+u_sqft|per sq ft|प्रति वर्ग फुट|प्रति चौ. फूट
+u_soc|to the society|सोसाइटी को|सोसायटीला
+u_rent|months of rent|महीने का किराया|महिन्यांचे भाडे
+u_m|months|महीने|महिने
+u_y|years|साल|वर्षे
+u_y1|year|साल|वर्ष
+u_more|more than now|अभी से ज़्यादा|आत्तापेक्षा जास्त
+u_sf|sq ft|वर्ग फुट|चौ. फूट
+u_yr|a year|साल का|वर्षाला
+upv|then +{p}% every {n} months|फिर हर {n} महीने +{p}%|नंतर दर {n} महिन्यांनी +{p}%
+clause|Clause {c}|धारा {c}|कलम {c}
+r_h|Your money|आपका पैसा|तुमचे पैसे
+r_left|not marked as received|मिला दर्ज नहीं|मिळाल्याची नोंद नाही
+r_none|Everything due so far is marked as received.|अब तक जो देय था, सब मिला दर्ज है।|आतापर्यंत देय असलेले सर्व मिळाल्याची नोंद आहे.
+r_got|It came|मिल गया|मिळाले
+r_no|Did not come|नहीं आया|आले नाही
+r_part|Only part came|कुछ ही आया|थोडेच आले
+r_undo|Undo|वापस लें|मागे घ्या
+r_many|All {n} came up to today: {a}|आज तक के सभी {n} आ गए: {a}|आजपर्यंतचे सर्व {n} आले: {a}
+r_next|Next: {a} on {d}|अगला: {a}, {d}|पुढील: {a}, {d}
+r_days|{n} days late|{n} दिन की देरी|{n} दिवस उशीर
+r_int|Interest so far|अब तक का ब्याज|आतापर्यंतचे व्याज
+r_due|Due {d}|देय {d}|देय {d}
+r_nod|Add the date you left your home, and the dues will appear here.|घर छोड़ने की तारीख़ डालिए, फिर बाकी पैसा यहाँ दिखेगा।|घर सोडल्याची तारीख भरा, मग येणे रक्कम इथे दिसेल.
+r_real|What rent do you really pay now?|अभी आप असल में कितना किराया देते हैं?|तुम्ही सध्या प्रत्यक्षात किती भाडे देता?
+r_realp|Only you and the committee see this.|यह सिर्फ़ आप और कमेटी देखते हैं।|हे फक्त तुम्हाला आणि कमिटीला दिसते.
+r_gap|You add {a} from your own pocket every month.|आप हर महीने {a} अपनी जेब से देते हैं।|तुम्ही दरमहा {a} स्वतःच्या खिशातून देता.
+r_paid|I paid this|मैंने दे दिया|मी दिले
+r_ref|Bank reference number|बैंक का रेफ़रेंस नंबर|बँक संदर्भ क्रमांक
+r_ref2|Ref {r}|रेफ़ {r}|संदर्भ {r}
+r_all|All flats|सभी घर|सर्व घरे
+r_pick|Tap a window to open that flat.|घर खोलने के लिए खिड़की दबाइए।|घर उघडण्यासाठी खिडकीवर टॅप करा.
+r_flat|Flat {n}|घर {n}|घर {n}
+r_tleft|Not marked, whole building|पूरी बिल्डिंग, दर्ज नहीं|संपूर्ण इमारत, नोंद नाही
+r_tno|Families say it did not come|परिवार कहते हैं नहीं आया|कुटुंबे म्हणतात आले नाही
+r_tcame|Received|मिला|मिळाले
+rec|Builder's record|बिल्डर का रिकॉर्ड|बिल्डरची नोंद
+rec_l|{on} on time, {late} late, {no} did not come, {open} not marked|{on} समय पर, {late} देर से, {no} नहीं आए, {open} दर्ज नहीं|{on} वेळेवर, {late} उशिरा, {no} आले नाहीत, {open} नोंद नाही
+g_h|Read the agreement|करारनामा पढ़वाएँ|करार वाचून घ्या
+g_p|Add the PDF or paste the text. Vachan finds what the builder promised and shows the exact words. Nothing counts until you say it is right.|PDF डालिए या टेक्स्ट चिपकाइए। वचन बिल्डर के वादे ढूँढकर वही शब्द दिखाता है। जब तक आप सही न कहें, कुछ नहीं गिना जाता।|PDF टाका किंवा मजकूर चिकटवा. वचन बिल्डरची वचने शोधून तेच शब्द दाखवते. तुम्ही बरोबर म्हणेपर्यंत काहीही मोजले जात नाही.
+g_pdf|Choose the PDF|PDF चुनें|PDF निवडा
+g_paste|Paste the text here|टेक्स्ट यहाँ चिपकाएँ|मजकूर इथे चिकटवा
+g_read|Read it|पढ़ें|वाचा
+g_busy|Reading page {a} of {b}|पेज {a} / {b} पढ़ रहे हैं|पान {a} / {b} वाचत आहे
+g_find|Finding the promises|वादे ढूँढ रहे हैं|वचने शोधत आहे
+g_found|{n} promises found. Check each one.|{n} वादे मिले। हर एक जाँचिए।|{n} वचने सापडली. प्रत्येक तपासा.
+g_nof|No promise with a figure was found. Is this the development agreement?|रकम वाला कोई वादा नहीं मिला। क्या यह डेवलपमेंट एग्रीमेंट है?|रक्कम असलेले वचन सापडले नाही. हा डेव्हलपमेंट करार आहे का?
+g_ok|This is right|यह सही है|हे बरोबर आहे
+g_okall|All of these are right|ये सब सही हैं|हे सर्व बरोबर आहे
+g_wait|Waiting for the committee to check|कमेटी की जाँच बाकी|कमिटीची तपासणी बाकी
+g_note|The figure says {f} but the words say "{w}". Get this corrected in writing.|अंकों में {f} है पर शब्दों में "{w}"। इसे लिखित में ठीक करवाइए।|अंकात {f} आहे पण अक्षरात "{w}" आहे. हे लेखी दुरुस्त करून घ्या.
+g_other|Another reading says {v}. Pick the right one.|दूसरी बार पढ़ने पर {v} आया। सही वाला चुनिए।|दुसऱ्या वाचनात {v} आले. बरोबर ते निवडा.
+g_use|Use this|यह लें|हे घ्या
+g_hand|Add a promise by hand|वादा खुद लिखें|वचन स्वतः लिहा
+g_drop|Remove|हटाएँ|काढा
+m_h|What is missing|क्या छूटा है|काय राहिले आहे
+m_ok|Nothing important is missing.|कोई ज़रूरी बात नहीं छूटी।|महत्त्वाचे काही राहिलेले नाही.
+m_miss|Not in the agreement|करारनामे में नहीं|करारात नाही
+m_weak|Look at this again|इसे फिर देखिए|हे पुन्हा पाहा
+m_have|Covered|मौजूद|आहे
+m_ex|{p} has it: {v}|{p} में है: {v}|{p} मध्ये आहे: {v}
+m_copy|Copy the sentence to ask|पूछने वाला वाक्य कॉपी करें|विचारण्याचे वाक्य कॉपी करा
+m_copied|Copied|कॉपी हो गया|कॉपी झाले
+m_rule|State directions 2019, point {r}|सरकारी निर्देश 2019, बिंदु {r}|शासन निर्देश 2019, मुद्दा {r}
+y_rent|Without a figure, every month becomes a new argument.|रकम न हो तो हर महीने नया झगड़ा।|रक्कम नसेल तर दर महिन्याला नवा वाद.
+y_guarantee|This is the only money the society can reach by itself if the builder stops.|बिल्डर रुक जाए तो सोसाइटी अपने आप सिर्फ़ यही पैसा ले सकती है।|बिल्डर थांबला तर सोसायटी स्वतः फक्त हेच पैसे घेऊ शकते.
+y_guaranteethin|It covers only {n} months of rent for everyone.|यह सबका सिर्फ़ {n} महीने का किराया चलाएगी।|ही सर्वांचे फक्त {n} महिन्यांचे भाडे भागवेल.
+y_months|Without a last date, no one can say the work is late.|आख़िरी तारीख़ न हो तो देरी साबित नहीं होती।|शेवटची तारीख नसेल तर उशीर सिद्ध होत नाही.
+y_monthslong|The 2019 directions say 2 years, or 3 in special cases.|2019 के निर्देश 2 साल कहते हैं, ख़ास मामलों में 3।|2019 चे निर्देश 2 वर्षे म्हणतात, विशेष बाबतीत 3.
+y_penalty|A delay that costs nothing can go on for years.|जिस देरी का कोई दाम नहीं, वह सालों चलती है।|ज्या विलंबाची किंमत नाही, तो वर्षानुवर्षे चालतो.
+y_area|You must be able to measure the new flat against a number.|नया घर नापकर मिलाने के लिए लिखा हुआ नंबर चाहिए।|नवे घर मोजून ताडण्यासाठी लिहिलेला आकडा हवा.
+y_up|Rents around you will rise even if yours does not.|आपका किराया न बढ़े, पर आसपास का बढ़ेगा।|तुमचे भाडे वाढले नाही तरी आजूबाजूचे वाढेल.
+y_interest|Late rent then costs the builder something.|तब देर से किराया देना बिल्डर को महँगा पड़ेगा।|मग उशिरा भाडे देणे बिल्डरला महाग पडेल.
+y_corpus|It helps pay the higher maintenance of a taller building.|ऊँची बिल्डिंग का ज़्यादा मेंटेनेंस इससे निकलता है।|उंच इमारतीचा जास्त देखभाल खर्च यातून निघतो.
+y_shifting|You will move twice.|आपको दो बार सामान ले जाना होगा।|तुम्हाला दोनदा सामान हलवावे लागेल.
+y_brokerage|You may need a new rented home every 11 months.|हर 11 महीने में नया किराये का घर लग सकता है।|दर 11 महिन्यांनी नवे भाड्याचे घर लागू शकते.
+y_grace|Extra time should have an end too.|अतिरिक्त समय की भी हद होनी चाहिए।|वाढीव मुदतीलाही मर्यादा हवी.
+y_short|If the flat comes out smaller, this says what you get.|घर छोटा निकले तो क्या मिलेगा, यह बताता है।|घर लहान निघाले तर काय मिळेल हे सांगते.
+y_defect|Leaks usually show after the first monsoon.|लीकेज अक्सर पहली बारिश के बाद दिखता है।|गळती सहसा पहिल्या पावसानंतर दिसते.
+y_parking|Say how many, and whether it is open, stilt or stack.|कितनी, और खुली, स्टिल्ट या स्टैक, यह लिखवाइए।|किती, आणि उघडी, स्टिल्ट की स्टॅक, हे लिहून घ्या.
+y_words|The figure and the words do not match.|अंक और शब्द मेल नहीं खाते।|अंक आणि अक्षरे जुळत नाहीत.
+law|The Bombay High Court has said the 20% bank guarantee is recommended, not compulsory. So it must be written in your agreement.|बॉम्बे हाई कोर्ट ने कहा है कि 20% बैंक गारंटी की सलाह है, मजबूरी नहीं। इसलिए इसे अपने करारनामे में लिखवाइए।|मुंबई उच्च न्यायालयाने म्हटले आहे की 20% बँक हमी ही शिफारस आहे, सक्ती नाही. म्हणून ती तुमच्या करारात लिहून घ्या.
+c_meet|The meeting that chooses the builder|बिल्डर चुनने वाली मीटिंग|बिल्डर निवडणारी सभा
+c_meetp|For {n} members: {q} must attend, and {y} must say yes.|{n} सदस्यों में: {q} का आना और {y} की हाँ ज़रूरी।|{n} सभासदांपैकी: {q} हजर आणि {y} जणांचा होकार हवा.
+c_came|Members who came|कितने सदस्य आए|किती सभासद आले
+c_yes|Members who said yes|कितनों ने हाँ कहा|किती जणांनी होकार दिला
+c_good|Enough|काफ़ी है|पुरेसे
+c_bad|Not enough|काफ़ी नहीं|अपुरे
+c_date|Meeting date|मीटिंग की तारीख़|सभेची तारीख
+c_notice|Send the notice by {d} (14 days before). Record the meeting on video.|नोटिस {d} तक भेजिए (14 दिन पहले)। मीटिंग का वीडियो बनाइए।|सूचना {d} पर्यंत पाठवा (14 दिवस आधी). सभेचे चित्रीकरण करा.
+c_off|Compare offers|ऑफ़र मिलाइए|ऑफरची तुलना
+c_offp|What an average flat gets over the builder's own promised time. Start with real published agreements, then add yours.|बिल्डर के अपने समय में एक औसत घर को क्या मिलेगा। असली छपे करारनामों से शुरू कीजिए, फिर अपने जोड़िए।|बिल्डरच्या स्वतःच्या मुदतीत सरासरी घराला काय मिळेल. खऱ्या प्रकाशित करारांपासून सुरू करा, मग तुमच्या जोडा.
+c_addoff|Add an offer|ऑफ़र जोड़ें|ऑफर जोडा
+c_name|Builder's name|बिल्डर का नाम|बिल्डरचे नाव
+c_cash|Money per flat|हर घर को पैसा|प्रत्येक घराला पैसे
+c_cover|Guarantee covers|गारंटी चलेगी|हमी पुरेल
+c_time|Time|समय|मुदत
+c_unk|flats not stated in the paper|काग़ज़ में घरों की संख्या नहीं|कागदात घरांची संख्या नाही
+c_nog|No guarantee|गारंटी नहीं|हमी नाही
+c_cash2|More money on paper means little if the guarantee is thin.|गारंटी कम हो तो काग़ज़ पर ज़्यादा पैसे का मतलब नहीं।|हमी कमी असेल तर कागदावरच्या जास्त पैशांना अर्थ नाही.
+v_h|Before anyone leaves home|घर छोड़ने से पहले|घर सोडण्याआधी
+v_p|Do not hand over the keys until all six are done.|जब तक छहों पूरे न हों, चाबी मत दीजिए।|सहाही पूर्ण होईपर्यंत चावी देऊ नका.
+k_registered|Agreement is registered|करारनामा रजिस्टर हुआ|करार नोंदणीकृत झाला
+k_guarantee|Bank guarantee is with the society|बैंक गारंटी सोसाइटी के पास है|बँक हमी सोसायटीकडे आहे
+k_cc|Commencement certificate has come|कमेंसमेंट सर्टिफ़िकेट आ गया|कमेन्समेंट सर्टिफिकेट आले
+k_cheques|Rent cheques are in every family's hands|किराये के चेक हर परिवार के पास हैं|भाड्याचे धनादेश प्रत्येक कुटुंबाकडे आहेत
+k_paaa|Every member has a registered agreement for the new flat|हर सदस्य के नए घर का रजिस्टर्ड करार है|प्रत्येक सभासदाचा नव्या घराचा नोंदणीकृत करार आहे
+k_photos|Photos and measured size of the old flat are saved|पुराने घर के फ़ोटो और नाप रखे हैं|जुन्या घराचे फोटो आणि माप जतन केले
+v_go|All done. Families can move.|सब पूरा। परिवार जा सकते हैं।|सर्व पूर्ण. कुटुंबे जाऊ शकतात.
+v_stop|{n} still open|{n} बाकी|{n} बाकी
+v_why|In the Mulund case, families left in January 2020. The first permission to build came a year later.|मुलुंड के मामले में परिवार जनवरी 2020 में निकले। बनाने की पहली इजाज़त एक साल बाद आई।|मुलुंड प्रकरणात कुटुंबे जानेवारी 2020 मध्ये निघाली. बांधकामाची पहिली परवानगी वर्षभराने आली.
+d_h|Important dates|ज़रूरी तारीख़ें|महत्त्वाच्या तारखा
+d_agreed|Agreement signed|करारनामा हुआ|करार झाला
+d_cc|Commencement certificate|कमेंसमेंट सर्टिफ़िकेट|कमेन्समेंट सर्टिफिकेट
+d_handover|Families left their homes|परिवारों ने घर छोड़ा|कुटुंबांनी घर सोडले
+d_keys|New keys given|नई चाबी मिली|नवी चावी मिळाली
+b_h|Promised and real|वादा और सच|वचन आणि वास्तव
+b_end|Promised by|वादा|वचन
+b_hard|With extra time|अतिरिक्त समय के साथ|वाढीव मुदतीसह
+b_late|{n} months late|{n} महीने देर|{n} महिने उशीर
+b_left|{n} days left|{n} दिन बाकी|{n} दिवस बाकी
+b_fine|Penalty so far|अब तक का जुर्माना|आतापर्यंतचा दंड
+b_nofine|No penalty is written|कोई जुर्माना नहीं लिखा|दंड लिहिलेला नाही
+b_nod|Add the time to finish and its start date to see this.|यह देखने के लिए समय और शुरू की तारीख़ डालिए।|हे पाहण्यासाठी मुदत आणि सुरुवातीची तारीख भरा.
+b_st|Work stages|काम के पड़ाव|कामाचे टप्पे
+g_demolish|Old building down|पुरानी बिल्डिंग गिरी|जुनी इमारत पाडली
+g_permit|Permission to build|बनाने की इजाज़त|बांधकाम परवानगी
+g_plinth|Base ready|नींव तैयार|पाया तयार
+g_half|Half the floors|आधी मंज़िलें|अर्धे मजले
+g_frame|Full frame|पूरा ढाँचा|पूर्ण सांगाडा
+g_inside|Inside work|अंदर का काम|आतील काम
+g_oc|Occupancy certificate|ऑक्युपेंसी सर्टिफ़िकेट|भोगवटा प्रमाणपत्र
+b_both|Builder: {b}. Society: {c}.|बिल्डर: {b}। सोसाइटी: {c}।|बिल्डर: {b}. सोसायटी: {c}.
+b_no|not said|नहीं बताया|सांगितले नाही
+b_done|Mark done|पूरा दर्ज करें|पूर्ण नोंदवा
+ph_h|Site photos|साइट के फ़ोटो|साइटचे फोटो
+ph_p|Take one from the same spot every month. The date and a fingerprint are kept, so no one can swap it later.|हर महीने उसी जगह से एक लीजिए। तारीख़ और छाप रखी जाती है, ताकि बाद में कोई बदल न सके।|दर महिन्याला त्याच जागेवरून एक घ्या. तारीख आणि ठसा जतन होतो, त्यामुळे नंतर कुणी बदलू शकत नाही.
+ph_add|Add a photo|फ़ोटो डालें|फोटो टाका
+ph_none|No photos yet.|अभी कोई फ़ोटो नहीं।|अजून फोटो नाहीत.
+x_h|What if the builder stops?|अगर बिल्डर रुक जाए?|बिल्डर थांबला तर?
+x_g|Bank guarantee|बैंक गारंटी|बँक हमी
+x_m|How long the work stops|काम कितने समय रुके|काम किती काळ थांबेल
+x_r|The guarantee pays everyone's rent for {n} months. After that each family is short by {a}.|गारंटी सबका {n} महीने का किराया देगी। उसके बाद हर परिवार को {a} कम पड़ेगा।|हमी सर्वांचे {n} महिन्यांचे भाडे देईल. त्यानंतर प्रत्येक कुटुंबाला {a} कमी पडतील.
+x_ok|The guarantee covers all {n} months.|गारंटी पूरे {n} महीने चलेगी।|हमी संपूर्ण {n} महिने पुरेल.
+x_need|To be safe for {n} months, ask for {a}.|{n} महीने सुरक्षित रहने के लिए {a} माँगिए।|{n} महिने सुरक्षित राहण्यासाठी {a} मागा.
+x_do|What to do, in this order|क्या करें, इसी क्रम में|काय करावे, याच क्रमाने
+x1|Mark every missed payment here, so the record is complete.|हर छूटा पैसा यहाँ दर्ज कीजिए ताकि रिकॉर्ड पूरा रहे।|प्रत्येक चुकलेली रक्कम इथे नोंदवा, म्हणजे नोंद पूर्ण राहील.
+x2|Send the letter from the File page and keep the receipt.|फ़ाइल पेज से चिट्ठी भेजिए और रसीद रखिए।|फाइल पानावरून पत्र पाठवा आणि पोच ठेवा.
+x3|Call a general meeting. Check the clause on using the guarantee.|आम सभा बुलाइए। गारंटी इस्तेमाल करने की धारा देखिए।|सर्वसाधारण सभा बोलवा. हमी वापरण्याचे कलम पाहा.
+x4|Take the evidence file to a lawyer. Courts have let societies bring in a new builder.|सबूत की फ़ाइल वकील को दीजिए। अदालतों ने सोसाइटी को नया बिल्डर लाने दिया है।|पुराव्याची फाइल वकिलाकडे न्या. न्यायालयांनी सोसायट्यांना नवा बिल्डर आणू दिला आहे.
+q_oc|Ask to see the occupancy certificate before you take the keys.|चाबी लेने से पहले ऑक्युपेंसी सर्टिफ़िकेट माँगिए।|चावी घेण्याआधी भोगवटा प्रमाणपत्र मागा.
+q_ocy|The occupancy certificate is marked.|ऑक्युपेंसी सर्टिफ़िकेट दर्ज है।|भोगवटा प्रमाणपत्राची नोंद आहे.
+q_h|Is the new flat as big as promised?|क्या नया घर वादे जितना बड़ा है?|नवे घर वचनाइतके मोठे आहे का?
+q_m|Carpet area you measured (sq ft)|आपका नापा कारपेट एरिया (वर्ग फुट)|तुम्ही मोजलेले चटई क्षेत्र (चौ. फूट)
+q_p|Promised {a} sq ft|वादा {a} वर्ग फुट|वचन {a} चौ. फूट
+q_less|{n} sq ft smaller|{n} वर्ग फुट कम|{n} चौ. फूट कमी
+q_pay|At the agreed rate that is {a}.|तय दर से {a} बनता है।|ठरलेल्या दराने {a} होतात.
+q_fine|The size is right.|साइज़ सही है।|क्षेत्रफळ बरोबर आहे.
+q_na|The agreement gives no size to compare with.|मिलाने के लिए करारनामे में साइज़ नहीं है।|ताडण्यासाठी करारात क्षेत्रफळ नाही.
+q_old|Your old flat's area is needed first.|पहले पुराने घर का एरिया चाहिए।|आधी जुन्या घराचे क्षेत्रफळ हवे.
+n_h|Things to fix|ठीक करने की चीज़ें|दुरुस्त करायच्या गोष्टी
+n_ph|Bathroom tap leaks|बाथरूम का नल टपकता है|बाथरूमचा नळ गळतो
+n_none|Nothing reported.|कुछ नहीं बताया गया।|काहीही नोंदवलेले नाही.
+n_open|Open|बाकी|बाकी
+n_said|Builder says fixed|बिल्डर कहता है ठीक हुआ|बिल्डर म्हणतो दुरुस्त झाले
+n_done|Fixed|ठीक हुआ|दुरुस्त
+n_fix|I fixed it|मैंने ठीक किया|मी दुरुस्त केले
+n_yes|Yes, fixed|हाँ, ठीक है|हो, दुरुस्त
+n_not|No, still there|नहीं, अभी भी है|नाही, अजून आहे
+f_h|Evidence file|सबूत की फ़ाइल|पुराव्याची फाइल
+f_p|Every promise, payment, date and photo in one paper, with a fingerprint that shows if anything was changed later.|हर वादा, पैसा, तारीख़ और फ़ोटो एक काग़ज़ में, ऐसी छाप के साथ जो बाद का बदलाव पकड़ ले।|प्रत्येक वचन, रक्कम, तारीख आणि फोटो एका कागदात, नंतर बदल केल्यास दाखवणाऱ्या ठशासह.
+f_open|Open the file|फ़ाइल खोलें|फाइल उघडा
+f_let|Letter to the builder|बिल्डर को चिट्ठी|बिल्डरला पत्र
+f_letp|Written from the figures here. Read it with a lawyer before you send it.|यहाँ के आँकड़ों से लिखी। भेजने से पहले वकील के साथ पढ़िए।|इथल्या आकड्यांवरून लिहिलेले. पाठवण्याआधी वकिलासोबत वाचा.
+f_leto|Open the letter|चिट्ठी खोलें|पत्र उघडा
+f_cal|Add rent dates to my calendar|किराये की तारीख़ें कैलेंडर में डालें|भाड्याच्या तारखा कॅलेंडरमध्ये टाका
+f_links|Links to share|भेजने वाले लिंक|पाठवायच्या लिंक
+f_linksp|Each flat has its own private link. A family sees its own money, not its neighbours'.|हर घर का अपना निजी लिंक है। परिवार सिर्फ़ अपना पैसा देखता है, पड़ोसियों का नहीं।|प्रत्येक घराची स्वतःची खासगी लिंक आहे. कुटुंबाला फक्त स्वतःचे पैसे दिसतात, शेजाऱ्यांचे नाही.
+f_send|Send on WhatsApp|WhatsApp पर भेजें|WhatsApp वर पाठवा
+f_copy|Copy link|लिंक कॉपी करें|लिंक कॉपी करा
+f_pract|Links work in a saved building. This is the practice one.|लिंक सहेजी बिल्डिंग में चलते हैं। यह अभ्यास वाली है।|लिंक जतन केलेल्या इमारतीत चालतात. ही सरावाची आहे.
+f_hist|History|इतिहास|इतिहास
+f_whole|No line has been changed. {n} entries.|कोई लाइन नहीं बदली गई। {n} प्रविष्टियाँ।|एकही ओळ बदललेली नाही. {n} नोंदी.
+f_broke|A line in this history was changed after it was written.|इस इतिहास की कोई लाइन बाद में बदली गई है।|या इतिहासातील ओळ नंतर बदलली आहे.
+t_h|Messages|संदेश|संदेश
+t_ph|Write a message|संदेश लिखें|संदेश लिहा
+t_c|To the committee|कमेटी को|कमिटीला
+t_all|To everyone|सबको|सर्वांना
+t_b|To the builder|बिल्डर को|बिल्डरला
+t_send|Send|भेजें|पाठवा
+a_h|Ask Vachan|वचन से पूछें|वचनला विचारा
+a_ph|How much is still due to me?|मेरा कितना पैसा बाकी है?|माझे किती पैसे बाकी आहेत?
+a_1|How much is still due?|कितना पैसा बाकी है?|किती पैसे बाकी आहेत?
+a_2|When will the new building be ready?|नई बिल्डिंग कब बनेगी?|नवीन इमारत कधी पूर्ण होईल?
+a_3|What if the builder stops?|अगर बिल्डर रुक जाए तो?|बिल्डर थांबला तर?
+a_mic|Speak|बोलिए|बोला
+a_hear|Listening|सुन रहा हूँ|ऐकत आहे
+a_say|Read aloud|पढ़कर सुनाएँ|वाचून दाखवा
+a_ai|Written by AI from the promises above. Check the clause.|ऊपर के वादों से AI ने लिखा। धारा देख लीजिए।|वरील वचनांवरून AI ने लिहिले. कलम पाहून घ्या.
+st_h|Open your building|अपनी बिल्डिंग खोलिए|तुमची इमारत उघडा
+st_1|Practise with a real agreement|असली करारनामे के साथ अभ्यास|खऱ्या करारासह सराव
+st_1p|The promises come from a published agreement. No payments are filled in, because nobody's real payments are ours to show. You mark them and watch the windows.|वादे एक छपे करारनामे से हैं। कोई पैसा भरा नहीं है, क्योंकि किसी के असली पैसे दिखाना हमारा काम नहीं। आप दर्ज कीजिए और खिड़कियाँ देखिए।|वचने प्रकाशित करारातील आहेत. पैसे भरलेले नाहीत, कारण कुणाचे खरे व्यवहार दाखवणे आमचे काम नाही. तुम्ही नोंदवा आणि खिडक्या पाहा.
+st_2|Start our own building|अपनी बिल्डिंग शुरू करें|आपली इमारत सुरू करा
+st_2p|For the committee. Families and the builder get their own links.|कमेटी के लिए। परिवारों और बिल्डर को अपने लिंक मिलते हैं।|कमिटीसाठी. कुटुंबांना आणि बिल्डरला स्वतःच्या लिंक मिळतात.
+st_3|I have a link|मेरे पास लिंक है|माझ्याकडे लिंक आहे
+st_name|Building or society name|बिल्डिंग या सोसाइटी का नाम|इमारत किंवा सोसायटीचे नाव
+st_place|Area|इलाक़ा|परिसर
+st_fl|Floors|मंज़िलें|मजले
+st_per|Homes on each floor|हर मंज़िल पर घर|प्रत्येक मजल्यावर घरे
+st_sq|Usual carpet area now (sq ft)|अभी का आम कारपेट एरिया (वर्ग फुट)|सध्याचे साधारण चटई क्षेत्र (चौ. फूट)
+st_left|When did families leave?|परिवार कब निकले?|कुटुंबे कधी निघाली?
+st_not|Not yet|अभी नहीं|अजून नाही
+st_go|Make the building|बिल्डिंग बनाएँ|इमारत तयार करा
+st_mine|Your buildings on this device|इस डिवाइस पर आपकी बिल्डिंगें|या उपकरणावरील तुमच्या इमारती
+st_paper|Which agreement?|कौन सा करारनामा?|कोणता करार?
+p_banner|Practice building. Promises are from the published agreement of {n}. Payments are only what you enter.|अभ्यास की बिल्डिंग। वादे {n} के छपे करारनामे से। पैसे सिर्फ़ वही जो आप डालें।|सरावाची इमारत. वचने {n} च्या प्रकाशित करारातील. पैसे फक्त तुम्ही भराल तेच.
+p_src|See the published paper|छपा काग़ज़ देखें|प्रकाशित कागद पाहा
+p_you|You are looking as|आप इस रूप में देख रहे हैं|तुम्ही या भूमिकेत पाहत आहात
+off|You are offline. Nothing was changed.|आप ऑफ़लाइन हैं। कुछ नहीं बदला।|तुम्ही ऑफलाइन आहात. काहीही बदलले नाही.
+from_cc|from the commencement certificate|कमेंसमेंट सर्टिफ़िकेट से|कमेन्समेंट सर्टिफिकेटपासून
+from_ho|from leaving home|घर छोड़ने से|घर सोडल्यापासून
+only_c|The committee fills this in.|यह कमेटी भरती है।|हे कमिटी भरते.
+adv|Vachan keeps records and does sums. It is not a lawyer.|वचन रिकॉर्ड रखता है और हिसाब करता है। यह वकील नहीं है।|वचन नोंदी ठेवते आणि हिशोब करते. ते वकील नाही.
+`;
+export const W = {}; for (const l of R.trim().split('\n')) { const [k, ...v] = l.split('|'); if (W[k] || v.length !== 3) throw Error('words: ' + k); W[k] = v; }
+export const LANGS = [['en', 'English'], ['hi', 'हिन्दी'], ['mr', 'मराठी']];
+const get = () => { try { return localStorage.getItem('vachan-lang'); } catch { return null; } };
+export let lang = LANGS.some(l => l[0] === get()) ? get() : 'en';
+export const setLang = l => { lang = l; try { localStorage.setItem('vachan-lang', l); } catch { /* private window */ } document.documentElement.lang = l; };
+export const t = (k, o = {}) => (W[k]?.[LANGS.findIndex(l => l[0] === lang)] ?? k).replace(/\{(\w+)\}/g, (_, x) => o[x] ?? '');
+export const inr = n => '₹' + Math.round(n).toLocaleString('en-IN');
+export const dt = (s, o) => s ? new Date(s + 'T00:00').toLocaleDateString({ en: 'en-IN', hi: 'hi-IN', mr: 'mr-IN' }[lang], { day: 'numeric', month: 'short', year: 'numeric', numberingSystem: 'latn', ...o }) : '';
+export const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+/** A promise in words: ₹12,000 a month, then +10% every 12 months */
+export function worth(k, v) {
+  const n = x => (+x).toLocaleString('en-IN'); if (!v) return '';
+  if (k === 'months') return `${n(v.amt)} ${t('u_m')} ${t(v.from === 'cc' ? 'from_cc' : 'from_ho')}`; if (k === 'grace') return `${n(v.amt)} ${t('u_m')}`; if (k === 'defect') return `${n(v.amt)} ${t(v.amt === 1 ? 'u_y1' : 'u_y')}`; if (k === 'interest') return `${n(v.amt)}% ${t('u_yr')}`; if (k === 'parking') return n(v.amt);
+  if (k === 'up') return t('upv', { p: v.up.join('%, +'), n: v.every || 12 }); if (k === 'area') return v.unit === 'pct' ? `${n(v.amt)}% ${t('u_more')}` : `${n(v.amt)} ${t('u_sf')}`; if (k === 'penalty') return `${inr(v.amt)} ${t('u_mon')}`; if (k === 'short') return `${inr(v.amt)} ${t('u_sqft')}`; if (v.unit === 'months') return `${n(v.amt)} ${t('u_rent')}`;
+  const one = v.kinds ? Object.entries(v.kinds).map(([a, b]) => `${a}: ${inr(b)}`).join(', ') : (v.amt % 1 ? '₹' + v.amt : inr(v.amt)); return one + (v.unit === 'sqft' ? ' ' + t('u_sqft') : v.unit === 'society' ? ' ' + t('u_soc') : '') + (k === 'rent' ? ' ' + t('u_mon') + (v.up?.length ? ', ' + worth('up', v) : '') : '');
+}

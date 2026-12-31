@@ -1,0 +1,1 @@
+{"type":"module","private":true,"name":"vachan","scripts":{"start":"python3 dev_server.py","test":"python3 -m unittest discover -s tests -v && node tests/words.mjs"}}
