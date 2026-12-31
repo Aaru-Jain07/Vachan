@@ -7,7 +7,7 @@ const read = (L, s) => s.find((e, i) => i >= s.from && e.do === 'terms' && Objec
 const TOURS = {
   // the whole loop, in the order real life goes. 'at' is what to press, lit up on the screen
   w: [
-    { id: 'w1', role: 'c', tab: 'sign', fill: true, at: '[data-tfill],[data-paste]', done: read },
+    { id: 'w1', role: 'c', tab: 'sign', fill: true, at: '[data-paste]', done: read },
     { id: 'w2', role: 'c', tab: 'sign', at: '[data-okay]', done: checked },
     { id: 'w3', role: 'c', tab: 'move', at: '.checks', done: (L, s) => s.find((e, i) => i >= s.from && e.do === 'ready' && e.d.on) },
     { id: 'w4', role: 'f', tab: 'rent', at: '[data-do=got],[data-do=no]', done: (L, s) => s.find((e, i) => i >= s.from && e.by === 'f' && (e.do === 'got' || e.do === 'no' || e.do === 'many')) },
@@ -72,7 +72,7 @@ document.addEventListener('click', e => {
   if ('tshut' in d) { mem.set('shut', true); return paint(); }
   if ('topen' in d) { mem.set('shut', false); return paint(); }
   if ('tsmall' in d) { small = !small; return paint(); }
-  if ('tfill' in d) { const box = document.querySelector('[data-paste]'); if (!box || !X.paper?.words) return; box.value = X.paper.words; box.focus(); box.scrollIntoView({ block: 'center' }); }
+  if ('tfill' in d) { const box = document.querySelector('[data-paste]'); if (!box || !X.paper?.words) return; box.value = X.paper.words; box.scrollIntoView({ block: 'center' }); document.querySelectorAll('.here').forEach(e => e.classList.remove('here')); document.querySelector('[data-read]')?.classList.add('here'); document.querySelector('[data-read]')?.focus({ preventScroll: true }); }
 });
 /** Opened from a link like /app#try?tour=c */
 export function want(k) { if (TOURS[k]) mem.set('want', k); }
