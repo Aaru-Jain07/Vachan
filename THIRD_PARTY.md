@@ -2,3 +2,8 @@
 - PDF.js, Apache 2.0 (web/vendor/LICENSE-pdfjs.txt)
 - Tiro Devanagari Marathi and Mukta, SIL Open Font License 1.1 (web/fonts/OFL.txt)
 - Facts from published agreements, court orders and state directions are given in our own words with a link to each paper (vachan/papers.py)
+- GLTFLoader from three.js, MIT (web/vendor/gltf.js)
+- Scanned wall, slab, road, tile, shutter and wood surfaces from Poly Haven, CC0, resized (web/tex)
+- Bark and leaf images from EZ-Tree, MIT, Copyright (c) Daniel Greenheck (web/tex)
+- People and their walking movement from Microsoft Rocketbox, MIT, Copyright (c) 2020 Microsoft, reduced in size (web/models)
+- The tempo, auto, taxi and car are our own models
