@@ -5,7 +5,7 @@ import json
 import re
 import time
 
-from . import ask as asker, real
+from . import ask as asker, real, help
 from . import book, money, papers, reader, talk
 from .book import Bad
 from .store import open_store
@@ -95,6 +95,9 @@ def route(method, p, d, ip):
         return talk.works()
     if method != 'POST' and p[:1] != ['b']:
         raise Bad(404, 'Not found')
+    if p == ['help']:                                                         # general questions, from the 2019 directions and the real cases
+        limit(ip, 'help', 60)
+        return help.answer(d.get('q'), str(d.get('lang') or 'en')[:2], ai(22))
     if p == ['read']:
         limit(ip, 'read', 30)
         t = str(d.get('text') or '')

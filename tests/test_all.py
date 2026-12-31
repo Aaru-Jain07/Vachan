@@ -91,6 +91,30 @@ class Book(unittest.TestCase):
         self.assertNotIn('है', ok(self.do(self.f, q='आमच्या नव्या घराला पार्किंग मिळेल का?', lang='en'))['a']); self.assertIn('₹', ok(self.do(self.f, q='mera kitna paisa baki hai', lang='hi'))['a']); self.assertIn('6.12' if 0 else 'months', ok(self.do(self.c, q='what if builder stops paying?', lang='en'))['a'])
     def test_practice(self):
         r = ok(post('local', {'new': {'name': 'P', 'paper': 'saikrupa', 'flats': [{'no': '1'}], 'dates': {'handover': '2026-01-01'}}})); r = ok(post('local', {'book': r['book'], 'role': 'f', 'flat': r['book']['flats'][0]['id'], 'cmd': {'do': 'got', 'k': 'rent', 'm': 0}})); self.assertEqual(r['view']['total']['came'], 12000)
+    def test_family_and_builder_desks(self):
+        F, f0 = self.v['flats'], self.v['flats'][0]['id']
+        self.assertEqual(self.do(self.b, do='saidall', k='rent', m=0)[0], 400)                 # needs a bank reference
+        ok(self.do(self.b, do='saidall', k='rent', m=0, ref='UTR9'))
+        v = ok(app.handle('GET', '/api/b/' + self.c, b''))['view']
+        self.assertTrue(all(next(r for r in f['rows'] if r['k'] == 'rent' and r['m'] == 0)['s'] == 'said' for f in v['flats']))
+        self.assertEqual(self.do(self.f, do='saidall', k='rent', m=0, ref='X')[0], 403)
+        ok(self.do(self.f, do='doc', k='paaa', on=True)); self.assertEqual(self.do(self.f, do='doc', k='nope', on=True)[0], 400)
+        v = ok(app.handle('GET', '/api/b/' + self.f, b''))['view']; self.assertTrue(v['flats'][0]['docs']['paaa']); self.assertNotIn('docs', v['flats'][1])
+        ok(self.do(self.f, do='issue', kind='rent', text='November rent not in my account'))
+        iid = ok(app.handle('GET', '/api/b/' + self.b, b''))['view']['issues'][0]['id']
+        self.assertEqual(ok(app.handle('GET', '/api/b/' + self.g, b''))['view']['issues'], [])  # a neighbour does not see it
+        self.assertEqual(self.do(self.f, do='reply', id=iid, text='paid')[0], 403)
+        ok(self.do(self.b, do='reply', id=iid, text='Sent on 3 Dec, UTR 55'))
+        self.assertEqual(self.do(self.g, do='close', id=iid)[0], 404)
+        ok(self.do(self.f, do='close', id=iid)); v = ok(app.handle('GET', '/api/b/' + self.c, b''))['view']; self.assertEqual(v['issues'][0]['s'], 'closed'); self.assertEqual(v['issues'][0]['reply'], 'Sent on 3 Dec, UTR 55')
+        ok(self.do(self.b, do='rera', no='P51800012345')); self.assertEqual(ok(app.handle('GET', '/api/b/' + self.f, b''))['view']['rera'], 'P51800012345')
+        self.assertEqual(self.do(self.f, do='rera', no='x')[0], 403)
+
+    def test_help(self):
+        r = ok(post('help', {'q': 'How many members must agree?'})); self.assertIn('51%', r['a']); self.assertEqual(r['src'][0]['point'], '10(a), 17(d)')
+        self.assertIn('20%', ok(post('help', {'q': 'bank guarantee?'}))['a'])
+        self.assertIn('2019', ok(post('help', {'q': 'xyz'}))['a'] + ok(post('help', {'q': 'xyz'}))['url'])
+
     def test_money_words(self): self.assertEqual(ask.inr(73507670), '₹7,35,07,670'); self.assertEqual(ask.inr(999), '₹999')
 
 

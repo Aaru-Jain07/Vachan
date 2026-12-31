@@ -1,4 +1,5 @@
 import { t, W, LANGS, lang, setLang, inr, dt, esc, worth, li, st } from './words.js';
+import { helpChat } from './chat.js';
 import { front } from './front.js';
 import { M } from './more.js';
 const L = {
@@ -37,8 +38,8 @@ function draw() {
 }
 const pro = () => { const f = $('#film'); return Math.min(1, Math.max(0, scrollY / (f.offsetHeight - innerHeight))); };
 const top_ = () => $('.lnav').classList.toggle('solid', scrollY > $('#film').offsetHeight - 80);
-$('#lang').innerHTML = LANGS.map(([k, n]) => `<option value="${k}" ${k === lang ? 'selected' : ''}>${n}</option>`).join(''); $('#lang').onchange = e => setLang(e.target.value).then(draw);
-document.documentElement.lang = lang; draw(); fetch('/api/papers').then(r => r.json()).then(d => { D = d; draw(); }).catch(() => {});
+$('#lang').innerHTML = LANGS.map(([k, n]) => `<option value="${k}" ${k === lang ? 'selected' : ''}>${n}</option>`).join(''); $('#lang').onchange = e => setLang(e.target.value).then(() => { draw(); HC?.redraw(); });
+document.documentElement.lang = lang; draw(); const HC = helpChat(); fetch('/api/papers').then(r => r.json()).then(d => { D = d; draw(); }).catch(() => {});
 if (paper) { let was = ''; const F = p => Array.from({ length: 22 }, (_, i) => ({ id: 'x' + i, no: i < 2 ? String(i + 1) : `${((i - 2) / 5 | 0) + 1}0${(i - 2) % 5 + 1}`, floor: i < 2 ? 0 : ((i - 2) / 5 | 0) + 1, s: p < .13 ? 'ok' : p < .32 ? (i * 7 % 22 / 22 < (p - .13) / .19 ? 'wait' : 'ok') : p < .6 ? 'wait' : p < .78 ? 'red' : i * 5 % 22 / 22 < (p - .78) / .18 ? 'ok' : 'red' })), go = () => { top_(); const f = F(still ? 1 : pro()), k = f.map(a => a.s).join(); if (k !== was) { was = k; $('#ink').innerHTML = front(f).replaceAll('tabindex="0"', ''); } }; addEventListener('scroll', go, { passive: true }); go(); }
 else {                                                       // one street, seven moments: the living street first, then the same spot through the years
   const S = ['old', 'empty', 'site', 'frame', 'stall', 'newdim', 'new'], box = $('#stage'), V = document.createElement('video'), im = S.map((n, i) => { const e = new Image(); if (i < 2) e.src = `/street/${n}.webp?v=2`; else e.dataset.src = `/street/${n}.webp?v=2`; e.alt = ''; e.decoding = 'async'; box.append(e); return e; });

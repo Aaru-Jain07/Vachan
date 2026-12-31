@@ -270,6 +270,80 @@ t_c|To the committee|कमेटी को|कमिटीला
 t_all|To everyone|सबको|सर्वांना
 t_b|To the builder|बिल्डर को|बिल्डरला
 t_send|Send|भेजें|पाठवा
+s_home|My home|मेरा घर|माझे घर
+s_desk|Desk|डेस्क|डेस्क
+hm_h|Your home, in one place|आपका घर, एक जगह|तुमचे घर, एका जागी
+hm_p|What is due to you, the papers to keep, and anything you want answered.|आपका बाकी पैसा, रखने वाले काग़ज़, और जो भी आप पूछना चाहें।|तुमचे बाकी पैसे, ठेवायचे कागद, आणि जे विचारायचे ते.
+hm_left|Not marked as received|प्राप्त नहीं|मिळाले नाही
+hm_late|Months late|महीनों की देरी|महिने उशीर
+hm_next|Next payment|अगला भुगतान|पुढील रक्कम
+hm_area|New flat promised|वादा किया नया घर|वचन दिलेले नवे घर
+hm_rera|Builder's RERA number: {n}|बिल्डर का RERA नंबर: {n}|बिल्डरचा RERA क्रमांक: {n}
+hm_ask|Ask your committee about these|इनके बारे में कमेटी से पूछिए|याबद्दल कमिटीला विचारा
+pp_h|Papers to keep yourself|अपने पास रखने वाले काग़ज़|स्वतःकडे ठेवायचे कागद
+pp_p|Tick what you have. Only you and the committee see this.|जो आपके पास है उस पर टिक कीजिए। यह सिर्फ़ आप और कमेटी देखते हैं।|जे तुमच्याकडे आहे त्यावर खूण करा. हे फक्त तुम्ही आणि कमिटी पाहतात.
+pp_n|{n} of 5 papers|5 में से {n} काग़ज़|5 पैकी {n} कागद
+pp_paaa|Your own agreement for the new flat, registered|नए घर के लिए आपका अपना करारनामा, रजिस्टर्ड|नव्या घरासाठी तुमचा स्वतःचा करार, नोंदणीकृत
+pp_paaap|Called the permanent alternate accommodation agreement. The 2019 directions say it must be registered, and that families leave only after it is (points 18.4 and 18.8).|इसे स्थायी वैकल्पिक आवास करारनामा कहते हैं। 2019 के निर्देश कहते हैं कि यह रजिस्टर्ड हो, और परिवार इसके बाद ही घर छोड़ें (बिंदु 18.4 और 18.8)।|याला कायमस्वरूपी पर्यायी निवास करार म्हणतात. 2019 चे निर्देश सांगतात की तो नोंदणीकृत असावा, आणि कुटुंबांनी त्यानंतरच घर सोडावे (मुद्दे 18.4 आणि 18.8).
+pp_allot|A letter naming your new flat|आपके नए घर का नाम लिखा पत्र|तुमच्या नव्या घराचे नाव असलेले पत्र
+pp_allotp|Its number, floor and carpet area. The agreement must state the carpet area clearly (point 18.6).|उसका नंबर, मंज़िल और कारपेट एरिया। करारनामे में कारपेट एरिया साफ़ लिखा होना चाहिए (बिंदु 18.6)।|त्याचा क्रमांक, मजला आणि कार्पेट एरिया. करारात कार्पेट एरिया स्पष्ट लिहिलेला असावा (मुद्दा 18.6).
+pp_consent|A copy of your written consent|आपकी लिखित सहमति की कॉपी|तुमच्या लेखी संमतीची प्रत
+pp_consentp|The society collects written consent from members who voted yes (point 12). Keep a copy.|सोसाइटी हाँ कहने वाले सदस्यों से लिखित सहमति लेती है (बिंदु 12)। एक कॉपी रखिए।|सोसायटी होकार देणाऱ्या सभासदांची लेखी संमती घेते (मुद्दा 12). एक प्रत ठेवा.
+pp_transit|The rent agreement for the home you moved to|जिस घर में आप गए उसका किराया करार|तुम्ही गेलात त्या घराचा भाडे करार
+pp_transitp|It shows the rent you really pay, which you can write in Rent.|इससे आपका असली किराया दिखता है, जो आप किराया में लिख सकते हैं।|त्यात तुम्ही खरे भरत असलेले भाडे दिसते, जे तुम्ही भाडे मध्ये लिहू शकता.
+pp_share|Your society share certificate|सोसाइटी का शेयर सर्टिफ़िकेट|सोसायटीचे शेअर प्रमाणपत्र
+pp_sharep|It shows you are a member. Keep the original safe.|इससे पता चलता है कि आप सदस्य हैं। असली सँभालकर रखिए।|यावरून तुम्ही सभासद आहात हे दिसते. मूळ प्रत जपून ठेवा.
+is_h|Ask for an answer|जवाब माँगिए|उत्तर मागा
+is_p|The builder and the committee see it and answer here. Neighbours do not.|बिल्डर और कमेटी इसे देखते हैं और यहीं जवाब देते हैं। पड़ोसी नहीं देखते।|बिल्डर आणि कमिटी हे पाहतात आणि इथेच उत्तर देतात. शेजारी पाहत नाहीत.
+is_rent|Rent|किराया|भाडे
+is_papers|Papers|काग़ज़|कागद
+is_work|The work|काम|काम
+is_repair|Repairs|मरम्मत|दुरुस्ती
+is_other|Something else|कुछ और|इतर
+is_ph|What is wrong, with dates if you have them|क्या गड़बड़ है, तारीख़ों के साथ अगर हों|काय चुकले आहे, तारखा असल्यास त्यासह
+is_open|Waiting for an answer|जवाब बाकी|उत्तर बाकी
+is_answered|Answered|जवाब आया|उत्तर आले
+is_closed|Sorted|सुलझ गया|मिटले
+is_close|This is sorted|यह सुलझ गया|हे मिटले
+is_again|Not sorted|नहीं सुलझा|मिटले नाही
+is_reply|Answer|जवाब|उत्तर
+is_none|Nothing asked yet.|अभी कुछ नहीं पूछा।|अजून काही विचारले नाही.
+dk_h|Builder desk|बिल्डर डेस्क|बिल्डर डेस्क
+dk_p|Pay, show it, and answer families in one place. A payment counts only when the family or the committee confirms it.|भुगतान कीजिए, दिखाइए, और परिवारों को एक जगह जवाब दीजिए। भुगतान तभी गिना जाता है जब परिवार या कमेटी पुष्टि करे।|पैसे द्या, दाखवा आणि कुटुंबांना एका जागी उत्तर द्या. कुटुंब किंवा कमिटीने खात्री केल्यावरच रक्कम मोजली जाते.
+dk_rec|Your record so far|अब तक का आपका रिकॉर्ड|आतापर्यंतची तुमची नोंद
+dk_on|On time|समय पर|वेळेवर
+dk_late|Late|देर से|उशिरा
+dk_no|Did not come|नहीं आया|आले नाही
+dk_wait|Waiting for families|परिवारों की पुष्टि बाकी|कुटुंबांची खात्री बाकी
+dk_all|Paid every family for one month|सभी परिवारों को एक महीने का भुगतान|सर्व कुटुंबांना एका महिन्याचे पैसे
+dk_allp|One bank reference for the whole month. Each family then sees it and confirms.|पूरे महीने के लिए एक बैंक रेफ़रेंस। फिर हर परिवार इसे देखकर पुष्टि करता है।|पूर्ण महिन्यासाठी एक बँक संदर्भ. मग प्रत्येक कुटुंब ते पाहून खात्री करते.
+dk_month|Month|महीना|महिना
+dk_paid|Paid on|भुगतान की तारीख़|दिल्याची तारीख
+dk_ref|Bank reference|बैंक रेफ़रेंस|बँक संदर्भ
+dk_go|Tell every family|सब परिवारों को बताइए|सर्व कुटुंबांना कळवा
+dk_noopen|No month is open for everyone.|कोई महीना सबके लिए खुला नहीं है।|कोणताही महिना सर्वांसाठी उघडा नाही.
+dk_waith|Waiting for a family to confirm|परिवार की पुष्टि बाकी|कुटुंबाची खात्री बाकी
+dk_iss|Questions from families|परिवारों के सवाल|कुटुंबांचे प्रश्न
+dk_rera|RERA registration|RERA रजिस्ट्रेशन|RERA नोंदणी
+dk_rerap|Families can look it up on the state RERA website. The 2019 directions ask that a shortlisted builder has at least one project registered with MahaRERA (point 17).|परिवार इसे राज्य RERA वेबसाइट पर देख सकते हैं। 2019 के निर्देश कहते हैं कि चुने गए बिल्डर का कम से कम एक प्रोजेक्ट MahaRERA में रजिस्टर्ड हो (बिंदु 17)।|कुटुंबे हे राज्य RERA संकेतस्थळावर पाहू शकतात. 2019 चे निर्देश सांगतात की निवडलेल्या बिल्डरचा किमान एक प्रकल्प MahaRERA कडे नोंदणीकृत असावा (मुद्दा 17).
+dk_rerano|Registration number|रजिस्ट्रेशन नंबर|नोंदणी क्रमांक
+lg_saidall|Builder says one month went to {n} families, ref {ref}|बिल्डर के अनुसार एक महीने का पैसा {n} परिवारों को गया, रेफ़ {ref}|बिल्डरनुसार एका महिन्याचे पैसे {n} कुटुंबांना गेले, संदर्भ {ref}
+lg_doc|Papers list updated|काग़ज़ों की सूची बदली|कागदांची यादी बदलली
+lg_issue|Asked: {text}|पूछा: {text}|विचारले: {text}
+lg_reply|Answered: {reply}|जवाब: {reply}|उत्तर: {reply}
+lg_close|Question closed or opened again: {text}|सवाल बंद या फिर खोला: {text}|प्रश्न बंद किंवा पुन्हा उघडला: {text}
+lg_rera|RERA number: {no}|RERA नंबर: {no}|RERA क्रमांक: {no}
+ch_btn|Ask Vachan|वचन से पूछें|वचनला विचारा
+ch_h|Ask about redevelopment|पुनर्विकास के बारे में पूछिए|पुनर्विकासाबद्दल विचारा
+ch_p|Ask anything about the steps of redevelopment. Answers come from the Maharashtra government's directions of 2019 and real court cases, with the point they come from.|पुनर्विकास के किसी भी क़दम के बारे में पूछिए। जवाब महाराष्ट्र सरकार के 2019 के निर्देशों और असली अदालती मामलों से आते हैं, बिंदु के साथ।|पुनर्विकासाच्या कोणत्याही टप्प्याबद्दल विचारा. उत्तरे महाराष्ट्र सरकारच्या 2019 च्या निर्देशांतून आणि खऱ्या न्यायालयीन प्रकरणांतून येतात, मुद्द्यासह.
+ch_ph|For example: how many members must agree?|जैसे: कितने सदस्यों की हाँ चाहिए?|उदा.: किती सभासदांची संमती लागते?
+ch_1|How many members must agree?|कितने सदस्यों की हाँ चाहिए?|किती सभासदांची संमती लागते?
+ch_2|When should we move out?|हमें घर कब छोड़ना चाहिए?|आम्ही घर कधी सोडावे?
+ch_3|What must the agreement say?|करारनामे में क्या लिखा होना चाहिए?|करारात काय लिहिलेले असावे?
+ch_src|Point {p} of the 2019 directions|2019 के निर्देशों का बिंदु {p}|2019 च्या निर्देशांचा मुद्दा {p}
+ch_read|Read them|पढ़िए|वाचा
+ch_ai|Written by AI from these rules. Check the point.|इन नियमों से AI ने लिखा। बिंदु देख लीजिए।|या नियमांवरून AI ने लिहिले. मुद्दा तपासा.
+ch_err|Vachan could not answer just now. Try again.|वचन अभी जवाब नहीं दे पाया। फिर कोशिश कीजिए।|वचन आत्ता उत्तर देऊ शकले नाही. पुन्हा प्रयत्न करा.
 a_h|Ask Vachan|वचन से पूछें|वचनला विचारा
 a_ph|How much is still due to me?|मेरा कितना पैसा बाकी है?|माझे किती पैसे बाकी आहेत?
 a_1|How much is still due?|कितना पैसा बाकी है?|किती पैसे बाकी आहेत?

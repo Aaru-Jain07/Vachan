@@ -41,3 +41,5 @@ input,select,textarea{width:100%;min-height:44px;padding:.45rem .65rem;border:1p
 .tour.small ol,.tour.small>p,.tour.small .tp2{display:none}@keyframes lamp{50%{box-shadow:0 0 0 5px #e6a13c44}}
 @media(max-width:720px){.tour{left:.6rem;right:.6rem;width:auto;bottom:.6rem;max-height:48vh}body:has(.tour:not(.shut)) .askb{bottom:calc(var(--tourh,48vh) + 1.1rem)}body:has(.tour:not(.shut)) #app{padding-bottom:calc(var(--tourh,48vh) + 4rem)}}
 @media(prefers-reduced-motion:reduce){.tour li.now i{animation:none}}
+.askb{display:inline-flex;align-items:center;gap:.45rem}.askb svg{width:1.15em;height:1.15em}.askb .ai{font-size:.68rem;font-weight:700;letter-spacing:.05em;background:#fff;color:var(--red);border-radius:99px;padding:.08rem .4rem}body:has(#app:not(.start)) .hb{display:none}#hchat .an.err{background:#f6e3e1}#hchat .small{font-size:.8rem;margin:.4rem 0 0}
+.checks label span{display:flex;flex-direction:column;padding:.45rem 0}.checks label small{color:var(--soft);font-size:.86rem;line-height:1.35}.snags blockquote{margin:.35rem 0 .2rem;padding:.35rem .7rem;border-left:3px solid var(--line);font-style:normal}.snags form.line{margin:.4rem 0}

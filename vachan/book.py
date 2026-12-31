@@ -10,6 +10,8 @@ from . import money, papers, reader
 STAGES = ('demolish', 'permit', 'plinth', 'half', 'frame', 'inside', 'oc')
 EVENTS = ('agreed', 'cc', 'handover', 'keys')
 READY = ('registered', 'guarantee', 'cc', 'cheques', 'paaa', 'photos')      # before anyone leaves home
+DOCS = ('paaa', 'allot', 'consent', 'transit', 'share')                    # papers each family keeps for itself
+ISSUES = ('rent', 'papers', 'work', 'repair', 'other')
 
 
 class Bad(Exception):
@@ -169,6 +171,7 @@ def view(b, role, flat, today=None):
         if role == 'c':
             o['key'] = f['key']
         if mine or role == 'c':
+            o['docs'] = f.get('docs', {})
             for k in ('got', 'real'):
                 if k in f:
                     o[k] = f[k]
@@ -177,7 +180,7 @@ def view(b, role, flat, today=None):
     out = {'role': role, 'flat': flat and flat['id'], 'today': today.isoformat(), **{k: b[k] for k in ('id', 'name', 'place', 'builder', 'dates', 'stages', 'ready', 'paper', 'photos')}, 'terms': b['terms'], 'flats': F, 'society': soc, 'total': tot,
            'check': missing(b), 'whole': whole(b), 'lines': len(b['log']), 'print': b['log'][-1]['h'][:16] if b['log'] else '',
            'snags': [x for x in b['snags'] if role in 'cb' or (flat and x['flat'] == flat['id'])], 'talk': [x for x in b['talk'] if role == 'c' or x['to'] == 'all' or (role == 'b' and x['to'] == 'b') or (flat and x.get('flat') == flat['id'])][-60:],
-           'record': record(b, today), 'newArea': a, 'case': b.get('case', ''), 'spot': b.get('spot')}
+           'record': record(b, today), 'newArea': a, 'rera': b.get('rera', ''), 'issues': [x for x in b.get('issues', []) if role in 'cb' or (flat and x['flat'] == flat['id'])][-80:], 'case': b.get('case', ''), 'spot': b.get('spot')}
     if role == 'c':
         out.update(keys=b['keys'], offers=b['offers'], worth=[money.offer(o, next((p['flats'] or None for p in papers.PAPERS if p['id'] == o['src']), None) if o['src'] else len(b['flats']), sum(f['area'] for f in b['flats']) / len(b['flats'])) for o in b['offers']], meet=b['meet'], need=money.meeting(len(b['flats']), b['meet'].get('present'), b['meet'].get('yes')))
     if role in 'cf':
@@ -345,6 +348,59 @@ def act(b, role, flat, c):
         only('c')
         b['offers'] = [o for o in b['offers'] if o['id'] != c.get('id')]
         log(b, role, None, 'unoffer', {})
+    elif do == 'saidall':                                                    # the builder paid every family for one month, with one bank reference
+        only('b')
+        k, m, ref = c.get('k') or 'rent', num(c.get('m') or 0, 0, 240, 'Month'), s(c.get('ref'), 40)
+        if k not in money.KINDS:
+            raise Bad(400, 'Unknown payment')
+        if not ref:
+            raise Bad(400, 'Add the bank reference')
+        on, n, tot = when(c.get('on')) or date.today().isoformat(), 0, 0
+        if on > date.today().isoformat():
+            raise Bad(400, 'That date has not come yet')
+        for f in b['flats']:
+            row = next((r for r in money.rows(b, f, date.today()) if r['k'] == k and r['m'] == m), None)
+            if not row or not row['left'] or row['s'] == 'came':
+                continue
+            b['paid'] = [p for p in b['paid'] if not (p['flat'] == f['id'] and p['k'] == k and p['m'] == m and p['s'] == 'said')]
+            b['paid'].append({'flat': f['id'], 'k': k, 'm': m, 'amt': row['left'], 's': 'said', 'by': role, 'on': on, 'at': stamp(), 'ref': ref})
+            n, tot = n + 1, tot + row['left']
+        if not n:
+            raise Bad(400, 'Nothing is open for that month')
+        log(b, role, None, 'saidall', {'k': k, 'm': m, 'n': n, 'sum': tot, 'ref': ref})
+    elif do == 'doc':
+        only('f')
+        if c.get('k') not in DOCS:
+            raise Bad(400, 'Unknown paper')
+        flat.setdefault('docs', {})[c['k']] = bool(c.get('on'))
+        log(b, role, flat, 'doc', {'k': c['k'], 'on': bool(c.get('on'))})
+    elif do == 'issue':
+        only('f', 'c')
+        f = flat or find(b, c.get('flat'))
+        if not s(c.get('text')):
+            raise Bad(400, 'Write what is wrong')
+        L = b.setdefault('issues', [])
+        if len(L) >= 400:
+            raise Bad(400, 'This building has 400 issues already')
+        L.append({'id': uid(), 'flat': f['id'], 'no': f['no'], 'kind': c['kind'] if c.get('kind') in ISSUES else 'other', 'text': s(c.get('text'), 300), 'on': date.today().isoformat(), 's': 'open', 'reply': '', 'by': role})
+        log(b, role, f, 'issue', {'kind': L[-1]['kind'], 'text': L[-1]['text']})
+    elif do in ('reply', 'close'):
+        x = next((x for x in b.get('issues', []) if x['id'] == c.get('id')), None)
+        if not x or (role == 'f' and x['flat'] != flat['id']):
+            raise Bad(404, 'Not found')
+        if do == 'reply':
+            only('b', 'c')
+            if not s(c.get('text')):
+                raise Bad(400, 'Write the answer')
+            x.update(reply=s(c.get('text'), 300), rby=role, ron=date.today().isoformat(), s='answered')
+        else:
+            only('f', 'c')
+            x['s'] = 'open' if c.get('again') else 'closed'
+        log(b, role, find(b, x['flat']), do, {'text': x['text'], 's': x['s'], **({'reply': x['reply']} if do == 'reply' else {})})
+    elif do == 'rera':
+        only('b', 'c')
+        b['rera'] = s(c.get('no'), 30)
+        log(b, role, None, 'rera', {'no': b['rera']})
     elif do == 'say':
         t = s(c.get('text'), 500)
         if not t:
