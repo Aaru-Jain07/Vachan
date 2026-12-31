@@ -469,6 +469,8 @@ w_typedp|Add the area in the box below|इलाक़ा नीचे के �
 w_bld|Buildings with this name|इस नाम की बिल्डिंगें|या नावाच्या इमारती
 w_areas|Areas that match {a}, so the pin sits close|{a} से मिलते इलाक़े, ताकि पिन पास रहे|{a} शी जुळणारे परिसर, म्हणजे पिन जवळ राहील
 w_more|Other places|और जगहें|इतर ठिकाणे
+w_noarea|The open map has no place called {a} yet. Pick "Use what you typed": your building is still made, just without a map pin.|खुले नक़्शे पर अभी {a} नाम की कोई जगह नहीं है। "जैसा आपने लिखा, वही रखें" चुनें: आपकी बिल्डिंग फिर भी बनेगी, बस नक़्शे पर पिन नहीं होगा।|खुल्या नकाशावर अजून {a} नावाचे ठिकाण नाही. "तुम्ही लिहिले तसेच ठेवा" निवडा: तुमची इमारत तरीही बनेल, फक्त नकाशावर पिन नसेल.
+w_else|Same name, other towns|यही नाम, दूसरे शहर|हेच नाव, इतर गावे
 w_got|Name filled in. Add the area in the box below.|नाम भर गया। इलाक़ा नीचे के ख़ाने में जोड़ें।|नाव भरले. परिसर खालच्या रकान्यात जोडा.
 w_gotp|Name and area filled in from what you typed. To put a pin on the map too, type again and pick your area from the list.|नाम और इलाक़ा आपके लिखे से भर गए। नक़्शे पर पिन भी चाहिए तो फिर लिखें और सूची से अपना इलाक़ा चुनें।|नाव आणि परिसर तुम्ही लिहिल्याप्रमाणे भरले. नकाशावर पिनही हवी असेल तर पुन्हा लिहा आणि यादीतून तुमचा परिसर निवडा.
 w_gota|Your society's name is kept, and the pin goes on that area. The exact building is not on the open map yet.|आपकी सोसाइटी का नाम रखा गया, और पिन उस इलाक़े पर लगेगी। ठीक वही बिल्डिंग अभी खुले नक़्शे पर नहीं है।|तुमच्या सोसायटीचे नाव ठेवले, आणि पिन त्या परिसरावर लागेल. नेमकी इमारत अजून खुल्या नकाशावर नाही.

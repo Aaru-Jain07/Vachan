@@ -164,12 +164,13 @@ function start() {
 let sugs = [];
 const findIn = deb(async q => { const u = $('#fsug'), i = $('[data-find]'); if (!u) return; if (q.trim().length < 3) { u.hidden = true; i.setAttribute('aria-expanded', 'false'); return; }
   let r = { P: null, list: [] }; try { r = await find(q); } catch { /* the map search is down: what was typed still works */ } if (!$('#fsug') || $('[data-find]').value !== q) return;
-  const P = r.P || { name: q.trim(), area: '' }, B = r.list.filter(x => x.k === 'b' && x.fit >= 2.5).slice(0, 3), A = r.list.filter(x => !B.includes(x)).slice(0, 6);
-  sugs = [{ typed: true, name: P.name, place: P.area }, ...B, ...A];
+  const P = r.P || { name: q.trim(), area: '' }, B = r.list.filter(x => x.k === 'b' && x.fit >= 2.5 && x.am >= .5).slice(0, 3), A = r.list.filter(x => !B.includes(x) && x.am >= .5).slice(0, 6), O = P.area ? r.list.filter(x => !B.includes(x) && !A.includes(x)).slice(0, 3) : [];
+  sugs = [{ typed: true, name: P.name, place: P.area }, ...B, ...A, ...O];
   const row = (x, n) => `<li role="option"><button type="button" data-pk="${n}"><b>${esc(x.name)}</b><small>${esc([x.sub, x.g].filter(Boolean).join(', '))}</small></button></li>`, grp = s => `<li class="grp" role="presentation">${s}</li>`;
   u.innerHTML = grp(t('w_typed')) + `<li role="option"><button type="button" data-pk="0"><b>${esc(P.name)}</b><small>${esc(P.area || t('w_typedp'))}</small></button></li>`
     + (B.length ? grp(t('w_bld')) + B.map((x, n) => row(x, n + 1)).join('') : '')
-    + (A.length ? grp(P.area ? t('w_areas', { a: esc(P.area) }) : t('w_more')) + A.map((x, n) => row(x, n + 1 + B.length)).join('') : `<li class="mute">${t('w_findn')}</li>`);
+    + (A.length ? grp(P.area ? t('w_areas', { a: esc(P.area) }) : t('w_more')) + A.map((x, n) => row(x, n + 1 + B.length)).join('') : P.area ? `<li class="mute">${t('w_noarea', { a: esc(P.area) })}</li>` : `<li class="mute">${t('w_findn')}</li>`)
+    + (O.length ? grp(t('w_else')) + O.map((x, n) => row(x, n + 1 + B.length + A.length)).join('') : '');
   u.hidden = false; i.setAttribute('aria-expanded', 'true'); }, 350);
 document.addEventListener('input', e => { if (e.target.matches?.('[data-find]')) findIn(e.target.value); });
 document.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.matches?.('[data-find]')) { e.preventDefault(); $('#fsug [data-pk]')?.click(); } });

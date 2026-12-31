@@ -23,17 +23,27 @@ export function near(a, b) {
 }
 const hit = (T, R) => T.filter(t => R.some(r => r === t || near(t, r) || (t.length > 4 && r.startsWith(t)))).length;
 
-/** How well a found place fits what was typed. The place's own name counts most. */
+// Words that only say which side or part of an area ("Upper Govind Nagar", "Malad East"). The map often leaves them out.
+const FILL = new Set(['upper', 'lower', 'east', 'west', 'north', 'south', 'new', 'old', 'near', 'opp', 'opposite', 'behind', 'off', 'road', 'rd', 'marg', 'lane', 'the']);
+const key = s => words(s).filter(w => !FILL.has(w));
+
+/** How well a found place fits what was typed. The place's own name counts most. `am` is how much of the typed area it matches. */
 export function score(s, P) {
-  const N = words(s.name), R = words([s.name, s.sub, s.g].join(' ')), C = words(P.core), A = words(P.area);
-  const inArea = !A.length || hit(A, R) > 0;   // a place with the society's name, but in another town, is probably another society
-  return (C.length ? 3 * hit(C, N) / C.length * (inArea ? 1 : .3) : 0) + (A.length ? 2 * hit(A, N) / A.length + hit(A, R) / A.length : 0) + hit([...C, ...A], R) * .1;
+  const N = words(s.name), R = words([s.name, s.sub, s.g].join(' ')), C = words(P.core), A = key(P.area);
+  const am = A.length ? hit(A, R) / A.length : 1, inArea = am >= .5;   // a place with the society's name, but in another town, is probably another society
+  return { fit: (C.length ? 3 * hit(C, N) / C.length * (inArea ? 1 : .3) : 0) + (A.length ? 2 * hit(A, N) / A.length + am : 0) + hit([...C, ...A], R) * .1 + (A.length ? .3 * hit(words(P.area), N) / words(P.area).length : 0), am };   // the last part: 'Upper' in the name too breaks a tie
+}
+
+/** The searches to run: the name with its area, the area alone, each part of the area, and the area without words like Upper or East. */
+export function asks(P) {
+  const parts = P.area.split(/\s*,\s*/).filter(Boolean), bare = parts.map(x => key(x).join(' ')).filter(Boolean), last = parts.length > 1 ? parts[parts.length - 1] : '';
+  return [...new Set([[P.core, P.area].filter(Boolean).join(' '), P.area, bare.join(' '), ...(parts.length > 1 ? parts : []), bare[0] && last && bare[0] + ' ' + key(last).join(' '), last && P.core + ' ' + last, P.core]
+    .filter(x => x && x.trim().length > 2).map(x => x.trim()))].slice(0, 7);
 }
 
 /** Runs the searches and returns the places, best first. `one` asks the map for one query. */
 export async function search(q, one) {
-  const P = split(q), Q = [...new Set([[P.core, P.area].filter(Boolean).join(' '), P.area, P.core].filter(x => x.length > 2))];
-  const got = (await Promise.allSettled(Q.map(one))).flatMap(r => r.status === 'fulfilled' ? r.value : []);
-  const L = got.filter((s, i, A) => A.findIndex(o => o.name === s.name && o.sub === s.sub && o.k === s.k) === i).map(s => ({ ...s, fit: score(s, P) }));
-  return { P, list: L.filter(s => s.fit > .4).sort((a, b) => b.fit - a.fit) };
+  const P = split(q), got = (await Promise.allSettled(asks(P).map(one))).flatMap(r => r.status === 'fulfilled' ? r.value : []);
+  const L = got.filter((s, i, A) => A.findIndex(o => o.name === s.name && o.sub === s.sub && o.k === s.k) === i).map(s => ({ ...s, ...score(s, P) }));
+  return { P, list: L.filter(s => s.fit > .4).sort((a, b) => b.fit - a.fit || b.am - a.am) };
 }
