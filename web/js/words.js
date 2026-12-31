@@ -463,6 +463,7 @@ gd_5h|In File, under Links to share, send each flat its own link on WhatsApp, or
 gd_6|Send the builder its link|बिल्डर को उसका लिंक भेजें|बिल्डरला त्याची लिंक पाठवा
 gd_6h|The builder's link lets them say what was paid, with the bank reference. Only families and you can say it came.|बिल्डर के लिंक से वह बताता है कि क्या दिया, बैंक रेफ़रेंस के साथ। मिला यह सिर्फ़ परिवार और आप कह सकते हैं।|बिल्डरच्या लिंकमधून तो काय दिले ते बँक संदर्भासह सांगतो. मिळाले हे फक्त कुटुंबे आणि तुम्ही सांगू शकता.
 hw_nav|How to use|कैसे इस्तेमाल करें|कसे वापरावे
+w_findph|Society, street or area|सोसाइटी, गली या इलाक़ा|सोसायटी, रस्ता किंवा परिसर
 `;
 export const W = {}; for (const l of R.trim().split('\n')) { const [k, ...v] = l.split('|'); if (W[k] || v.length !== 3) throw Error('words: ' + k); W[k] = v; }
 // English, Hindi and Marathi sit in the tables. Every other language is one file in lang/, a key to its words, read only when it is chosen.

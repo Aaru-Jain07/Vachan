@@ -49,7 +49,7 @@ function paint() {
   if (!el) { el = document.createElement('div'); el.className = 'tour'; el.setAttribute('role', 'region'); el.setAttribute('aria-label', t('tr_h')); document.body.append(el); new ResizeObserver(() => document.documentElement.style.setProperty('--tourh', el.offsetHeight + 'px')).observe(el); }
   const k = mem.get('on', ''), r = k && state(k);
   if (!k || !r) { el.className = 'tour pick' + (mem.get('shut', innerWidth < 720) ? ' shut' : '');
-    el.innerHTML = mem.get('shut', innerWidth < 720) ? `<button class="tb" data-topen>${t('tr_h')}</button>` : `<header><b>${t('tr_h')}</b><button class="q" data-tshut aria-label="${t('tr_close')}">✕</button></header><button class="yes big" data-tour="w"><b>${t('tr_w')}</b><small>${t('tr_wp')}</small></button><p class="mute">${t('tr_short')}</p><div class="tp">${['c', 'f', 'b'].map(x => `<button data-tour="${x}"><b>${t('tr_' + x)}</b><small>${t('tr_' + x + 'p')}</small></button>`).join('')}</div>`; return; }
+    el.innerHTML = mem.get('shut', innerWidth < 720) ? `<button class="tb" data-topen>${t('tr_h')}</button>` : `<header><b>${t('tr_h')}</b><button class="q" data-tshut aria-label="${t('tr_close')}">✕</button></header><button class="yes tmain" data-tour="w"><b>${t('tr_w')}</b><small>${t('tr_wp')}</small></button><p class="mute">${t('tr_short')}</p><div class="tp">${['c', 'f', 'b'].map(x => `<button data-tour="${x}"><b>${t('tr_' + x)}</b><small>${t('tr_' + x + 'p')}</small></button>`).join('')}</div>`; return; }
   const S = TOURS[k], got = new Set(r.got), cur = S.find(s => !got.has(s.id)), n = got.size, all = n === S.length;
   el.className = 'tour' + (small ? ' small' : '');
   el.innerHTML = `<header><button class="tb" data-tsmall aria-expanded="${!small}"><b>${t('tr_' + k)}</b><span>${all ? t('tr_done') : t('tr_of', { a: n, b: S.length })}</span></button><button class="q" data-tend aria-label="${t('tr_close')}">✕</button></header>`
@@ -66,7 +66,7 @@ function light(st, scroll) {
 document.addEventListener('vachan:drawn', e => { X = e.detail; paint(); });
 document.addEventListener('click', e => {
   const b = e.target.closest('[data-tour],[data-tstep],[data-tend],[data-tshut],[data-topen],[data-tsmall],[data-tfill]'); if (!b || !el?.contains(b)) return; const d = b.dataset;
-  if ('tour' in d) return begin(d.tour);
+  if ('tour' in d) { if (d.tour === 'w' && !X.paper?.words) { location.hash = 'tour=w'; return; } return begin(d.tour); }
   if ('tstep' in d) { const k = mem.get('on', ''), st = TOURS[k][+d.tstep]; go(st); return setTimeout(() => light(st, true), 400); }
   if ('tend' in d) { mem.set('on', ''); return paint(); }
   if ('tshut' in d) { mem.set('shut', true); return paint(); }

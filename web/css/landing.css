@@ -32,4 +32,4 @@ html:is(:lang(ta),:lang(te),:lang(kn)) nav a{font-size:.85rem}
 @media(max-width:900px){.how .four{grid-template-columns:1fr 1fr}}@media(max-width:560px){.how .four{grid-template-columns:1fr}}
 .ch .tourl{margin:.4rem 0 0}.ch .tourl a{font-weight:600}
 /* chapter words over the street: a soft shadow so the picture behind never washes them out */
-html:not(.paper) .ch p,html:not(.paper) .ch small{text-shadow:0 1px 3px #1b1312,0 0 14px #1b1312cc}
+html:not(.paper) .ch p:not(.acts),html:not(.paper) .ch small{text-shadow:0 1px 3px #1b1312,0 0 14px #1b1312cc}
