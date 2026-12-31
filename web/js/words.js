@@ -1,5 +1,6 @@
 // key|English|हिन्दी|मराठी
 const R = `
+st_load|Opening the agreements…|करारनामे खुल रहे हैं…|करारनामे उघडत आहोत…
 tr_h|Guided tour|गाइडेड टूर|मार्गदर्शक फेरी
 tr_p|Pick a side. Each tour has three steps you do yourself, and each step ticks when the building's record shows it.|एक पक्ष चुनिए। हर टूर में तीन काम हैं जो आप खुद करते हैं। रिकॉर्ड में दिखते ही काम पर टिक लग जाता है।|एक बाजू निवडा. प्रत्येक फेरीत तीन कामे आहेत जी तुम्ही स्वतः करता. नोंदीत दिसताच कामावर खूण होते.
 tr_close|Close the tour|टूर बंद करें|फेरी बंद करा
