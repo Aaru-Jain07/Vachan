@@ -11,7 +11,7 @@ tr_b|Builder: show what you paid|बिल्डर: जो दिया वह 
 tr_bp|Say a payment went, the family confirms, mark the work|भुगतान बताएँ, परिवार पुष्टि करे, काम दर्ज करें|पैसे दिल्याचे सांगा, कुटुंब खात्री करते, काम नोंदवा
 tr_of|{a} of {b} done|{b} में से {a} पूरे|{b} पैकी {a} पूर्ण
 tr_done|All done|सब पूरा|सर्व पूर्ण
-tr_fill|Paste the agreement's own words|करारनामे के असली शब्द चिपकाएँ|कराराचे खरे शब्द चिकटवा
+tr_fill|Paste lines from this agreement's PDF|इस करारनामे की PDF की लाइनें चिपकाएँ|या कराराच्या PDF मधील ओळी चिकटवा
 tr_c1|Read the agreement|करारनामा पढ़वाएँ|करार वाचून घ्या
 tr_c1h|In Sign, add the PDF or paste its text, then press Read it. Vachan lists each promise with its clause.|करार टैब में PDF डालें या टेक्स्ट चिपकाएँ, फिर पढ़ें दबाएँ। Vachan हर वादा उसकी धारा के साथ दिखाता है।|करार टॅबमध्ये PDF टाका किंवा मजकूर चिकटवा, मग वाचा दाबा. Vachan प्रत्येक वचन त्याच्या कलमासह दाखवते.
 tr_c2|Check a promise|एक वादा जाँचें|एक वचन तपासा

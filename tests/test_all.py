@@ -48,6 +48,11 @@ class Reader(unittest.TestCase):
     def test_figure_and_words_disagree(self):
         r = self.one('12. The Developer shall furnish a Bank Guarantee of Rs. 75,00,00.000/- (Rupees Seventy-Five Crores only).'); self.assertEqual(r['guarantee']['v']['amt'], 75e7); self.assertEqual(r['guarantee']['v']['note']['figure'], '75,00,00.000')
         r = self.one('9. The Developer shall pay monthly rent of Rs. 25,000/- (Rupees Twenty Two Thousand only) per month.'); self.assertEqual(r['rent']['v']['amt'], 22000); self.assertIn('note', r['rent']['v'])
+    def test_published_lines(self):
+        from vachan import papers
+        p = papers.PAPERS[0]; r = reader.read(p['words'], None)['terms']
+        for k in ('rent', 'months', 'grace', 'penalty', 'brokerage', 'shifting', 'deposit', 'corpus', 'guarantee'):
+            self.assertEqual(r[k]['v']['amt'], p['terms'][k][0]['amt'], k); self.assertFalse(r[k]['ok'])
     def test_marathi(self):
         r = self.one('५. विकासक प्रत्येक सभासदास दरमहा रु. २५,०००/- भाडे देईल. ६. विकासक बँक हमी रु. ५०,००,०००/- सोसायटीस देईल. ७. इमारतीचे काम ३६ महिन्यांत पूर्ण करेल.'); self.assertEqual((r['rent']['v']['amt'], r['guarantee']['v']['amt'], r['months']['v']['amt']), (25000, 5e6, 36))
     def test_damages_are_not_rent(self):

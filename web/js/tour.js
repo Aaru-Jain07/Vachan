@@ -34,14 +34,14 @@ function go(st) { document.dispatchEvent(new CustomEvent('vachan:go', { detail: 
 
 function paint() {
   if (!X?.practice) { el?.remove(); el = null; return; }
-  if (!el) { el = document.createElement('aside'); el.className = 'tour'; el.setAttribute('aria-label', t('tr_h')); document.body.append(el); }
+  if (!el) { el = document.createElement('div'); el.className = 'tour'; el.setAttribute('role', 'region'); el.setAttribute('aria-label', t('tr_h')); document.body.append(el); }
   const k = mem.get('on', ''), r = k && state(k);
   if (!k || !r) { el.className = 'tour pick' + (mem.get('shut', innerWidth < 720) ? ' shut' : '');
     el.innerHTML = mem.get('shut', innerWidth < 720) ? `<button class="tb" data-topen>${t('tr_h')}</button>` : `<header><b>${t('tr_h')}</b><button class="q" data-tshut aria-label="${t('tr_close')}">✕</button></header><p>${t('tr_p')}</p><div class="tp">${['c', 'f', 'b'].map(x => `<button data-tour="${x}"><b>${t('tr_' + x)}</b><small>${t('tr_' + x + 'p')}</small></button>`).join('')}</div>`; return; }
   const S = TOURS[k], got = new Set(r.got), cur = S.find(s => !got.has(s.id)), n = got.size, all = n === S.length;
   el.className = 'tour' + (small ? ' small' : '');
   el.innerHTML = `<header><button class="tb" data-tsmall aria-expanded="${!small}"><b>${t('tr_' + k)}</b><span>${all ? t('tr_done') : t('tr_of', { a: n, b: S.length })}</span></button><button class="q" data-tend aria-label="${t('tr_close')}">✕</button></header>`
-    + `<ol>${S.map((s, i) => `<li class="${got.has(s.id) ? 'ok' : s === cur ? 'now' : ''}"><button data-tstep="${i}"><i aria-hidden="true"></i><span><b>${t('tr_' + s.id)}</b>${s === cur ? `<small>${t('tr_' + s.id + 'h')}</small>` : ''}</span></button>${s === cur && s.fill && X.tab === 'sign' && X.role === 'c' ? `<button class="q fill" data-tfill>${t('tr_fill')}</button>` : ''}</li>`).join('')}</ol>`
+    + `<ol>${S.map((s, i) => `<li class="${got.has(s.id) ? 'ok' : s === cur ? 'now' : ''}"><button data-tstep="${i}"><i aria-hidden="true"></i><span><b>${t('tr_' + s.id)}</b>${s === cur ? `<small>${t('tr_' + s.id + 'h')}</small>` : ''}</span></button>${s === cur && s.fill && X.paper?.words && X.tab === 'sign' && X.role === 'c' ? `<button class="q fill" data-tfill>${t('tr_fill')}</button>` : ''}</li>`).join('')}</ol>`
     + (all ? `<p class="good">${t('tr_end_' + k)}</p><div class="tp2">${['c', 'f', 'b'].filter(x => x !== k).map(x => `<button data-tour="${x}">${t('tr_' + x)}</button>`).join('')}</div>` : '');
 }
 
@@ -54,7 +54,7 @@ document.addEventListener('click', e => {
   if ('tshut' in d) { mem.set('shut', true); return paint(); }
   if ('topen' in d) { mem.set('shut', false); return paint(); }
   if ('tsmall' in d) { small = !small; return paint(); }
-  if ('tfill' in d) { const box = document.querySelector('[data-paste]'), T = X.V.terms; if (!box) return; box.value = Object.values(T).filter(p => p.quote).map(p => (p.clause ? p.clause + '. ' : '') + p.quote).join('\n\n'); box.focus(); box.scrollIntoView({ block: 'center' }); }
+  if ('tfill' in d) { const box = document.querySelector('[data-paste]'); if (!box || !X.paper?.words) return; box.value = X.paper.words; box.focus(); box.scrollIntoView({ block: 'center' }); }
 });
 /** Opened from a link like /app#try?tour=c */
 export function want(k) { if (TOURS[k]) mem.set('want', k); }

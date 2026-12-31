@@ -1,7 +1,18 @@
 """Real, published papers. Nothing here is invented: each term is a fact from the paper named beside it, in our words."""
 L = lambda **k: k
+# Lines copied from the published PDF, Articles 5 and 6, scanning errors and all ("Rs.l5,000", "@'1 0%"). We put the article number at the start of each line.
+SAIKRUPA = '''ARTICLE 5
+5. That subject to the factors beyond the control of the Developer and any Force Majeure event described in this Agreement, the Developer shall complete the construction work of the Proposed Project within a period of 36 (thirty-six) months plus 6 (six) months grace period from the Handover Date.
+However, if the Developer, subject to any Force Majeure event, is unable to complete the construction work of the Proposed Project within 42 months (36 months + 6 months grace period), the Developer shall be liable to pay Liquidated Damages amounting to Rs. 100,000/-per month for every month of delay till the receipt of OC.
+
+ARTICLE 6
+6. Rent: The Developer shall pay a monthly rent of Rs.12,000/- (Rupees Twelve Thousand Only). The aforesaid Rent shall increase @'1 0% per annum on the last paid rent after every 12 months.
+6. One Time Payment allowances: Upon issuance of the vacation notice of the Property by the Developer, the Developer shall pay the following charges: one time brokerage charges of Rs.15,000/-; one-time to-and-fro shifting charges of Rs.l5,000/-; and Refundable security deposit of Rs.50,000/- for shifting to temporary accommodation.
+6. Corpus Fund to the Society: The Developer shall pay an amount of Rs.l,00,00,0001 (Rupees One Crore Only) towards Corpus Fund to the Society.
+6. Performance Bank Guarantee: That on execution of this Agreement, the Developer has furnished to the Society unconditional and irrevocable Bank Guarantee of Rs.75,00,000/- (Rupees Seventy Five Lakhs Only)'''
 PAPERS = [
     L(id='saikrupa', name='Sai Krupa CHS, Navi Mumbai', what='Redevelopment agreement published on the society\'s own website', url='https://saikrupachs.in/document/Saida.pdf', flats=96, area=0, kind='',
+      words=SAIKRUPA,
       terms={'rent': ({'unit': 'flat', 'amt': 12000, 'up': [10], 'every': 12, 'day': 10}, 'Art. 6'), 'brokerage': ({'unit': 'flat', 'amt': 15000}, 'Art. 6'), 'shifting': ({'unit': 'flat', 'amt': 15000}, 'Art. 6'),
              'deposit': ({'unit': 'flat', 'amt': 50000}, 'Art. 6'), 'corpus': ({'unit': 'society', 'amt': 10000000}, 'Art. 6'), 'guarantee': ({'amt': 7500000}, 'Art. 6'), 'months': ({'amt': 36, 'from': 'handover'}, 'Art. 5'),
              'grace': ({'amt': 6}, 'Art. 5'), 'penalty': ({'amt': 100000}, 'Art. 5'), 'area': ({'unit': 'flat', 'amt': 375}, 'Art. 6'), 'short': ({'amt': 12000}, 'Art. 6'), 'defect': ({'amt': 1}, 'Art. 6'), 'parking': ({'amt': 1}, 'Art. 6')}),
