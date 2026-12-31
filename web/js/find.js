@@ -30,7 +30,10 @@ const key = s => words(s).filter(w => !FILL.has(w));
 /** How well a found place fits what was typed. The place's own name counts most. `am` is how much of the typed area it matches. */
 export function score(s, P) {
   const N = words(s.name), R = words([s.name, s.sub, s.g].join(' ')), C = words(P.core), A = key(P.area);
-  const am = A.length ? hit(A, R) / A.length : 1, inArea = am >= .5;   // a place with the society's name, but in another town, is probably another society
+  const parts = P.area.split(/\s*,\s*/).map(key).filter(x => x.length), L = parts.length > 1 ? parts[parts.length - 1] : null;
+  let am = A.length ? hit(A, R) / A.length : 1;
+  if (L) am = hit(L, R) === L.length ? Math.max(am, .9) : P.wide ? Math.min(am, .4) : am;   // "…, Malad": a Govind Nagar outside Malad is another Govind Nagar
+  const inArea = am >= .5;   // a place with the society's name, but in another town, is probably another society
   return { fit: (C.length ? 3 * hit(C, N) / C.length * (inArea ? 1 : .3) : 0) + (A.length ? 2 * hit(A, N) / A.length + am : 0) + hit([...C, ...A], R) * .1 + (A.length ? .3 * hit(words(P.area), N) / words(P.area).length : 0), am };   // the last part: 'Upper' in the name too breaks a tie
 }
 
@@ -44,6 +47,8 @@ export function asks(P) {
 /** Runs the searches and returns the places, best first. `one` asks the map for one query. */
 export async function search(q, one) {
   const P = split(q), got = (await Promise.allSettled(asks(P).map(one))).flatMap(r => r.status === 'fulfilled' ? r.value : []);
-  const L = got.filter((s, i, A) => A.findIndex(o => o.name === s.name && o.sub === s.sub && o.k === s.k) === i).map(s => ({ ...s, ...score(s, P) }));
+  const U = got.filter((s, i, A) => A.findIndex(o => o.name === s.name && o.sub === s.sub && o.k === s.k) === i), parts = P.area.split(/\s*,\s*/).map(key).filter(x => x.length), last = parts.length > 1 ? parts[parts.length - 1] : null;
+  P.wide = !!last && U.some(s => hit(last, words([s.name, s.sub, s.g].join(' '))) === last.length);   // the map knows the wider place typed last
+  const L = U.map(s => ({ ...s, ...score(s, P) }));
   return { P, list: L.filter(s => s.fit > .4).sort((a, b) => b.fit - a.fit || b.am - a.am) };
 }
