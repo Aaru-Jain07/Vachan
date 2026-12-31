@@ -14,8 +14,10 @@ const deb = (f, ms) => { let h; return (...a) => { clearTimeout(h); h = setTimeo
 export async function mapBox(el, D) {
   el.innerHTML = `<form class="find" autocomplete="off"><div class="combo"><input name="q" required placeholder="${x('ms')}" aria-label="${x('ms')}" role="combobox" aria-expanded="false" aria-controls="sugs" aria-autocomplete="list"><ul id="sugs" role="listbox" hidden></ul></div><button class="yes">${x('mb')}</button><button type="button" data-near>${x('mn')}</button><span role="status">${x('mz0')}</span></form><div class="map"></div><p class="mute small">${x('msrc')}</p>`;
   const st = el.querySelector('[role=status]'), box = el.querySelector('input'), list = el.querySelector('#sugs'), P = [...D.cases.map(c => ({ ...c, open: c.flats ? 'case' : '' })), ...D.papers.map(p => ({ ...p, area: D.spots[p.id][2], spot: D.spots[p.id][0], exact: D.spots[p.id][1], open: 'paper' }))];
-  try { await lib(); } catch { st.textContent = x('mo'); return; }
+  const bug = e => { if (/debug/.test(location.search)) st.textContent = 'Map: ' + (e?.message || e); };
+  try { await lib(); } catch (e) { st.textContent = x('mo'); bug(e); return; }
   const g = window.maplibregl, pm = window.pmtiles; let ob = false;
+  try {
   if (pm && !g.__pm) { g.addProtocol('pmtiles', new pm.Protocol().tile); g.__pm = 1; }
   const map = new g.Map({ container: el.querySelector('.map'), style: 'https://tiles.openfreemap.org/styles/liberty', bounds: INDIA, fitBoundsOptions: { padding: 10 }, maxBounds: [[60, 2], [104, 40]], pitch: 0, maxPitch: 65, attributionControl: { compact: true, customAttribution: '<a href="https://docs.overturemaps.org/attribution" target="_blank" rel="noopener">Overture Maps</a>' }, cooperativeGestures: true });
   map.addControl(new g.NavigationControl(), 'top-right'); window.vmap = map;
@@ -81,4 +83,5 @@ export async function mapBox(el, D) {
       const r = await fetch('https://nominatim.openstreetmap.org/search?format=jsonv2&countrycodes=in&limit=1&q=' + encodeURIComponent(q)).then(r => r.json());
       if (!r[0]) return st.textContent = x('mx'); map.flyTo({ center: [+r[0].lon, +r[0].lat], zoom: ['building', 'amenity'].includes(r[0].category) ? 17.6 : 15.6, pitch: 50 }); st.textContent = x('mz'); } catch { st.textContent = x('mo'); } };
   el.querySelector('[data-near]').onclick = () => navigator.geolocation?.getCurrentPosition(p => map.flyTo({ center: [p.coords.longitude, p.coords.latitude], zoom: 17, pitch: 50 }), () => { st.textContent = x('mx'); });
+  } catch (e) { st.textContent = x('mo'); bug(e); console.error(e); }
 }
