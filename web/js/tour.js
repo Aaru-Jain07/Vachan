@@ -67,7 +67,7 @@ document.addEventListener('vachan:drawn', e => { X = e.detail; paint(); });
 document.addEventListener('click', e => {
   const b = e.target.closest('[data-tour],[data-tstep],[data-tend],[data-tshut],[data-topen],[data-tsmall],[data-tfill]'); if (!b || !el?.contains(b)) return; const d = b.dataset;
   if ('tour' in d) { if (d.tour === 'w' && !X.paper?.words) { location.hash = 'tour=w'; return; } return begin(d.tour); }
-  if ('tstep' in d) { const k = mem.get('on', ''), st = TOURS[k][+d.tstep]; go(st); return setTimeout(() => light(st, true), 400); }
+  if ('tstep' in d) { const k = mem.get('on', ''), st = TOURS[k][+d.tstep]; if (innerWidth < 720) small = true; go(st); return setTimeout(() => light(st, true), 400); }
   if ('tend' in d) { mem.set('on', ''); return paint(); }
   if ('tshut' in d) { mem.set('shut', true); return paint(); }
   if ('topen' in d) { mem.set('shut', false); return paint(); }

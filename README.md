@@ -30,6 +30,12 @@ Also: **Ask Vachan AI**, on every page, answers questions about the whole proces
 
 **Languages.** English, Hindi and Marathi throughout. Gujarati, Bengali, Tamil, Telugu and Kannada for the first screens, the map and the chat; the rest of the app stays in English in those languages until a native speaker checks it. Ask Vachan answers in all eight.
 
+**First time? Three ways in.** The start page asks one question: set up my building, see a demo first, or I got a link. Setting up is four steps (find the building, add the agreement, check the promises, send the links). Inside a new building the committee sees the same steps as a checklist that ticks itself from the building's own record, with a "Do it now" button that opens the right screen and lights up what to press.
+
+**Walk me through it.** One seven-step guided tour on a real published agreement: add it, check a promise, tick a move-out check, then as a family mark a month and ask a question, then as the builder say a payment went out, then open the evidence file. Each step ticks only when the record shows it was done, and the thing to press glows. The three short tours for one side are still there.
+
+**Demo buildings across India.** Real societies from public court orders and news reports in Mumbai, Pune, Gurugram (Chintels Paradiso), Ahmedabad (Patel Baug, Avkar Lakshmi), Chennai (Green Gardens) and Bengaluru (SNN Raj Etternia, on the map only, because 972 homes is too many to draw). Each opens in one tap and keeps only what its paper says. Where a published source gives another state's consent rule, the meeting check uses it: Gujarat 75% of members, Tamil Nadu two-thirds of owners. Everywhere else Vachan shows Maharashtra's rule and says so.
+
 **The whole journey** on the landing page: twelve steps from the first meeting to the last repair, each with what the 2019 directions ask and what Vachan does there.
 
 ## How a promise is read
@@ -58,6 +64,9 @@ npm test
 No packages to install. On Vercel, add Upstash keys to save real buildings and a Gemini or Groq key for the second reader (`.env.example`).
 
 ## What is real, and what is not proven yet
+
+- The Gujarat and Tamil Nadu consent rules are taken from news and blog reports of court orders, not from the Acts themselves. Check the Acts before relying on them.
+- Demo map pins outside Mumbai are placed on the neighbourhood or city, not on the exact building.
 
 - The four agreements, six court cases and the 2019 state directions are real and linked. Two of the agreements are drafts with blanks.
 - The practice building uses real promises. Its payments are only what the visitor types.
