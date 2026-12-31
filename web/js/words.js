@@ -473,8 +473,12 @@ w_noarea|The open map has no place called {a} yet. Pick "Use what you typed": yo
 w_else|Same name, somewhere else|यही नाम, कहीं और|हेच नाव, दुसरीकडे
 w_got|Name filled in. Add the area in the box below.|नाम भर गया। इलाक़ा नीचे के ख़ाने में जोड़ें।|नाव भरले. परिसर खालच्या रकान्यात जोडा.
 w_gotp|Name and area filled in from what you typed. To put a pin on the map too, type again and pick your area from the list.|नाम और इलाक़ा आपके लिखे से भर गए। नक़्शे पर पिन भी चाहिए तो फिर लिखें और सूची से अपना इलाक़ा चुनें।|नाव आणि परिसर तुम्ही लिहिल्याप्रमाणे भरले. नकाशावर पिनही हवी असेल तर पुन्हा लिहा आणि यादीतून तुमचा परिसर निवडा.
-w_gota|Your society's name is kept, and the pin goes on that area. The exact building is not on the open map yet.|आपकी सोसाइटी का नाम रखा गया, और पिन उस इलाक़े पर लगेगी। ठीक वही बिल्डिंग अभी खुले नक़्शे पर नहीं है।|तुमच्या सोसायटीचे नाव ठेवले, आणि पिन त्या परिसरावर लागेल. नेमकी इमारत अजून खुल्या नकाशावर नाही.
+w_gota|Your society's name is kept, and the pin starts on that area. Tap your exact building on the map below.|आपकी सोसाइटी का नाम रखा गया, और पिन उस इलाक़े पर है। नीचे नक़्शे पर अपनी असली बिल्डिंग दबाइए।|तुमच्या सोसायटीचे नाव ठेवले, आणि पिन त्या भागावर आहे. खाली नकाशावर तुमची नेमकी इमारत दाबा.
 w_gotb|Filled in from the map, with a pin on the building.|नक़्शे से भरा गया, बिल्डिंग पर पिन के साथ।|नकाशावरून भरले, इमारतीवर पिनसह.
+w_pinh|Now tap your exact building|अब अपनी असली बिल्डिंग दबाइए|आता तुमची नेमकी इमारत दाबा
+w_pinbtn|Tap your exact building on the map|नक़्शे पर अपनी असली बिल्डिंग दबाइए|नकाशावर तुमची नेमकी इमारत दाबा
+w_pinok|Pin moved onto the building you tapped. Your society's name stays as typed.|पिन आपकी दबाई बिल्डिंग पर आ गया। सोसाइटी का नाम वैसा ही रहा।|पिन तुम्ही दाबलेल्या इमारतीवर आला. सोसायटीचे नाव तसेच राहिले.
+w_pinhere|Pin put on the spot you tapped. Your society's name stays as typed.|पिन आपकी दबाई जगह पर लग गया। सोसाइटी का नाम वैसा ही रहा।|पिन तुम्ही दाबलेल्या जागी लागला. सोसायटीचे नाव तसेच राहिले.
 `;
 export const W = {}; for (const l of R.trim().split('\n')) { const [k, ...v] = l.split('|'); if (W[k] || v.length !== 3) throw Error('words: ' + k); W[k] = v; }
 // English, Hindi and Marathi sit in the tables. Every other language is one file in lang/, a key to its words, read only when it is chosen.

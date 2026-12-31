@@ -76,7 +76,9 @@ export async function mapBox(el, D) {
     pop.getElement().querySelector('[data-use]').onclick = () => pick(name, place, fl, lat, lng);
   };
   hit = p => map.queryRenderedFeatures(p, { layers: (ob ? ['ob'] : osm()).filter(id => map.getLayer(id)) })[0];
-  map.on('click', e => { if (e.originalEvent.target.closest('.pin')) return; if (map.getZoom() < 14.5) { st.textContent = x('mz'); return; } const f = hit(e.point); if (f) about(f, e.point); });
+  map.on('click', e => { if (e.originalEvent.target.closest('.pin')) return; if (map.getZoom() < 14.5) { st.textContent = x('mz'); return; } const f = hit(e.point); if (f) return about(f, e.point);
+    if (map.getZoom() < 16) return; const [lng, lat] = e.lngLat.toArray(), pop = card(`<h4>${x('mhere')}</h4><p>${x('mherep')}</p><p><button class="yes" data-use>${x('mhereb')}</button></p>`).setLngLat([lng, lat]).addTo(map);   // no outline drawn here: the pin can still go on this spot
+    pop.getElement().querySelector('[data-use]').onclick = () => pick('', '', 0, lat, lng); });
 
   } catch (e) { map = null; flat.classList.add('none'); flat.innerHTML = `<p>${x('mo2')}</p>`; st.textContent = x('mz0'); bug(e); }
   // suggestions while typing, grouped by town or district
@@ -104,4 +106,35 @@ export async function mapBox(el, D) {
       const r = await fetch('https://nominatim.openstreetmap.org/search?format=jsonv2&countrycodes=in&limit=1&q=' + encodeURIComponent(q)).then(r => r.json());
       if (!r[0]) return st.textContent = x('mx'); if (!map) return plain({ k: 'a', name: r[0].name || q, sub: r[0].display_name, g: '', at: [+r[0].lon, +r[0].lat] }); map.flyTo({ center: [+r[0].lon, +r[0].lat], zoom: ['building', 'amenity'].includes(r[0].category) ? 17.6 : 15.6, pitch: 50 }); st.textContent = x('mz'); } catch { st.textContent = x('mo'); } };
   el.querySelector('[data-near]').onclick = () => navigator.geolocation?.getCurrentPosition(p => map ? map.flyTo({ center: [p.coords.longitude, p.coords.latitude], zoom: 17, pitch: 50 }) : st.textContent = x('mo2'), () => { st.textContent = x('mx'); });
+}
+
+// The middle of an outline, and the outline of a tapped building nearest the tap.
+const centre = r => [r.reduce((a, p) => a + p[0], 0) / r.length, r.reduce((a, p) => a + p[1], 0) / r.length];
+const nearest = (map, f, at) => { const G = f.geometry.type === 'Polygon' ? [f.geometry.coordinates] : f.geometry.type === 'MultiPolygon' ? f.geometry.coordinates : [];
+  return G.sort((a, b) => { const A = map.project(centre(a[0])), B = map.project(centre(b[0])); return Math.hypot(A.x - at.x, A.y - at.y) - Math.hypot(B.x - at.x, B.y - at.y); })[0]; };
+
+/** A small map around one place, to tap the exact building. Every outline the open maps have is drawn, small homes too.
+ *  Where no outline is drawn, the tap puts the pin on that spot. `done` gets { spot: [lat, lng], fl, outline }. */
+export async function pinMap(el, at, done) {
+  el.innerHTML = `<div class="map"></div><p class="mute small" role="status">${x('mpin')}</p>`;
+  const box = el.querySelector('.map'), st = el.querySelector('[role=status]');
+  try {
+    await lib(); const g = window.maplibregl, pm = window.pmtiles; if (pm && !g.__pm) { g.addProtocol('pmtiles', new pm.Protocol().tile); g.__pm = 1; }
+    const map = new g.Map({ container: box, style: 'https://tiles.openfreemap.org/styles/liberty', center: at, zoom: 17.3, pitch: 45, maxBounds: [[60, 2], [104, 40]], maxPitch: 65,
+      attributionControl: { compact: true, customAttribution: '<a href="https://docs.overturemaps.org/attribution" target="_blank" rel="noopener">Overture Maps</a>' } });
+    map.addControl(new g.NavigationControl(), 'top-right'); let ob = false, mk = null;
+    const osm = () => map.getStyle().layers.filter(l => l['source-layer'] === 'building').map(l => l.id);
+    map.on('load', () => {
+      if (pm) try { map.addSource('ob', { type: 'vector', url: 'pmtiles://' + OVERTURE }); map.addLayer({ id: 'ob', type: 'fill-extrusion', source: 'ob', 'source-layer': 'building', minzoom: 13, filter: ['!=', ['get', 'is_underground'], true], paint: { 'fill-extrusion-color': '#e3d8c4', 'fill-extrusion-height': ['coalesce', ['get', 'height'], ['*', ['get', 'num_floors'], 3.2], 3], 'fill-extrusion-opacity': .94 } }); ob = true; osm().forEach(id => map.setLayoutProperty(id, 'visibility', 'none')); } catch { ob = false; }
+      map.addSource('mine', { type: 'geojson', data: { type: 'FeatureCollection', features: [] } }); map.addLayer({ id: 'mine', type: 'fill-extrusion', source: 'mine', paint: { 'fill-extrusion-color': '#b3302f', 'fill-extrusion-height': ['+', ['get', 'h'], .4], 'fill-extrusion-opacity': 1 } });
+    });
+    map.on('error', e => { if (e.sourceId === 'ob' && ob) { ob = false; map.getLayer('ob') && map.removeLayer('ob'); osm().forEach(id => map.setLayoutProperty(id, 'visibility', 'visible')); } });
+    map.on('click', e => {
+      const f = map.queryRenderedFeatures(e.point, { layers: (ob ? ['ob'] : osm()).filter(id => map.getLayer(id)) })[0], one = f && nearest(map, f, e.point), pr = f?.properties || {};
+      const h = +pr.height || +pr.render_height || 0, fl = +pr.num_floors || (h > 6 ? Math.round(h / 3.1) : 0), c = one ? centre(one[0]) : e.lngLat.toArray();
+      map.getSource('mine')?.setData(one ? { type: 'Feature', properties: { h: h || (fl ? fl * 3.2 : 3) }, geometry: { type: 'Polygon', coordinates: one } } : { type: 'FeatureCollection', features: [] });
+      mk?.remove(); mk = new g.Marker({ color: '#9a2a2c' }).setLngLat(c).addTo(map);
+      st.textContent = x(one ? 'mpin_b' : 'mpin_s'); done({ spot: [+c[1].toFixed(5), +c[0].toFixed(5)], fl, outline: !!one });
+    });
+  } catch { box.classList.add('none'); box.innerHTML = `<p>${x('mo3')}</p>`; st.textContent = ''; }
 }
