@@ -2,7 +2,19 @@
 // however the visitor did it. Tapping a step opens the right screen as the right person.
 import { t, esc } from './words.js';
 
+const read = (L, s) => s.find((e, i) => i >= s.from && e.do === 'terms' && Object.values(e.d || {}).some(x => x && x.ok === false)),
+  checked = (L, s) => s.find((e, i) => i >= s.from && e.do === 'terms' && Object.values(e.d || {}).some(x => x && x.ok === true));
 const TOURS = {
+  // the whole loop, in the order real life goes. 'at' is what to press, lit up on the screen
+  w: [
+    { id: 'w1', role: 'c', tab: 'sign', fill: true, at: '[data-tfill],[data-paste]', done: read },
+    { id: 'w2', role: 'c', tab: 'sign', at: '[data-okay]', done: checked },
+    { id: 'w3', role: 'c', tab: 'move', at: '.checks', done: (L, s) => s.find((e, i) => i >= s.from && e.do === 'ready' && e.d.on) },
+    { id: 'w4', role: 'f', tab: 'rent', at: '[data-do=got],[data-do=no]', done: (L, s) => s.find((e, i) => i >= s.from && e.by === 'f' && (e.do === 'got' || e.do === 'no' || e.do === 'many')) },
+    { id: 'w5', role: 'f', tab: 'rent', ask: true, at: '#ask input', done: (L, s, x) => x.chat.some(c => c.a && !c.err) },
+    { id: 'w6', role: 'b', tab: 'rent', mine: true, at: '[data-do=said]', done: (L, s) => s.find((e, i) => i >= s.from && e.do === 'said') },
+    { id: 'w7', role: 'c', tab: 'file', at: '[data-paperopen]', done: (L, s, x) => x.opened },
+  ],
   c: [
     { id: 'c1', role: 'c', tab: 'sign', fill: true, done: (L, s) => s.find((e, i) => i >= s.from && e.do === 'terms' && Object.values(e.d || {}).some(x => x && x.ok === false)) },
     { id: 'c2', role: 'c', tab: 'sign', done: (L, s) => s.find((e, i) => i >= s.from && e.do === 'terms' && Object.values(e.d || {}).some(x => x && x.ok === true)) },
@@ -29,7 +41,7 @@ function state(k) {
   s.from = r.from; for (const st of TOURS[k]) if (!got.has(st.id) && st.done(L, s, X)) got.add(st.id);
   r.got = [...got]; run[k] = r; mem.set('run', run); return r;
 }
-function begin(k) { const run = mem.get('run', {}); run[k] = { id: X.book.id, from: X.book.log.length, got: [] }; mem.set('run', run); mem.set('on', k); small = false; go(TOURS[k][0]); paint(); }
+function begin(k) { const run = mem.get('run', {}); run[k] = { id: X.book.id, from: X.book.log.length, got: [] }; mem.set('run', run); mem.set('on', k); small = false; go(TOURS[k][0]); paint(); setTimeout(() => light(TOURS[k][0], true), 500); }
 function go(st) { document.dispatchEvent(new CustomEvent('vachan:go', { detail: { role: st.role, tab: st.tab, mine: st.mine, ask: st.ask, fill: st.fill } })); }
 
 function paint() {
@@ -37,19 +49,25 @@ function paint() {
   if (!el) { el = document.createElement('div'); el.className = 'tour'; el.setAttribute('role', 'region'); el.setAttribute('aria-label', t('tr_h')); document.body.append(el); new ResizeObserver(() => document.documentElement.style.setProperty('--tourh', el.offsetHeight + 'px')).observe(el); }
   const k = mem.get('on', ''), r = k && state(k);
   if (!k || !r) { el.className = 'tour pick' + (mem.get('shut', innerWidth < 720) ? ' shut' : '');
-    el.innerHTML = mem.get('shut', innerWidth < 720) ? `<button class="tb" data-topen>${t('tr_h')}</button>` : `<header><b>${t('tr_h')}</b><button class="q" data-tshut aria-label="${t('tr_close')}">✕</button></header><p>${t('tr_p')}</p><div class="tp">${['c', 'f', 'b'].map(x => `<button data-tour="${x}"><b>${t('tr_' + x)}</b><small>${t('tr_' + x + 'p')}</small></button>`).join('')}</div>`; return; }
+    el.innerHTML = mem.get('shut', innerWidth < 720) ? `<button class="tb" data-topen>${t('tr_h')}</button>` : `<header><b>${t('tr_h')}</b><button class="q" data-tshut aria-label="${t('tr_close')}">✕</button></header><button class="yes big" data-tour="w"><b>${t('tr_w')}</b><small>${t('tr_wp')}</small></button><p class="mute">${t('tr_short')}</p><div class="tp">${['c', 'f', 'b'].map(x => `<button data-tour="${x}"><b>${t('tr_' + x)}</b><small>${t('tr_' + x + 'p')}</small></button>`).join('')}</div>`; return; }
   const S = TOURS[k], got = new Set(r.got), cur = S.find(s => !got.has(s.id)), n = got.size, all = n === S.length;
   el.className = 'tour' + (small ? ' small' : '');
   el.innerHTML = `<header><button class="tb" data-tsmall aria-expanded="${!small}"><b>${t('tr_' + k)}</b><span>${all ? t('tr_done') : t('tr_of', { a: n, b: S.length })}</span></button><button class="q" data-tend aria-label="${t('tr_close')}">✕</button></header>`
-    + `<ol>${S.map((s, i) => `<li class="${got.has(s.id) ? 'ok' : s === cur ? 'now' : ''}"><button data-tstep="${i}"><i aria-hidden="true"></i><span><b>${t('tr_' + s.id)}</b>${s === cur ? `<small>${t('tr_' + s.id + 'h')}</small>` : ''}</span></button>${s === cur && s.fill && X.paper?.words && X.tab === 'sign' && X.role === 'c' ? `<button class="q fill" data-tfill>${t('tr_fill')}</button>` : ''}</li>`).join('')}</ol>`
-    + (all ? `<p class="good">${t('tr_end_' + k)}</p><div class="tp2">${['c', 'f', 'b'].filter(x => x !== k).map(x => `<button data-tour="${x}">${t('tr_' + x)}</button>`).join('')}</div>` : '');
+    + `<ol>${S.map((s, i) => `<li class="${got.has(s.id) ? 'ok' : s === cur ? 'now' : ''}"><button data-tstep="${i}"><i aria-hidden="true"></i><span><b>${t('tr_' + s.id)}</b>${s === cur ? `<small>${t('tr_' + s.id + 'h')}</small>` : ''}</span></button>${s === cur && s.fill && X.paper?.words && X.tab === 'sign' && X.role === 'c' ? `<button class="yes fill" data-tfill>${t('tr_fill')}</button>` : ''}${s === cur && (s.role !== X.role || s.tab !== X.tab) ? `<button class="yes fill" data-tstep="${i}">${t('tr_here')} ›</button>` : ''}</li>`).join('')}</ol>`
+    + (all ? `<p class="good">${t('tr_end_' + k)}</p><div class="tp2">${['w', 'c', 'f', 'b'].filter(x => x !== k).map(x => `<button data-tour="${x}">${t('tr_' + x)}</button>`).join('')}</div>` : '');
+  light(cur);
+}
+/** Puts a glow on the thing to press for the current step, when that screen is open. */
+function light(st, scroll) {
+  document.querySelectorAll('.here').forEach(e => e.classList.remove('here'));
+  if (!st?.at || st.role !== X?.role || st.tab !== X?.tab) return; requestAnimationFrame(() => { const e = document.querySelector(st.at); if (!e) return; e.classList.add('here'); if (scroll) e.scrollIntoView({ block: 'center', behavior: 'smooth' }); });
 }
 
 document.addEventListener('vachan:drawn', e => { X = e.detail; paint(); });
 document.addEventListener('click', e => {
   const b = e.target.closest('[data-tour],[data-tstep],[data-tend],[data-tshut],[data-topen],[data-tsmall],[data-tfill]'); if (!b || !el?.contains(b)) return; const d = b.dataset;
   if ('tour' in d) return begin(d.tour);
-  if ('tstep' in d) { const k = mem.get('on', ''); return go(TOURS[k][+d.tstep]); }
+  if ('tstep' in d) { const k = mem.get('on', ''), st = TOURS[k][+d.tstep]; go(st); return setTimeout(() => light(st, true), 400); }
   if ('tend' in d) { mem.set('on', ''); return paint(); }
   if ('tshut' in d) { mem.set('shut', true); return paint(); }
   if ('topen' in d) { mem.set('shut', false); return paint(); }

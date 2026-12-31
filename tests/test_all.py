@@ -120,3 +120,17 @@ class Book(unittest.TestCase):
 
 
 if __name__ == '__main__': unittest.main()
+
+
+class Demos(unittest.TestCase):
+    def test_cases_across_india_open_with_their_state_rule(self):
+        from vachan import papers
+        states = {c['state'] for c in papers.CASES}
+        self.assertTrue({'MH', 'GJ', 'TN', 'HR', 'KA'} <= states)
+        b = book.new({'case': 'patelbaug'}); v = book.view(b, 'c', None)
+        self.assertEqual(len(b['flats']), 192); self.assertEqual(v['need']['yes'], 144); self.assertTrue(v['need']['yesOk'])   # 156 of 192 is above 75%
+        self.assertEqual(v['law']['pct'], '75%')
+        v = book.view(book.new({'case': 'greengardens'}), 'c', None); self.assertEqual(v['need']['yes'], 72)                     # two-thirds of 108
+        v = book.view(book.new({'case': 'maruthi'}), 'c', None); self.assertEqual((v['need']['quorum'], v['need']['yes']), (15, 12)); self.assertIsNone(v['law'])
+        for c in papers.CASES:
+            self.assertTrue(c['url'].startswith('https://') and c['steps'] and c['court'])

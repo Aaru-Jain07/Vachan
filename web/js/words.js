@@ -396,6 +396,73 @@ from_cc|from the commencement certificate|कमेंसमेंट सर्�
 from_ho|from leaving home|घर छोड़ने से|घर सोडल्यापासून
 only_c|The committee fills this in.|यह कमेटी भरती है।|हे कमिटी भरते.
 adv|Vachan keeps records and does sums. It is not a lawyer.|वचन रिकॉर्ड रखता है और हिसाब करता है। यह वकील नहीं है।|वचन नोंदी ठेवते आणि हिशोब करते. ते वकील नाही.
+tr_w|Walk me through it|मुझे पूरा करके दिखाएँ|मला पूर्ण करून दाखवा
+tr_wp|Seven steps, about three minutes. You play the committee, a family and the builder, in the order real life goes.|सात क़दम, करीब तीन मिनट। आप कमेटी, एक परिवार और बिल्डर बनते हैं, उसी क्रम में जैसे असल में होता है।|सात पावले, सुमारे तीन मिनिटे. तुम्ही कमिटी, एक कुटुंब आणि बिल्डर बनता, प्रत्यक्षात होते त्याच क्रमाने.
+tr_end_w|That is the whole loop. To do it for your own building, go back and press Set up my building.|यही पूरा चक्र है। अपनी बिल्डिंग के लिए, पीछे जाकर मेरी बिल्डिंग जोड़ें दबाएँ।|हेच पूर्ण चक्र आहे. आपल्या इमारतीसाठी, मागे जाऊन माझी इमारत जोडा दाबा.
+tr_short|Or a short tour of one side|या किसी एक पक्ष का छोटा टूर|किंवा एका बाजूची छोटी फेरी
+tr_here|Take me there|मुझे वहाँ ले चलें|मला तिथे न्या
+tr_w1|Add the agreement|करारनामा जोड़ें|करार जोडा
+tr_w1h|You are the committee. Press Paste lines from this agreement, then press Read it. Vachan finds each promise and the clause it is in.|आप कमेटी हैं। इस करारनामे की PDF की लाइनें चिपकाएँ दबाएँ, फिर पढ़ें दबाएँ। Vachan हर वादा और उसकी धारा ढूँढता है।|तुम्ही कमिटी आहात. या कराराच्या PDF मधील ओळी चिकटवा दाबा, मग वाचा दाबा. Vachan प्रत्येक वचन आणि त्याचे कलम शोधते.
+tr_w2|Check one promise|एक वादा जाँचें|एक वचन तपासा
+tr_w2h|Look at a promise Vachan just found. If the figure matches the quoted words, press This is right. Only checked promises count.|Vachan का अभी ढूँढा एक वादा देखें। अगर रकम उद्धृत शब्दों से मिलती है, तो यह सही है दबाएँ। सिर्फ़ जाँचे वादे गिने जाते हैं।|Vachan ने आत्ता शोधलेले एक वचन पाहा. रक्कम उद्धृत शब्दांशी जुळत असेल तर हे बरोबर आहे दाबा. फक्त तपासलेली वचने मोजली जातात.
+tr_w3|Tick what is in hand before families leave|घर छोड़ने से पहले जो हाथ में है उस पर टिक करें|घर सोडण्यापूर्वी जे हातात आहे त्यावर खूण करा
+tr_w3h|In Move out, tick one of the six checks, like the bank guarantee. The ready-to-leave sign waits until all six are ticked.|घर छोड़ना टैब में छह जाँचों में से एक पर टिक करें, जैसे बैंक गारंटी। घर छोड़ने का संकेत तब तक रुका रहता है जब तक छहों पर टिक न हो।|घर सोडणे टॅबमध्ये सहा तपासण्यांपैकी एकावर खूण करा, जसे बँक हमी. घर सोडण्याचा संकेत सहाही खुणा होईपर्यंत थांबतो.
+tr_w4|See it as a family|परिवार बनकर देखें|कुटुंब म्हणून पाहा
+tr_w4h|You are now one family. On any month, press It came or Did not come. Your window on the building lights up or goes dark.|अब आप एक परिवार हैं। किसी भी महीने पर मिल गया या नहीं आया दबाएँ। बिल्डिंग पर आपकी खिड़की जलती या बुझती है।|आता तुम्ही एक कुटुंब आहात. कोणत्याही महिन्यावर मिळाले किंवा आले नाही दाबा. इमारतीवरची तुमची खिडकी उजळते किंवा अंधारते.
+tr_w5|Ask Vachan a question|Vachan से सवाल पूछें|Vachan ला प्रश्न विचारा
+tr_w5h|Type a question, like When does our rent go up? The answer names the clause it comes from.|कोई सवाल लिखें, जैसे हमारा किराया कब बढ़ेगा? जवाब बताता है कि वह किस धारा से है।|एखादा प्रश्न लिहा, जसे आमचे भाडे कधी वाढेल? उत्तर सांगते की ते कोणत्या कलमातून आहे.
+tr_w6|Be the builder: say a payment went out|बिल्डर बनें: बताएँ कि भुगतान गया|बिल्डर बना: पैसे पाठवल्याचे सांगा
+tr_w6h|You are now the builder. Press I paid this on a month and type the bank reference. The family still has to say it came.|अब आप बिल्डर हैं। किसी महीने पर मैंने दे दिया दबाएँ और बैंक रेफ़रेंस लिखें। मिला या नहीं, यह परिवार ही बताएगा।|आता तुम्ही बिल्डर आहात. एखाद्या महिन्यावर मी दिले दाबा आणि बँक संदर्भ लिहा. मिळाले की नाही हे कुटुंबच सांगेल.
+tr_w7|Open the evidence file|सबूत की फ़ाइल खोलें|पुराव्याची फाइल उघडा
+tr_w7h|Back as the committee. In File, press Open the file. It is the dated record you would take to a lawyer or the registrar.|फिर से कमेटी। फ़ाइल टैब में फ़ाइल खोलें दबाएँ। यह तारीख़ वाला रिकॉर्ड है जो आप वकील या रजिस्ट्रार के पास ले जाएँगे।|पुन्हा कमिटी. फाइल टॅबमध्ये फाइल उघडा दाबा. ही तारखांसह नोंद आहे जी तुम्ही वकील किंवा निबंधकांकडे न्याल.
+w_lead|Three ways in. Pick the one that fits you.|शुरू करने के तीन रास्ते। जो आप पर लागू हो, वह चुनें।|सुरू करण्याचे तीन मार्ग. तुम्हाला लागू होणारा निवडा.
+w_1|Set up my building|मेरी बिल्डिंग जोड़ें|माझी इमारत जोडा
+w_1p|For the committee, or any member who has the agreement. About five minutes.|कमेटी के लिए, या किसी भी सदस्य के लिए जिसके पास करारनामा है। करीब पाँच मिनट।|कमिटीसाठी, किंवा करार असलेल्या कोणत्याही सभासदासाठी. सुमारे पाच मिनिटे.
+w_2|See a demo first|पहले डेमो देखें|आधी डेमो पाहा
+w_2p|Real societies from court papers, in five states. One tap opens one.|अदालती काग़ज़ों से असली सोसाइटी, पाँच राज्यों में। एक टैप में खुलती है।|न्यायालयीन कागदांतील खऱ्या सोसायट्या, पाच राज्यांत. एका टॅपमध्ये उघडते.
+w_3|I got a link|मुझे लिंक मिला है|मला लिंक मिळाली आहे
+w_3p|Families and the builder open the link the committee sent them.|परिवार और बिल्डर वह लिंक खोलते हैं जो कमेटी ने भेजा।|कुटुंबे आणि बिल्डर कमिटीने पाठवलेली लिंक उघडतात.
+w_3x|Open the link on your phone. It goes straight to your own flat, and only yours. Lost it? Ask the committee to send it again. They find it under File, Links to share.|अपने फ़ोन पर लिंक खोलें। वह सीधे आपके अपने घर पर ले जाता है, सिर्फ़ आपके। खो गया? कमेटी से दोबारा भेजने को कहें। उन्हें यह फ़ाइल, भेजने वाले लिंक में मिलेगा।|आपल्या फोनवर लिंक उघडा. ती थेट तुमच्या स्वतःच्या घरावर जाते, फक्त तुमच्या. हरवली? कमिटीला पुन्हा पाठवायला सांगा. त्यांना ती फाइल, पाठवायच्या लिंकमध्ये मिळेल.
+w_how|What happens next|आगे क्या होता है|पुढे काय होते
+w_how1|Find your building and make it here|अपनी बिल्डिंग ढूँढें और यहाँ बनाएँ|आपली इमारत शोधा आणि इथे तयार करा
+w_how2|Add your agreement: the PDF or its text|अपना करारनामा जोड़ें: PDF या उसका टेक्स्ट|आपला करार जोडा: PDF किंवा त्याचा मजकूर
+w_how3|Check each promise Vachan finds|Vachan के ढूँढे हर वादे को जाँचें|Vachan ने शोधलेले प्रत्येक वचन तपासा
+w_how4|Send each family and the builder its own link|हर परिवार और बिल्डर को उसका अपना लिंक भेजें|प्रत्येक कुटुंबाला आणि बिल्डरला त्यांची स्वतःची लिंक पाठवा
+w_howp|Inside your building, Vachan shows these steps again and ticks each one when it is done.|आपकी बिल्डिंग के अंदर Vachan ये क़दम फिर दिखाता है और हर क़दम पूरा होने पर टिक करता है।|तुमच्या इमारतीत Vachan ही पावले पुन्हा दाखवते आणि प्रत्येक पूर्ण झाल्यावर खूण करते.
+w_find|Find your building|अपनी बिल्डिंग ढूँढें|आपली इमारत शोधा
+w_findp|Type its name, street or area. Pick it from the list, or just fill in the boxes below.|उसका नाम, गली या इलाक़ा लिखें। सूची से चुनें, या नीचे के ख़ाने ख़ुद भरें।|तिचे नाव, रस्ता किंवा परिसर लिहा. यादीतून निवडा, किंवा खालील रकाने स्वतः भरा.
+w_findn|Nothing found. Fill in the boxes below instead.|कुछ नहीं मिला। नीचे के ख़ाने ख़ुद भरें।|काहीच सापडले नाही. खालील रकाने स्वतः भरा.
+w_make|Create my building|मेरी बिल्डिंग बनाएँ|माझी इमारत तयार करा
+dm_h|Demo buildings across India|पूरे भारत की डेमो बिल्डिंगें|संपूर्ण भारतातील डेमो इमारती
+dm_p|Each one is a real society from a public court paper or news report. A demo keeps only what the paper says, and what you try stays on this device.|हर एक किसी सार्वजनिक अदालती काग़ज़ या ख़बर से असली सोसाइटी है। डेमो में सिर्फ़ वही है जो काग़ज़ में लिखा है, और आप जो आज़माते हैं वह इसी डिवाइस पर रहता है।|प्रत्येक इमारत सार्वजनिक न्यायालयीन कागद किंवा वृत्तातील खरी सोसायटी आहे. डेमोत फक्त कागदात जे आहे तेच असते, आणि तुम्ही जे करून पाहता ते याच उपकरणावर राहते.
+dm_full|Full walk-through, all three sides|पूरा अभ्यास, तीनों पक्ष|पूर्ण सराव, तिन्ही बाजू
+dm_fullp|A real published agreement from Navi Mumbai. You add it, check it, and play each side.|नवी मुंबई का एक असली छपा करारनामा। आप उसे जोड़ते, जाँचते और हर पक्ष बनते हैं।|नवी मुंबईचा एक खरा प्रकाशित करार. तुम्ही तो जोडता, तपासता आणि प्रत्येक बाजू बनता.
+dm_open|Open demo|डेमो खोलें|डेमो उघडा
+dm_choose|Shows: the members' vote, checked against that state's rule|दिखाता है: सदस्यों का मत, उस राज्य के नियम से जाँचा हुआ|दाखवते: सभासदांचे मत, त्या राज्याच्या नियमाशी तपासलेले
+dm_sign|Shows: which promises were never written down|दिखाता है: कौन से वादे कभी लिखे ही नहीं गए|दाखवते: कोणती वचने कधी लिहिलीच गेली नाहीत
+dm_build|Shows: how late it is, and what is owed|दिखाता है: कितनी देर हो चुकी है, और कितना बकाया है|दाखवते: किती उशीर झाला आहे, आणि किती थकले आहे
+sy_h|What happened, from the paper|क्या हुआ, काग़ज़ के अनुसार|काय घडले, कागदानुसार
+sy_src|Read the source|स्रोत पढ़ें|स्रोत वाचा
+c_meetl|For {n} members, {y} must say yes. This state's rule asks for {p} of all members.|{n} सदस्यों में {y} की हाँ ज़रूरी। इस राज्य का नियम सभी सदस्यों में {p} माँगता है।|{n} सभासदांपैकी {y} जणांचा होकार हवा. या राज्याचा नियम सर्व सभासदांपैकी {p} मागतो.
+gd_h|Set up your building|अपनी बिल्डिंग तैयार करें|आपली इमारत तयार करा
+gd_of|{a} of {b} done|{b} में से {a} पूरे|{b} पैकी {a} पूर्ण
+gd_hide|Hide these steps|ये क़दम छिपाएँ|ही पावले लपवा
+gd_show|Show the setup steps|तैयारी के क़दम दिखाएँ|तयारीची पावले दाखवा
+gd_go|Do it now|अभी करें|आत्ता करा
+gd_all|Your building is set up. Each family's window lights up as they mark their rent.|आपकी बिल्डिंग तैयार है। हर परिवार के किराया दर्ज करते ही उसकी खिड़की जल उठती है।|तुमची इमारत तयार आहे. प्रत्येक कुटुंब भाडे नोंदवताच त्याची खिडकी उजळते.
+gd_1|Building added|बिल्डिंग जुड़ गई|इमारत जोडली
+gd_1h|Done. Your building and its flats are saved.|हो गया। आपकी बिल्डिंग और उसके घर सहेजे गए।|झाले. तुमची इमारत आणि तिची घरे जतन झाली.
+gd_2|Add your agreement|अपना करारनामा जोड़ें|आपला करार जोडा
+gd_2h|In Sign, choose the PDF or paste its text, then press Read it.|करार टैब में PDF चुनें या टेक्स्ट चिपकाएँ, फिर पढ़ें दबाएँ।|करार टॅबमध्ये PDF निवडा किंवा मजकूर चिकटवा, मग वाचा दाबा.
+gd_3|Check every promise|हर वादा जाँचें|प्रत्येक वचन तपासा
+gd_3h|For each promise, compare the figure with the quoted words and press This is right, or fix it.|हर वादे की रकम उद्धृत शब्दों से मिलाएँ और यह सही है दबाएँ, या उसे ठीक करें।|प्रत्येक वचनाची रक्कम उद्धृत शब्दांशी जुळवा आणि हे बरोबर आहे दाबा, किंवा दुरुस्त करा.
+gd_4|Add the key dates|ज़रूरी तारीख़ें डालें|महत्त्वाच्या तारखा टाका
+gd_4h|In Move out, add when the agreement was signed and when families left. Rent is counted from these.|घर छोड़ना टैब में बताएँ कि करारनामा कब हुआ और परिवार कब निकले। किराया इन्हीं से गिना जाता है।|घर सोडणे टॅबमध्ये करार कधी झाला आणि कुटुंबे कधी निघाली ते टाका. भाडे यांवरूनच मोजले जाते.
+gd_5|Send each family its link|हर परिवार को उसका लिंक भेजें|प्रत्येक कुटुंबाला त्याची लिंक पाठवा
+gd_5h|In File, under Links to share, send each flat its own link on WhatsApp, or copy it.|फ़ाइल टैब में, भेजने वाले लिंक में, हर घर को उसका अपना लिंक WhatsApp पर भेजें या कॉपी करें।|फाइल टॅबमध्ये, पाठवायच्या लिंकमध्ये, प्रत्येक घराला त्याची स्वतःची लिंक WhatsApp वर पाठवा किंवा कॉपी करा.
+gd_6|Send the builder its link|बिल्डर को उसका लिंक भेजें|बिल्डरला त्याची लिंक पाठवा
+gd_6h|The builder's link lets them say what was paid, with the bank reference. Only families and you can say it came.|बिल्डर के लिंक से वह बताता है कि क्या दिया, बैंक रेफ़रेंस के साथ। मिला यह सिर्फ़ परिवार और आप कह सकते हैं।|बिल्डरच्या लिंकमधून तो काय दिले ते बँक संदर्भासह सांगतो. मिळाले हे फक्त कुटुंबे आणि तुम्ही सांगू शकता.
+hw_nav|How to use|कैसे इस्तेमाल करें|कसे वापरावे
 `;
 export const W = {}; for (const l of R.trim().split('\n')) { const [k, ...v] = l.split('|'); if (W[k] || v.length !== 3) throw Error('words: ' + k); W[k] = v; }
 // English, Hindi and Marathi sit in the tables. Every other language is one file in lang/, a key to its words, read only when it is chosen.

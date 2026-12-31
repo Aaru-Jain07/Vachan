@@ -103,7 +103,8 @@ def new(d):
             c, b['terms'] = papers.case(d['case'])
         except StopIteration:
             raise Bad(400, 'The paper does not give enough to open this building')
-        b.update(name=c['name'], place=c['area'], case=c['id'], end=c['end'], dates={**b['dates'], **c['dates']}, flats=flats([{'no': str(i + 1), 'floor': i // 4 + 1} for i in range(c['flats'])]))
+        per = c.get('per', 4)
+        b.update(name=c['name'], place=c['area'], case=c['id'], state=c['state'], builder=c.get('builder', ''), end=c['end'], dates={**b['dates'], **c['dates']}, meet=dict(c.get('meet') or {}), flats=flats([{'no': f'{i // per + 1}{i % per + 1:02d}' if per > 4 else str(i + 1), 'floor': i // per + 1} for i in range(c['flats'])]))
     if isinstance(d.get('spot'), list) and len(d['spot']) == 2:                # the building picked on the map
         b['spot'] = [num(d['spot'][0], 6, 38, 'Latitude'), num(d['spot'][1], 68, 98, 'Longitude')]
     log(b, 'c', None, 'new', {'name': b['name'], 'flats': len(b['flats'])})
@@ -183,7 +184,7 @@ def view(b, role, flat, today=None):
            'snags': [x for x in b['snags'] if role in 'cb' or (flat and x['flat'] == flat['id'])], 'talk': [x for x in b['talk'] if role == 'c' or x['to'] == 'all' or (role == 'b' and x['to'] == 'b') or (flat and x.get('flat') == flat['id'])][-60:],
            'record': record(b, today), 'newArea': a, 'rera': b.get('rera', ''), 'steps': b.get('steps', {}), 'issues': [x for x in b.get('issues', []) if role in 'cb' or (flat and x['flat'] == flat['id'])][-80:], 'case': b.get('case', ''), 'spot': b.get('spot')}
     if role == 'c':
-        out.update(keys=b['keys'], offers=b['offers'], worth=[money.offer(o, next((p['flats'] or None for p in papers.PAPERS if p['id'] == o['src']), None) if o['src'] else len(b['flats']), sum(f['area'] for f in b['flats']) / len(b['flats'])) for o in b['offers']], meet=b['meet'], need=money.meeting(len(b['flats']), b['meet'].get('present'), b['meet'].get('yes')))
+        out.update(keys=b['keys'], offers=b['offers'], worth=[money.offer(o, next((p['flats'] or None for p in papers.PAPERS if p['id'] == o['src']), None) if o['src'] else len(b['flats']), sum(f['area'] for f in b['flats']) / len(b['flats'])) for o in b['offers']], meet=b['meet'], need=money.meeting(len(b['flats']), b['meet'].get('present'), b['meet'].get('yes'), papers.LAWS.get(b.get('state', ''))), law=papers.LAWS.get(b.get('state', '')))
     if role in 'cf':
         out['log'] = [e for e in b['log'] if role == 'c' or not e['flat'] or (flat and e['flat'] == flat['no'])][-200:]
     return out

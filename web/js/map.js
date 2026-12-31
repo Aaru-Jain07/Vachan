@@ -11,6 +11,13 @@ const INDIA = [68.1, 6.5, 97.5, 35.7], SRC = { OpenStreetMap: 'OpenStreetMap', '
 const kind = p => p.osm_key === 'building' || p.type === 'house' ? 'b' : p.type === 'street' ? 's' : ['city', 'state', 'county'].includes(p.type) ? 'c' : 'a';
 const deb = (f, ms) => { let h; return (...a) => { clearTimeout(h); h = setTimeout(() => f(...a), ms); }; };
 
+/** Places in India that match what was typed: buildings, streets, areas and towns. */
+export const places = async q => {
+    let r; try { r = await fetch(`https://photon.komoot.io/api/?limit=12&bbox=${INDIA.join(',')}&q=${encodeURIComponent(q)}`).then(r => { if (!r.ok) throw 0; return r.json(); }); }
+    catch { r = await fetch('/api/place', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ q }) }).then(r => { if (!r.ok) throw 0; return r.json(); }); }   // the same search, asked by our server
+    return (r.features || []).filter(f => f.properties.countrycode === 'IN' && (f.properties.name || f.properties.street)).map(f => { const p = f.properties, k = kind(p); return { k, name: p.name || [p.housenumber, p.street].filter(Boolean).join(' '), sub: [p.street !== p.name && p.street, p.district || p.locality, p.city !== p.name && p.city].filter(Boolean).join(', '), g: [p.city || p.county, p.state].filter((v, i, A) => v && A.indexOf(v) === i).join(', ') || 'India', at: f.geometry.coordinates, ext: p.extent }; }).filter((s, i, A) => A.findIndex(o => o.name === s.name && o.sub === s.sub && o.k === s.k) === i);
+};
+
 export async function mapBox(el, D) {
   el.innerHTML = `<form class="find" autocomplete="off"><div class="combo"><input name="q" required placeholder="${x('ms')}" aria-label="${x('ms')}" role="combobox" aria-expanded="false" aria-controls="sugs" aria-autocomplete="list"><ul id="sugs" role="listbox" hidden></ul></div><button class="yes">${x('mb')}</button><button type="button" data-near>${x('mn')}</button><span role="status">${x('mz0')}</span></form><div class="map"></div><p class="mute small">${x('msrc')}</p>`;
   const st = el.querySelector('[role=status]'), box = el.querySelector('input'), list = el.querySelector('#sugs'), P = [...D.cases.map(c => ({ ...c, open: c.flats ? 'case' : '' })), ...D.papers.map(p => ({ ...p, area: D.spots[p.id][2], spot: D.spots[p.id][0], exact: D.spots[p.id][1], open: 'paper' }))];
@@ -76,11 +83,7 @@ export async function mapBox(el, D) {
     list.innerHTML = Object.entries(by).map(([g, L]) => `<li class="grp" role="presentation">${esc(g)}</li>` + L.map(([s, i]) => `<li role="option" id="sg${i}" data-i="${i}" aria-selected="${i === at}"><span><b>${esc(s.name)}</b><small>${esc(s.sub)}</small></span><em class="k">${x('mk_' + s.k)}</em></li>`).join('')).join('');
     list.hidden = false; box.setAttribute('aria-expanded', 'true'); box.setAttribute('aria-activedescendant', at >= 0 ? 'sg' + at : '');
   };
-  const look = async q => {
-    let r; try { r = await fetch(`https://photon.komoot.io/api/?limit=12&bbox=${INDIA.join(',')}&q=${encodeURIComponent(q)}`).then(r => { if (!r.ok) throw 0; return r.json(); }); }
-    catch { r = await fetch('/api/place', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ q }) }).then(r => { if (!r.ok) throw 0; return r.json(); }); }   // the same search, asked by our server
-    return (r.features || []).filter(f => f.properties.countrycode === 'IN' && (f.properties.name || f.properties.street)).map(f => { const p = f.properties, k = kind(p); return { k, name: p.name || [p.housenumber, p.street].filter(Boolean).join(' '), sub: [p.street !== p.name && p.street, p.district || p.locality, p.city !== p.name && p.city].filter(Boolean).join(', '), g: [p.city || p.county, p.state].filter((v, i, A) => v && A.indexOf(v) === i).join(', ') || 'India', at: f.geometry.coordinates, ext: p.extent }; }).filter((s, i, A) => A.findIndex(o => o.name === s.name && o.sub === s.sub && o.k === s.k) === i);
-  };
+  const look = places;
   const go = s => { shut(); box.value = s.name; st.textContent = x(s.k === 'b' ? 'mz2' : 'mz');
     if (!map) return plain(s);
     if (s.ext && s.k === 'c') map.fitBounds([[s.ext[0], s.ext[3]], [s.ext[2], s.ext[1]]], { padding: 20, pitch: 0 });

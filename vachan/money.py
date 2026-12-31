@@ -183,9 +183,12 @@ def offer(o, flats, area):
             'months': (t.get('months') or {}).get('amt'), 'grace': (t.get('grace') or {}).get('amt', 0)}
 
 
-def meeting(members, present=None, yes=None):
-    """The 4 July 2019 directions: two-thirds must attend and 51% of ALL members must agree. Fractions go up."""
+def meeting(members, present=None, yes=None, law=None):
+    """The 4 July 2019 directions: two-thirds must attend and 51% of ALL members must agree. Fractions go up.
+    Another state's rule, when a published source gives it (papers.LAWS), sets only the share that must agree."""
     q, a = -(-members * 2 // 3), -(-members * 51 // 100)
+    if law:
+        n, d = law['yes']; q, a = 0, -(-members * n // d)
     o = {'quorum': q, 'yes': a, 'ask': -(-members // 5)}
     if present is not None:
         o['quorumOk'] = present >= q
