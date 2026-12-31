@@ -1,10 +1,12 @@
 // The camera's work: contact shade, haze lit by the lamps, sun shafts, glow and film colour. Each part steps down on a slow machine.
 import * as T from 'three';
-export const NOISE = `float h3(vec3 p){p=fract(p*.3183+.1);p*=17.;return fract(p.x*p.y*p.z*(p.x+p.y+p.z));}
-float n3(vec3 x){vec3 i=floor(x),f=fract(x);f=f*f*(3.-2.*f);return mix(mix(mix(h3(i),h3(i+vec3(1,0,0)),f.x),mix(h3(i+vec3(0,1,0)),h3(i+vec3(1,1,0)),f.x),f.y),mix(mix(h3(i+vec3(0,0,1)),h3(i+vec3(1,0,1)),f.x),mix(h3(i+vec3(0,1,1)),h3(i+vec3(1,1,1)),f.x),f.y),f.z);}
+export const NOISE = `uniform sampler2D tZ;
+float n3(vec3 x){vec3 i=floor(x),f=fract(x);f=f*f*(3.-2.*f);vec2 q=i.xy+vec2(37.,17.)*i.z+f.xy,r=textureLod(tZ,(q+.5)/256.,0.).rg;return mix(r.x,r.y,f.z);}
 float fb(vec3 p){float a=0.,s=.5;for(int i=0;i<4;i++){a+=s*n3(p);p=p*2.03+7.;s*=.5;}return a;}`;
+/** The noise lives in a small picture: the graphics card reads it instead of working it out, and the shaders build many times faster. */
+export const GRAIN = { value: (() => { const a = new Uint8Array(65536), d = new Uint8Array(262144); let s = 7; for (let i = 0; i < 65536; i++) a[i] = (s = Math.imul(s, 1664525) + 1013904223 | 0) >>> 24; for (let y = 0; y < 256; y++) for (let x = 0; x < 256; x++) { const i = y * 256 + x; d[i * 4] = a[i]; d[i * 4 + 1] = a[(y + 17 & 255) * 256 + (x + 37 & 255)]; } const t = new T.DataTexture(d, 256, 256); t.wrapS = t.wrapT = T.RepeatWrapping; t.magFilter = t.minFilter = T.LinearFilter; t.needsUpdate = true; return t; })() };
 const VS = 'varying vec2 u;void main(){u=uv;gl_Position=vec4(position.xy,0.,1.);}', quad = new T.Mesh(new T.PlaneGeometry(2, 2)), qs = new T.Scene(), qc = new T.OrthographicCamera(-1, 1, 1, -1, 0, 1); quad.frustumCulled = false; qs.add(quad);
-const pass = (f, U) => new T.ShaderMaterial({ vertexShader: VS, fragmentShader: 'varying vec2 u;' + f, uniforms: Object.fromEntries(Object.entries(U).map(([k, v]) => [k, { value: v }])), depthTest: false, depthWrite: false, toneMapped: false });
+const pass = (f, U) => new T.ShaderMaterial({ vertexShader: VS, fragmentShader: 'varying vec2 u;' + f, uniforms: Object.fromEntries(Object.entries(U).map(([k, v]) => [k, { value: v }]).concat([['tZ', GRAIN]])), depthTest: false, depthWrite: false, toneMapped: false });
 const HF = { type: T.HalfFloatType, depthBuffer: false };
 export class Look {
   constructor(R) {
@@ -19,7 +21,7 @@ export class Look {
     this.Mfog = pass(`${NOISE}${D}uniform mat4 cw;uniform vec3 cam,sunC;uniform vec2 sunP;uniform float g,time,sunOn;uniform vec4 L[8];uniform vec3 Lc[8];
       void main(){vec3 p=at(u);bool sky=texture2D(d,u).r>=.99999;vec3 w=(cw*vec4(p,1.)).xyz,dir=w-cam;float len=length(dir);dir/=len;len=min(len,170.);float j=fract(52.98*fract(dot(gl_FragCoord.xy,vec2(.0671,.00583)))),st=len/10.,T_=1.;vec3 S=vec3(0.);
       float ph=.35+.9*pow(max(dot(dir,normalize(vec3(-.75,.12,-.66))),0.),5.);
-      for(int i=0;i<10;i++){vec3 q=cam+dir*st*(float(i)+j);float dn=.0019*exp(-max(q.y,0.)*.085)*(.45+1.1*n3(vec3(q.x*.09+time*.12,q.y*.2,q.z*.09)));float a=1.-exp(-dn*st);S+=T_*a*mix(vec3(.92,.60,.44)*ph,vec3(.42,.41,.40),g);T_*=1.-a;}
+      for(int i=0;i<10;i++){vec3 q=cam+dir*st*(float(i)+j);float dn=.0014*exp(-max(q.y,0.)*.085)*(.45+1.1*n3(vec3(q.x*.09+time*.12,q.y*.2,q.z*.09)));float a=1.-exp(-dn*st);S+=T_*a*mix(vec3(.92,.60,.44)*ph,vec3(.42,.41,.40),g);T_*=1.-a;}
       for(int i=0;i<8;i++){if(L[i].w<=0.)continue;vec3 o=L[i].xyz-cam;float b=dot(o,dir),h=max(sqrt(max(dot(o,o)-b*b,0.)),.12),I=(atan((len-b)/h)-atan(-b/h))/h;S+=Lc[i]*I*L[i].w;}
       float sh=0.;if(sunOn>0.){vec2 s=(sunP-u)/14.;vec2 q=u+s*j;for(int i=0;i<14;i++){sh+=step(.99999,texture2D(d,clamp(q,0.,1.)).r)*(1.-float(i)/14.);q+=s;}sh=sh/7.*exp(-distance(u,sunP)*2.2)*sunOn;}
       gl_FragColor=vec4(S+sunC*sh*.16*(1.-g),T_);}`, { d: null, pi: new T.Matrix4(), cw: new T.Matrix4(), cam: new T.Vector3(), sunC: new T.Color(1, .62, .34), sunP: new T.Vector2(), g: 0, time: 0, sunOn: 0, L: Array.from({ length: 8 }, () => new T.Vector4()), Lc: Array.from({ length: 8 }, () => new T.Color()) });
@@ -31,6 +33,8 @@ export class Look {
       if(fx>0.){vec4 f=texture2D(fg,u);c=c*f.a+f.rgb;}c+=texture2D(bl,u).rgb*bo;vec2 q=u-.5;c*=1.-dot(q,q)*.62;c=aces(c*1.42);float y=dot(c,vec3(.2126,.7152,.0722));c=mix(vec3(y),c,1.04)+vec3(.012,.004,-.006)*(1.-y)*y*4.;c=mix(c*12.92,1.055*pow(max(c,vec3(0.)),vec3(1./2.4))-.055,step(.0031308,c));gl_FragColor=vec4(c+(h(gl_FragCoord.xy)-.5)*.010,1.);}`, { t: null, ao: null, fg: null, bl: null, d: null, px: new T.Vector2(), time: 0, on: 1, fx: 1, bo: .11 });
   }
   size(w, h) { const s = (r, k) => r.setSize(Math.max(2, Math.round(w / k)), Math.max(2, Math.round(h / k))); s(this.main, 1); s(this.ao, 2); s(this.ao2, 2); s(this.fog, 4); this.b.forEach((r, i) => s(r, 2 << i)); this.up.forEach((r, i) => s(r, 2 << i)); this.w = w; this.h = h; }
+  /** Builds every shader in the background, so the page never stops answering. */
+  async warm(S, C) { const R = this.R, w = []; R.setRenderTarget(this.main); w.push(R.compileAsync(S, C)); for (const m of [this.Mao, this.Mbl, this.Mfog, this.Mdn, this.Mup, this.Mend]) { quad.material = m; R.setRenderTarget(m === this.Mend ? null : this.ao); w.push(R.compileAsync(qs, qc)); } R.setRenderTarget(null); await Promise.all(w); }
   go(m, to) { quad.material = m; this.R.setRenderTarget(to); this.R.render(qs, qc); }
   render(S, C, st) {
     const R = this.R, L = this.level, set = (m, o) => { for (const k in o) m.uniforms[k].value = o[k]; }; R.setRenderTarget(this.main); R.render(S, C); const d = this.main.depthTexture, au = R.shadowMap.autoUpdate; R.shadowMap.autoUpdate = false;
