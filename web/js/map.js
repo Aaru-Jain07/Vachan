@@ -17,7 +17,7 @@ export async function mapBox(el, D) {
   const bug = e => { if (/debug/.test(location.search)) st.textContent = 'Map: ' + (e?.message || e); };
   const pick = (name, place, fl, lat, lng) => { sessionStorage.setItem('pick', JSON.stringify({ name, place: String(place).slice(0, 60), fl: fl ? Math.min(40, fl) : 4, spot: [+(+lat).toFixed(5), +(+lng).toFixed(5)] })); location.href = '/app#new'; };
   // where the browser cannot draw a map: the place found, its details, and the same button
-  const plain = async s => { const [lng, lat] = s.at; flat.innerHTML = `<div class="spot"><h4>${esc(s.name)}</h4><p>${esc([s.sub, s.g].filter(Boolean).join(', '))}</p><p class="mute">…</p></div>`;
+  const plain = async s => { const [lng, lat] = s.at; st.textContent = ''; flat.innerHTML = `<div class="spot"><h4>${esc(s.name)}</h4><p>${esc([s.sub, s.g].filter(Boolean).join(', '))}</p><p class="mute">…</p></div>`;
     let fl = 0, year = '', place = [s.sub, s.g].filter(Boolean).join(', ');
     try { const r = await fetch(`https://nominatim.openstreetmap.org/reverse?format=jsonv2&zoom=18&extratags=1&lat=${lat.toFixed(5)}&lon=${lng.toFixed(5)}&accept-language=${lang},en`).then(r => r.json()), e = r.extratags || {}; fl = +e['building:levels'] || 0; year = e.start_date || ''; place = r.display_name ? r.display_name.split(', ').slice(0, 5).join(', ') : place; } catch {}
     const rows = [x('mk_' + s.k), fl ? x('mf', { n: fl }) : s.k === 'b' ? x('mnf') : '', year ? x('myr', { y: esc(year) }) : ''].filter(Boolean);
@@ -79,7 +79,7 @@ export async function mapBox(el, D) {
   const look = async q => {
     let r; try { r = await fetch(`https://photon.komoot.io/api/?limit=12&bbox=${INDIA.join(',')}&q=${encodeURIComponent(q)}`).then(r => { if (!r.ok) throw 0; return r.json(); }); }
     catch { r = await fetch('/api/place', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ q }) }).then(r => { if (!r.ok) throw 0; return r.json(); }); }   // the same search, asked by our server
-    return (r.features || []).filter(f => f.properties.countrycode === 'IN' && (f.properties.name || f.properties.street)).map(f => { const p = f.properties, k = kind(p); return { k, name: p.name || [p.housenumber, p.street].filter(Boolean).join(' '), sub: [p.street !== p.name && p.street, p.district || p.locality, p.city !== p.name && p.city].filter(Boolean).join(', '), g: [p.city || p.county, p.state].filter((v, i, A) => v && A.indexOf(v) === i).join(', ') || 'India', at: f.geometry.coordinates, ext: p.extent }; });
+    return (r.features || []).filter(f => f.properties.countrycode === 'IN' && (f.properties.name || f.properties.street)).map(f => { const p = f.properties, k = kind(p); return { k, name: p.name || [p.housenumber, p.street].filter(Boolean).join(' '), sub: [p.street !== p.name && p.street, p.district || p.locality, p.city !== p.name && p.city].filter(Boolean).join(', '), g: [p.city || p.county, p.state].filter((v, i, A) => v && A.indexOf(v) === i).join(', ') || 'India', at: f.geometry.coordinates, ext: p.extent }; }).filter((s, i, A) => A.findIndex(o => o.name === s.name && o.sub === s.sub && o.k === s.k) === i);
   };
   const go = s => { shut(); box.value = s.name; st.textContent = x(s.k === 'b' ? 'mz2' : 'mz');
     if (!map) return plain(s);
