@@ -1,25 +1,84 @@
-// The map. Streets and building shapes are OpenStreetMap's; nothing about a person is looked up.
+// The map. All of India. Building outlines come from Overture Maps (OpenStreetMap, Google Open Buildings and Microsoft's
+// building outlines), streets from OpenStreetMap. Search suggestions come from Photon, which reads OpenStreetMap.
+// Nothing about a person is looked up: only the place that was typed or tapped.
 import { M } from './more.js';
-import { LANGS, lang, inr, esc } from './words.js';
-const x = (k, o = {}) => M[k][LANGS.findIndex(l => l[0] === lang)].replace(/\{(\w+)\}/g, (_, a) => o[a]);
-const lib = () => window.maplibregl ? Promise.resolve() : new Promise((ok, no) => { document.head.append(Object.assign(document.createElement('link'), { rel: 'stylesheet', href: '/vendor/map.css' }), Object.assign(document.createElement('script'), { src: '/vendor/map.js', onload: ok, onerror: no })); });
+import { lang, inr, esc, li } from './words.js';
+const x = (k, o = {}) => li(M[k], k).replace(/\{(\w+)\}/g, (_, b) => o[b]);
+const add = (tag, o) => new Promise((ok, no) => document.head.append(Object.assign(document.createElement(tag), o, { onload: ok, onerror: no })));
+const lib = () => window.maplibregl ? Promise.resolve() : Promise.all([add('link', { rel: 'stylesheet', href: '/vendor/map.css' }), add('script', { src: '/vendor/map.js' }), add('script', { src: '/vendor/pmtiles.js' })]);
+export const OVERTURE = 'https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-12-16.0/buildings.pmtiles';   // kept 60 days after each release; change with the next release
+const INDIA = [68.1, 6.5, 97.5, 35.7], SRC = { OpenStreetMap: 'OpenStreetMap', 'Google Open Buildings': 'Google Open Buildings', 'Microsoft ML Buildings': 'Microsoft' };
+const kind = p => p.osm_key === 'building' || p.type === 'house' ? 'b' : p.type === 'street' ? 's' : ['city', 'state', 'county'].includes(p.type) ? 'c' : 'a';
+const deb = (f, ms) => { let h; return (...a) => { clearTimeout(h); h = setTimeout(() => f(...a), ms); }; };
+
 export async function mapBox(el, D) {
-  el.innerHTML = `<form class="find"><input name="q" required placeholder="${x('ms')}" aria-label="${x('ms')}"><button class="yes">${x('mb')}</button><button type="button" data-near>${x('mn')}</button><span role="status">${x('mz')}</span></form><div class="map"></div>`;
-  const st = el.querySelector('[role=status]'), P = [...D.cases.map(c => ({ ...c, open: c.flats ? 'case' : '' })), ...D.papers.map(p => ({ ...p, area: D.spots[p.id][2], spot: D.spots[p.id][0], exact: D.spots[p.id][1], open: 'paper' }))];
+  el.innerHTML = `<form class="find" autocomplete="off"><div class="combo"><input name="q" required placeholder="${x('ms')}" aria-label="${x('ms')}" role="combobox" aria-expanded="false" aria-controls="sugs" aria-autocomplete="list"><ul id="sugs" role="listbox" hidden></ul></div><button class="yes">${x('mb')}</button><button type="button" data-near>${x('mn')}</button><span role="status">${x('mz0')}</span></form><div class="map"></div><p class="mute small">${x('msrc')}</p>`;
+  const st = el.querySelector('[role=status]'), box = el.querySelector('input'), list = el.querySelector('#sugs'), P = [...D.cases.map(c => ({ ...c, open: c.flats ? 'case' : '' })), ...D.papers.map(p => ({ ...p, area: D.spots[p.id][2], spot: D.spots[p.id][0], exact: D.spots[p.id][1], open: 'paper' }))];
   try { await lib(); } catch { st.textContent = x('mo'); return; }
-  const g = window.maplibregl, map = new g.Map({ container: el.querySelector('.map'), style: 'https://tiles.openfreemap.org/styles/liberty', center: [72.88, 19.075], zoom: 10.6, pitch: 0, maxPitch: 65, attributionControl: { compact: true }, cooperativeGestures: true }); map.addControl(new g.NavigationControl(), 'top-right'); window.vmap = map;
-  const card = h => new g.Popup({ maxWidth: '300px', offset: 14 }).setHTML(h);
+  const g = window.maplibregl, pm = window.pmtiles; let ob = false;
+  if (pm && !g.__pm) { g.addProtocol('pmtiles', new pm.Protocol().tile); g.__pm = 1; }
+  const map = new g.Map({ container: el.querySelector('.map'), style: 'https://tiles.openfreemap.org/styles/liberty', bounds: INDIA, fitBoundsOptions: { padding: 10 }, maxBounds: [[60, 2], [104, 40]], pitch: 0, maxPitch: 65, attributionControl: { compact: true, customAttribution: '<a href="https://docs.overturemaps.org/attribution" target="_blank" rel="noopener">Overture Maps</a>' }, cooperativeGestures: true });
+  map.addControl(new g.NavigationControl(), 'top-right'); window.vmap = map;
+  const card = h => new g.Popup({ maxWidth: '310px', offset: 14 }).setHTML(h);
   for (const c of P) { const b = document.createElement('button'); b.className = 'pin'; b.title = c.name; b.setAttribute('aria-label', c.name); new g.Marker({ element: b, anchor: 'bottom' }).setLngLat([c.spot[1], c.spot[0]]).setPopup(card(`<h4>${esc(c.name)}</h4><p>${esc(c.area)}</p>${c.due ? `<p class="big">${inr(c.due)}</p>` : ''}<small>${x(c.exact ? 'me' : 'ma')}</small>${c.open ? `<p><a class="btn yes" href="/app#${c.open}=${c.id}">${x(c.open === 'case' ? 'mr' : 'mt')}</a></p>` : ''}<a href="${c.url}" target="_blank" rel="noopener">${esc(c.court || c.what)}</a>`)).addTo(map); b.onclick = () => map.easeTo({ center: [c.spot[1], c.spot[0]], zoom: c.exact ? 17 : 15, pitch: 50 }); }
-  const three = () => map.getStyle().layers.filter(l => l.type === 'fill-extrusion').map(l => l.id), flat = () => map.getStyle().layers.filter(l => l['source-layer'] === 'building').map(l => l.id);
-  map.on('load', () => { for (const l of map.getStyle().layers) { if (l.id === 'water') map.setPaintProperty(l.id, 'fill-color', '#b9c7bd'); if (l['source-layer'] === 'waterway' && l.type === 'line') map.setPaintProperty(l.id, 'line-color', '#b9c7bd'); } for (const id of three()) { map.setPaintProperty(id, 'fill-extrusion-color', '#d9cbb3'); map.setPaintProperty(id, 'fill-extrusion-opacity', .95); } map.addSource('mine', { type: 'geojson', data: { type: 'FeatureCollection', features: [] } }); map.addLayer({ id: 'mine', type: 'fill-extrusion', source: 'mine', paint: { 'fill-extrusion-color': '#b3302f', 'fill-extrusion-height': ['+', ['get', 'h'], .4], 'fill-extrusion-opacity': 1 } }); });
-  map.on('click', async e => {
-    if (e.originalEvent.target.closest('.pin') || map.getZoom() < 14.5) { st.textContent = x('mz'); return; } const f = map.queryRenderedFeatures(e.point, { layers: flat() })[0]; if (!f) return; const mid = r => [r.reduce((a, p) => a + p[0], 0) / r.length, r.reduce((a, p) => a + p[1], 0) / r.length], G = f.geometry.type === 'Polygon' ? [f.geometry.coordinates] : f.geometry.type === 'MultiPolygon' ? f.geometry.coordinates : [], far = p => { const c = map.project(mid(p[0])); return Math.hypot(c.x - e.point.x, c.y - e.point.y); }, one = G.sort((a, b) => far(a) - far(b))[0], H = f.properties.render_height || 0;   // the map groups like buildings together, so keep only the one that was tapped
-    if (one) map.getSource('mine')?.setData({ type: 'Feature', properties: { h: H || 5 }, geometry: { type: 'Polygon', coordinates: one } });
-    const c = one ? mid(one[0]) : [e.lngLat.lng, e.lngLat.lat], lng = c[0], lat = c[1], n = H > 6 ? Math.round(H / 3.1) : 0, pop = card('<p>…</p>').setLngLat(c).addTo(map); let name = '', place = '';
-    try { const r = await fetch(`https://nominatim.openstreetmap.org/reverse?format=jsonv2&zoom=18&lat=${lat.toFixed(5)}&lon=${lng.toFixed(5)}&accept-language=${lang}`).then(r => r.json()), a = r.address || {}; name = a.building || (['building', 'place'].includes(r.category) && r.name) || ''; place = [a.road, a.neighbourhood || a.suburb, a.city || a.town || a.village].filter(Boolean).join(', '); } catch {}
-    pop.setHTML(`<h4>${esc(name || place.split(',')[0] || x('mu'))}</h4><p>${esc(place)}</p>${n ? `<small>${x('mf', { n })}</small>` : ''}<p><button class="yes" data-use>${x('mu')}</button></p>`); pop.getElement().querySelector('[data-use]').onclick = () => { sessionStorage.setItem('pick', JSON.stringify({ name, place: place.slice(0, 60), fl: n ? Math.min(40, n) : 4, spot: [+lat.toFixed(5), +lng.toFixed(5)] })); location.href = '/app#new'; };
+  const osm = () => map.getStyle().layers.filter(l => l['source-layer'] === 'building').map(l => l.id), show = (ids, on) => ids.forEach(id => map.setLayoutProperty(id, 'visibility', on ? 'visible' : 'none'));
+  map.on('load', () => {
+    for (const l of map.getStyle().layers) { if (l.id === 'water') map.setPaintProperty(l.id, 'fill-color', '#b9c7bd'); if (l['source-layer'] === 'waterway' && l.type === 'line') map.setPaintProperty(l.id, 'line-color', '#b9c7bd'); if (l.type === 'fill-extrusion') { map.setPaintProperty(l.id, 'fill-extrusion-color', '#d9cbb3'); map.setPaintProperty(l.id, 'fill-extrusion-opacity', .95); } }
+    if (pm) try {
+      map.addSource('ob', { type: 'vector', url: 'pmtiles://' + OVERTURE });
+      const H = ['coalesce', ['get', 'height'], ['*', ['get', 'num_floors'], 3.2], 3];   // no height on the public maps: drawn low and pale, never guessed tall
+      map.addLayer({ id: 'ob', type: 'fill-extrusion', source: 'ob', 'source-layer': 'building', minzoom: 13, filter: ['!=', ['get', 'is_underground'], true], paint: { 'fill-extrusion-color': ['case', ['any', ['has', 'height'], ['has', 'num_floors']], '#d6c6aa', '#e9e2d4'], 'fill-extrusion-height': H, 'fill-extrusion-base': ['coalesce', ['get', 'min_height'], 0], 'fill-extrusion-opacity': .94 } });
+      ob = true; show(osm(), false);
+    } catch { ob = false; }
+    map.addSource('mine', { type: 'geojson', data: { type: 'FeatureCollection', features: [] } }); map.addLayer({ id: 'mine', type: 'fill-extrusion', source: 'mine', paint: { 'fill-extrusion-color': '#b3302f', 'fill-extrusion-height': ['+', ['get', 'h'], .4], 'fill-extrusion-opacity': 1 } });
   });
-  el.querySelector('form').onsubmit = async e => { e.preventDefault(); const q = new FormData(e.target).get('q'); st.textContent = '…'; try { const ask = q => fetch('https://nominatim.openstreetmap.org/search?format=jsonv2&countrycodes=in&limit=1&q=' + encodeURIComponent(q)).then(r => r.json()), one = q.split(','); let r = await ask(q); if (!r[0] && /\S\s+\S/.test(one[0].trim())) r = await ask([one[0].replace(/\s+/g, ''), ...one.slice(1)].join(','));   // "Kala Chowki" is on the map as "Kalachowki"
-    if (!r[0]) return st.textContent = x('mx'); st.textContent = x('mz'); map.flyTo({ center: [+r[0].lon, +r[0].lat], zoom: ['building', 'amenity'].includes(r[0].category) ? 17.6 : 16, pitch: 50 }); } catch { st.textContent = x('mo'); } };
+  map.on('error', e => { if (e.sourceId === 'ob' && ob) { ob = false; map.getLayer('ob') && map.removeLayer('ob'); show(osm(), true); } });
+  map.on('zoomend', () => { const z = map.getZoom(); st.textContent = x(z < 8 ? 'mz0' : z < 14.5 ? 'mz' : 'mz2'); });
+
+  const mid = r => [r.reduce((a, p) => a + p[0], 0) / r.length, r.reduce((a, p) => a + p[1], 0) / r.length];
+  async function about(f, at) {
+    const pr = f.properties || {}, G = f.geometry.type === 'Polygon' ? [f.geometry.coordinates] : f.geometry.type === 'MultiPolygon' ? f.geometry.coordinates : [],
+      far = p => { const c = map.project(mid(p[0])); return Math.hypot(c.x - at.x, c.y - at.y); }, one = G.sort((a, b) => far(a) - far(b))[0];
+    const h = +pr.height || +pr.render_height || 0, floors = +pr.num_floors || (h > 6 ? Math.round(h / 3.1) : 0);
+    if (one) map.getSource('mine')?.setData({ type: 'Feature', properties: { h: h || (floors ? floors * 3.2 : 3) }, geometry: { type: 'Polygon', coordinates: one } });
+    const c = one ? mid(one[0]) : map.unproject(at).toArray(), [lng, lat] = c, pop = card('<p>…</p>').setLngLat(c).addTo(map);
+    let name = pr['@name'] || '', place = '', lev = 0, year = '', use = '';
+    try { const r = await fetch(`https://nominatim.openstreetmap.org/reverse?format=jsonv2&zoom=18&extratags=1&lat=${lat.toFixed(5)}&lon=${lng.toFixed(5)}&accept-language=${lang},en`).then(r => r.json()), a = r.address || {}, e = r.extratags || {};
+      name ||= a.building || (['building', 'place'].includes(r.category) && r.name) || ''; place = [a.house_number, a.road, a.neighbourhood || a.suburb, a.city || a.town || a.village || a.county, a.state].filter(Boolean).join(', ');
+      lev = +e['building:levels'] || 0; year = e.start_date || ''; use = r.category === 'building' && r.type !== 'yes' ? r.type : ''; } catch {}
+    const fl = floors || lev, src = SRC[pr['@geometry_source']] || pr['@geometry_source'] || (ob ? '' : 'OpenStreetMap'), what = String(pr.class || use || '').replace(/_/g, ' ');
+    const rows = [fl ? x('mf', { n: fl }) : x('mnf'), h ? x('mht', { n: Math.round(h) }) : '', what ? x('mty', { t: esc(what) }) : '', year ? x('myr', { y: esc(year) }) : '', src ? x('mso', { s: esc(src) }) : ''].filter(Boolean);
+    pop.setHTML(`<h4>${esc(name || place.split(',').slice(0, 2).join(',') || x('mu'))}</h4><p>${esc(place)}</p><ul class="facts">${rows.map(r => `<li>${r}</li>`).join('')}</ul><p><button class="yes" data-use>${x('mu')}</button></p>`);
+    pop.getElement().querySelector('[data-use]').onclick = () => { sessionStorage.setItem('pick', JSON.stringify({ name, place: place.slice(0, 60), fl: fl ? Math.min(40, fl) : 4, spot: [+lat.toFixed(5), +lng.toFixed(5)] })); location.href = '/app#new'; };
+  }
+  const hit = p => map.queryRenderedFeatures(p, { layers: (ob ? ['ob'] : osm()).filter(id => map.getLayer(id)) })[0];
+  map.on('click', e => { if (e.originalEvent.target.closest('.pin')) return; if (map.getZoom() < 14.5) { st.textContent = x('mz'); return; } const f = hit(e.point); if (f) about(f, e.point); });
+
+  // suggestions while typing, grouped by town or district
+  let S = [], at = -1, asked = '';
+  const shut = () => { list.hidden = true; box.setAttribute('aria-expanded', 'false'); at = -1; };
+  const draw = () => {
+    if (!S.length) return shut(); const by = {};
+    S.forEach((s, i) => (by[s.g] ||= []).push([s, i]));
+    list.innerHTML = Object.entries(by).map(([g, L]) => `<li class="grp" role="presentation">${esc(g)}</li>` + L.map(([s, i]) => `<li role="option" id="sg${i}" data-i="${i}" aria-selected="${i === at}"><span><b>${esc(s.name)}</b><small>${esc(s.sub)}</small></span><em class="k">${x('mk_' + s.k)}</em></li>`).join('')).join('');
+    list.hidden = false; box.setAttribute('aria-expanded', 'true'); box.setAttribute('aria-activedescendant', at >= 0 ? 'sg' + at : '');
+  };
+  const look = async q => {
+    const r = await fetch(`https://photon.komoot.io/api/?limit=12&bbox=${INDIA.join(',')}&q=${encodeURIComponent(q)}`).then(r => r.json());
+    return (r.features || []).filter(f => f.properties.countrycode === 'IN' && (f.properties.name || f.properties.street)).map(f => { const p = f.properties, k = kind(p); return { k, name: p.name || [p.housenumber, p.street].filter(Boolean).join(' '), sub: [p.street !== p.name && p.street, p.district || p.locality, p.city !== p.name && p.city].filter(Boolean).join(', '), g: [p.city || p.county, p.state].filter((v, i, A) => v && A.indexOf(v) === i).join(', ') || 'India', at: f.geometry.coordinates, ext: p.extent }; });
+  };
+  const go = s => { shut(); box.value = s.name; st.textContent = x(s.k === 'b' ? 'mz2' : 'mz');
+    if (s.ext && s.k === 'c') map.fitBounds([[s.ext[0], s.ext[3]], [s.ext[2], s.ext[1]]], { padding: 20, pitch: 0 });
+    else map.flyTo({ center: s.at, zoom: { b: 17.8, s: 16.4, a: 15.6, c: 12 }[s.k], pitch: s.k === 'c' ? 0 : 52 });
+    if (s.k === 'b') map.once('idle', () => { const p = map.project(s.at), f = hit(p); if (f) about(f, p); });
+  };
+  box.addEventListener('input', deb(async () => { const q = box.value.trim(); if (q.length < 3) return shut(); asked = q; try { const R = await look(q); if (asked !== q) return; S = R; at = -1; draw(); st.textContent = S.length ? x('mz0b') : x('mx'); } catch { st.textContent = x('mo'); } }, 280));
+  box.addEventListener('keydown', e => { if (list.hidden || !S.length) return; if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); at = (at + (e.key === 'ArrowDown' ? 1 : -1) + S.length) % S.length; draw(); } else if (e.key === 'Escape') shut(); });
+  box.addEventListener('blur', () => setTimeout(shut, 180));
+  list.addEventListener('mousedown', e => { const li = e.target.closest('[data-i]'); if (li) { e.preventDefault(); go(S[+li.dataset.i]); } });
+  el.querySelector('form').onsubmit = async e => { e.preventDefault(); if (at >= 0 && S[at]) return go(S[at]); const q = box.value.trim(); st.textContent = '…';
+    try { if (!S.length || asked !== q) { S = await look(q); asked = q; } if (S[0]) return go(S[0]);
+      const r = await fetch('https://nominatim.openstreetmap.org/search?format=jsonv2&countrycodes=in&limit=1&q=' + encodeURIComponent(q)).then(r => r.json());
+      if (!r[0]) return st.textContent = x('mx'); map.flyTo({ center: [+r[0].lon, +r[0].lat], zoom: ['building', 'amenity'].includes(r[0].category) ? 17.6 : 15.6, pitch: 50 }); st.textContent = x('mz'); } catch { st.textContent = x('mo'); } };
   el.querySelector('[data-near]').onclick = () => navigator.geolocation?.getCurrentPosition(p => map.flyTo({ center: [p.coords.longitude, p.coords.latitude], zoom: 17, pitch: 50 }), () => { st.textContent = x('mx'); });
 }

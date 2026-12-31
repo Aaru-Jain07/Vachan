@@ -3,3 +3,4 @@
 - Tiro Devanagari Marathi and Mukta, SIL Open Font License 1.1 (web/fonts/OFL.txt)
 - The street in web/street is our own 3D set, rendered with Blender Cycles (scripts in film/). It uses scanned surfaces from Poly Haven (CC0), people and walking movement from Microsoft Rocketbox (MIT, Copyright (c) 2020 Microsoft) and leaf images from EZ-Tree (MIT, Copyright (c) Daniel Greenheck). Buildings, shops, scooters and vehicles are our own models; shop names are made up
 - Facts from published agreements, court orders and state directions are given in our own words with a link to each paper (vachan/papers.py)
+- PMtiles JS 4.5, BSD 3-Clause (web/vendor/LICENSE-pmtiles.txt); building outlines from Overture Maps (OpenStreetMap, Google Open Buildings, Microsoft ML Buildings), ODbL and CDLA; place suggestions by Photon (komoot), OpenStreetMap data

@@ -1,4 +1,4 @@
-import { t, W, LANGS, lang, setLang, inr, dt, esc, worth } from './words.js';
+import { t, W, LANGS, lang, setLang, inr, dt, esc, worth, inEn, SPEECH } from './words.js';
 import { front, SIGN } from './front.js';
 import { paper, letter, ics } from './paper.js';
 import { want } from './tour.js';
@@ -146,15 +146,15 @@ document.addEventListener('click', async e => {
   if (on('askfor')) { const x = V.check.find(c => c.k === d.askfor); return copy(`Please add to our redevelopment agreement: ${W[x.k][0]}. For example, the published agreement of ${P.papers.find(p => p.id === x.paper).name} (${x.ex.clause}) states ${english(x.k, x.ex.v)}. Please confirm the figure for our society in writing.`); }
   if (on('paper')) { const p = P.papers.find(p => p.id === d.paper); return act({ do: 'offer', name: p.name, src: p.id, terms: Object.fromEntries(Object.entries(p.terms).map(([k, x]) => [k, x.v])) }); } if (on('unoffer')) return act({ do: 'unoffer', id: d.unoffer }); if (on('fix')) return act({ do: 'fixed', id: d.fix, no: !!d.no });
   if (on('copy')) return copy(d.copy); if (on('paperopen')) return paper(V, mine(), key === 'p' ? mem.get('pics', {}) : pics); if (on('letter')) return letter(V); if (on('cal')) return ics(V, mine());
-  if (on('askopen')) { $('#ask').showModal(); $('#ask input').focus(); return; } if (on('askclose')) return $('#ask').close(); if (on('q')) return question(d.q); if (on('hear')) { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(d.hear); u.lang = { en: 'en-IN', hi: 'hi-IN', mr: 'mr-IN' }[lang]; return speechSynthesis.speak(u); }
-  if (on('mic')) { const S = window.SpeechRecognition || window.webkitSpeechRecognition, r = new S(); r.lang = { en: 'en-IN', hi: 'hi-IN', mr: 'mr-IN' }[lang]; b.textContent = t('a_hear'); r.onresult = x => question(x.results[0][0].transcript); r.onerror = x => say(x.error, 1); r.onend = () => b.textContent = t('a_mic'); return r.start(); }
+  if (on('askopen')) { $('#ask').showModal(); $('#ask input').focus(); return; } if (on('askclose')) return $('#ask').close(); if (on('q')) return question(d.q); if (on('hear')) { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(d.hear); u.lang = SPEECH[lang]; return speechSynthesis.speak(u); }
+  if (on('mic')) { const S = window.SpeechRecognition || window.webkitSpeechRecognition, r = new S(); r.lang = SPEECH[lang]; b.textContent = t('a_hear'); r.onresult = x => question(x.results[0][0].transcript); r.onerror = x => say(x.error, 1); r.onend = () => b.textContent = t('a_mic'); return r.start(); }
   if (on('goon')) { location.hash = 'practice'; }
 });
-const english = (k, v) => { const w = lang; if (w === 'en') return worth(k, v); setLang('en'); const s = worth(k, v); setLang(w); return s; };
+const english = (k, v) => inEn(() => worth(k, v));
 async function copy(s) { try { await navigator.clipboard.writeText(s); say(t('m_copied')); } catch { prompt(t('f_copy'), s); } }
 document.addEventListener('keydown', e => { if ((e.key === 'Enter' || e.key === ' ') && e.target.matches?.('g.win')) { e.preventDefault(); e.target.dispatchEvent(new MouseEvent('click', { bubbles: true })); } });
 document.addEventListener('change', async e => {
-  const x = e.target, d = x.dataset; if (x.id === 'lang') { setLang(x.value); $('#home').textContent = t('back'); return draw(); } if ('ready' in d) return act({ do: 'ready', k: d.ready, on: x.checked }); if ('stage' in d) return act({ do: 'stage', k: d.stage, on: x.value });
+  const x = e.target, d = x.dataset; if (x.id === 'lang') return setLang(x.value).then(() => { $('#home').textContent = t('back'); draw(); }); if ('ready' in d) return act({ do: 'ready', k: d.ready, on: x.checked }); if ('stage' in d) return act({ do: 'stage', k: d.stage, on: x.value });
   if ('pdf' in d && x.files[0]) { x.disabled = true; try { await readText(await readFile(x.files[0])); } catch (y) { console.warn(y); $('#rd') && ($('#rd').textContent = y.message); } x.disabled = false; } if (x.name === 'f' && x.files[0]) { const k = x.form.k.value; try { await act({ img: await shrink(x.files[0]), k }); } catch (y) { say(y.message, 1); } }
 });
 document.addEventListener('input', e => { const s = e.target.dataset?.sim; if (!s) return; sim[s] = +e.target.value; $('#xg').textContent = inr(sim.g); $('#xm').textContent = `${sim.m} ${t('u_m')}`; clearTimeout(play.t); play.t = setTimeout(play, 130); });

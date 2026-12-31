@@ -311,13 +311,22 @@ only_c|The committee fills this in.|यह कमेटी भरती है�
 adv|Vachan keeps records and does sums. It is not a lawyer.|वचन रिकॉर्ड रखता है और हिसाब करता है। यह वकील नहीं है।|वचन नोंदी ठेवते आणि हिशोब करते. ते वकील नाही.
 `;
 export const W = {}; for (const l of R.trim().split('\n')) { const [k, ...v] = l.split('|'); if (W[k] || v.length !== 3) throw Error('words: ' + k); W[k] = v; }
-export const LANGS = [['en', 'English'], ['hi', 'हिन्दी'], ['mr', 'मराठी']];
+// English, Hindi and Marathi sit in the tables. Every other language is one file in lang/, a key to its words, read only when it is chosen.
+export const LANGS = [['en', 'English'], ['hi', 'हिन्दी'], ['mr', 'मराठी'], ['gu', 'ગુજરાતી'], ['bn', 'বাংলা'], ['ta', 'தமிழ்'], ['te', 'తెలుగు'], ['kn', 'ಕನ್ನಡ']];
+export const SPEECH = { en: 'en-IN', hi: 'hi-IN', mr: 'mr-IN', gu: 'gu-IN', bn: 'bn-IN', ta: 'ta-IN', te: 'te-IN', kn: 'kn-IN' };
 const get = () => { try { return localStorage.getItem('vachan-lang'); } catch { return null; } };
 export let lang = LANGS.some(l => l[0] === get()) ? get() : 'en';
-export const setLang = l => { lang = l; try { localStorage.setItem('vachan-lang', l); } catch { /* private window */ } document.documentElement.lang = l; };
-export const t = (k, o = {}) => (W[k]?.[LANGS.findIndex(l => l[0] === lang)] ?? k).replace(/\{(\w+)\}/g, (_, x) => o[x] ?? '');
+let XL = {};
+const more = async l => { XL = {}; if (LANGS.findIndex(x => x[0] === l) > 2) try { XL = (await import(`./lang/${l}.js`)).default; } catch { XL = {}; } };
+await more(lang);
+export const setLang = async l => { lang = l; try { localStorage.setItem('vachan-lang', l); } catch { /* private window */ } document.documentElement.lang = l; await more(l); };
+/** One phrase in the chosen language: a [English, Hindi, Marathi] row, or for other languages that language's file, else English. */
+export const li = (row, k) => { const i = LANGS.findIndex(l => l[0] === lang); return (i < 3 ? row?.[i] : XL[k]) ?? row?.[0] ?? k; };
+export const st = (en, row) => { const i = LANGS.findIndex(l => l[0] === lang); return i === 0 ? en : i < 3 ? (row?.[i - 1] ?? en) : (XL['st:' + en] ?? en); };
+export const inEn = f => { const w = lang; lang = 'en'; try { return f(); } finally { lang = w; } };
+export const t = (k, o = {}) => li(W[k], k).replace(/\{(\w+)\}/g, (_, x) => o[x] ?? '');
 export const inr = n => '₹' + Math.round(n).toLocaleString('en-IN');
-export const dt = (s, o) => s ? new Date(s + 'T00:00').toLocaleDateString({ en: 'en-IN', hi: 'hi-IN', mr: 'mr-IN' }[lang], { day: 'numeric', month: 'short', year: 'numeric', numberingSystem: 'latn', ...o }) : '';
+export const dt = (s, o) => s ? new Date(s + 'T00:00').toLocaleDateString(SPEECH[lang] || 'en-IN', { day: 'numeric', month: 'short', year: 'numeric', numberingSystem: 'latn', ...o }) : '';
 export const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 /** A promise in words: ₹12,000 a month, then +10% every 12 months */
 export function worth(k, v) {
