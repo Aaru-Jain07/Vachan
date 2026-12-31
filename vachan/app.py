@@ -90,6 +90,9 @@ def route(method, p, d, ip):
         except Bad:
             s = False
         return {'ok': True, 'saving': s, 'ai': talk.ai_on()}
+    if p == ['health', 'ai']:                                                 # which AI really answers now (no keys shown)
+        limit(ip, 'aicheck', 12)
+        return talk.works()
     if method != 'POST' and p[:1] != ['b']:
         raise Bad(404, 'Not found')
     if p == ['read']:
