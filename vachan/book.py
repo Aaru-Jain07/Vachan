@@ -12,6 +12,7 @@ EVENTS = ('agreed', 'cc', 'handover', 'keys')
 READY = ('registered', 'guarantee', 'cc', 'cheques', 'paaa', 'photos')      # before anyone leaves home
 DOCS = ('paaa', 'allot', 'consent', 'transit', 'share')                    # papers each family keeps for itself
 ISSUES = ('rent', 'papers', 'work', 'repair', 'other')
+STEPS = ('sgm', 'pmc', 'report', 'tender', 'officer', 'chosen', 'signed')             # before signing, in the order of the 2019 directions
 
 
 class Bad(Exception):
@@ -180,7 +181,7 @@ def view(b, role, flat, today=None):
     out = {'role': role, 'flat': flat and flat['id'], 'today': today.isoformat(), **{k: b[k] for k in ('id', 'name', 'place', 'builder', 'dates', 'stages', 'ready', 'paper', 'photos')}, 'terms': b['terms'], 'flats': F, 'society': soc, 'total': tot,
            'check': missing(b), 'whole': whole(b), 'lines': len(b['log']), 'print': b['log'][-1]['h'][:16] if b['log'] else '',
            'snags': [x for x in b['snags'] if role in 'cb' or (flat and x['flat'] == flat['id'])], 'talk': [x for x in b['talk'] if role == 'c' or x['to'] == 'all' or (role == 'b' and x['to'] == 'b') or (flat and x.get('flat') == flat['id'])][-60:],
-           'record': record(b, today), 'newArea': a, 'rera': b.get('rera', ''), 'issues': [x for x in b.get('issues', []) if role in 'cb' or (flat and x['flat'] == flat['id'])][-80:], 'case': b.get('case', ''), 'spot': b.get('spot')}
+           'record': record(b, today), 'newArea': a, 'rera': b.get('rera', ''), 'steps': b.get('steps', {}), 'issues': [x for x in b.get('issues', []) if role in 'cb' or (flat and x['flat'] == flat['id'])][-80:], 'case': b.get('case', ''), 'spot': b.get('spot')}
     if role == 'c':
         out.update(keys=b['keys'], offers=b['offers'], worth=[money.offer(o, next((p['flats'] or None for p in papers.PAPERS if p['id'] == o['src']), None) if o['src'] else len(b['flats']), sum(f['area'] for f in b['flats']) / len(b['flats'])) for o in b['offers']], meet=b['meet'], need=money.meeting(len(b['flats']), b['meet'].get('present'), b['meet'].get('yes')))
     if role in 'cf':
@@ -397,6 +398,12 @@ def act(b, role, flat, c):
             only('f', 'c')
             x['s'] = 'open' if c.get('again') else 'closed'
         log(b, role, find(b, x['flat']), do, {'text': x['text'], 's': x['s'], **({'reply': x['reply']} if do == 'reply' else {})})
+    elif do == 'step':
+        only('c')
+        if c.get('k') not in STEPS:
+            raise Bad(400, 'Unknown step')
+        b.setdefault('steps', {})[c['k']] = when(c.get('on'))
+        log(b, role, None, 'step', {'k': c['k'], 'on': b['steps'][c['k']]})
     elif do == 'rera':
         only('b', 'c')
         b['rera'] = s(c.get('no'), 30)

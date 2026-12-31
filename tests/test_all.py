@@ -109,6 +109,7 @@ class Book(unittest.TestCase):
         ok(self.do(self.f, do='close', id=iid)); v = ok(app.handle('GET', '/api/b/' + self.c, b''))['view']; self.assertEqual(v['issues'][0]['s'], 'closed'); self.assertEqual(v['issues'][0]['reply'], 'Sent on 3 Dec, UTR 55')
         ok(self.do(self.b, do='rera', no='P51800012345')); self.assertEqual(ok(app.handle('GET', '/api/b/' + self.f, b''))['view']['rera'], 'P51800012345')
         self.assertEqual(self.do(self.f, do='rera', no='x')[0], 403)
+        ok(self.do(self.c, do='step', k='pmc', on='2026-02-01')); self.assertEqual(ok(app.handle('GET', '/api/b/' + self.f, b''))['view']['steps']['pmc'], '2026-02-01'); self.assertEqual(self.do(self.f, do='step', k='pmc', on='2026-02-01')[0], 403)
 
     def test_help(self):
         r = ok(post('help', {'q': 'How many members must agree?'})); self.assertIn('51%', r['a']); self.assertEqual(r['src'][0]['point'], '10(a), 17(d)')

@@ -334,6 +334,18 @@ lg_issue|Asked: {text}|पूछा: {text}|विचारले: {text}
 lg_reply|Answered: {reply}|जवाब: {reply}|उत्तर: {reply}
 lg_close|Question closed or opened again: {text}|सवाल बंद या फिर खोला: {text}|प्रश्न बंद किंवा पुन्हा उघडला: {text}
 lg_rera|RERA number: {no}|RERA नंबर: {no}|RERA क्रमांक: {no}
+cs_h|Steps before signing|करारनामे से पहले के क़दम|करारापूर्वीचे टप्पे
+cs_p|In the order the 2019 directions set. The committee fills in each date, and every family sees it.|2019 के निर्देशों के क्रम में। कमेटी हर तारीख़ भरती है, और हर परिवार उसे देखता है।|2019 च्या निर्देशांच्या क्रमाने. कमिटी प्रत्येक तारीख भरते, आणि प्रत्येक कुटुंबाला ती दिसते.
+cs_sgm|Special general meeting held|विशेष आम सभा हुई|विशेष सर्वसाधारण सभा झाली
+cs_pmc|Project consultant appointed|प्रोजेक्ट सलाहकार नियुक्त|प्रकल्प सल्लागार नेमला
+cs_report|Consultant's report given|सलाहकार की रिपोर्ट मिली|सल्लागाराचा अहवाल मिळाला
+cs_tender|Tenders opened|टेंडर खुले|निविदा उघडल्या
+cs_officer|Registrar's officer appointed|रजिस्ट्रार का अधिकारी नियुक्त|निबंधकांचा अधिकारी नेमला
+cs_chosen|Builder chosen at the meeting|मीटिंग में बिल्डर चुना गया|सभेत बिल्डर निवडला
+cs_signed|Agreement signed|करारनामा हुआ|करार झाला
+cs_due|Due by {d}|{d} तक होना चाहिए|{d} पर्यंत व्हावे
+cs_late|Was due by {d}|{d} तक होना था|{d} पर्यंत व्हायला हवे होते
+lg_step|Step: {k}, {d}|क़दम: {k}, {d}|टप्पा: {k}, {d}
 ch_btn|Ask Vachan|वचन से पूछें|वचनला विचारा
 ch_h|Ask about redevelopment|पुनर्विकास के बारे में पूछिए|पुनर्विकासाबद्दल विचारा
 ch_p|Ask anything about the steps of redevelopment. Answers come from the Maharashtra government's directions of 2019 and real court cases, with the point they come from.|पुनर्विकास के किसी भी क़दम के बारे में पूछिए। जवाब महाराष्ट्र सरकार के 2019 के निर्देशों और असली अदालती मामलों से आते हैं, बिंदु के साथ।|पुनर्विकासाच्या कोणत्याही टप्प्याबद्दल विचारा. उत्तरे महाराष्ट्र सरकारच्या 2019 च्या निर्देशांतून आणि खऱ्या न्यायालयीन प्रकरणांतून येतात, मुद्द्यासह.
