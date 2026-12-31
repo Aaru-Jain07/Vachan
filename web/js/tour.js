@@ -34,7 +34,7 @@ function go(st) { document.dispatchEvent(new CustomEvent('vachan:go', { detail: 
 
 function paint() {
   if (!X?.practice) { el?.remove(); el = null; return; }
-  if (!el) { el = document.createElement('div'); el.className = 'tour'; el.setAttribute('role', 'region'); el.setAttribute('aria-label', t('tr_h')); document.body.append(el); }
+  if (!el) { el = document.createElement('div'); el.className = 'tour'; el.setAttribute('role', 'region'); el.setAttribute('aria-label', t('tr_h')); document.body.append(el); new ResizeObserver(() => document.documentElement.style.setProperty('--tourh', el.offsetHeight + 'px')).observe(el); }
   const k = mem.get('on', ''), r = k && state(k);
   if (!k || !r) { el.className = 'tour pick' + (mem.get('shut', innerWidth < 720) ? ' shut' : '');
     el.innerHTML = mem.get('shut', innerWidth < 720) ? `<button class="tb" data-topen>${t('tr_h')}</button>` : `<header><b>${t('tr_h')}</b><button class="q" data-tshut aria-label="${t('tr_close')}">✕</button></header><p>${t('tr_p')}</p><div class="tp">${['c', 'f', 'b'].map(x => `<button data-tour="${x}"><b>${t('tr_' + x)}</b><small>${t('tr_' + x + 'p')}</small></button>`).join('')}</div>`; return; }
