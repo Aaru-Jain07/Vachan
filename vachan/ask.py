@@ -54,7 +54,7 @@ def reply(b, view, role, flat, q, L='en', today=None, ai=None):
     today = today or date.today()
     L = L if L in MON else 'en'
     if re.search('[\u0900-\u097f]', q) and L == 'en':                     # asked in Devanagari: answer in that language
-        L = 'mr' if re.search('(आहे|नाही|काय|करावे|मिळाले|कधी|किती|आम्ही|माझे|झाले)', q) else 'hi'
+        L = 'mr' if re.search('(ळ|च्या|आहे|नाही|काय|करा|कधी|किती|आम्ह|आमच|माझ|तुमच|झाल|होईल|देईल)', q) else 'hi'
     i = ('en', 'hi', 'mr').index(L)
     k = next((k for k, rx in Q if re.search(rx, q, re.I)), None)
     T, soc = b['terms'], view['society']
