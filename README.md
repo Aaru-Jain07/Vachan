@@ -50,9 +50,11 @@ No packages to install. On Vercel, add Upstash keys to save real buildings and a
 
 ## What is real, and what is not proven yet
 
-- The four agreements, two court cases and the 2019 state directions are real and linked. Two of the agreements are drafts with blanks.
+- The four agreements, six court cases and the 2019 state directions are real and linked. Two of the agreements are drafts with blanks.
 - The practice building uses real promises. Its payments are only what the visitor types.
-- The buildings on the landing page are drawings.
+- The street on the landing page is a 3D set we built and rendered with Blender (`film/`). It is not any real society.
+- On the map, buildings and streets are OpenStreetMap's. A red pin is on the society's own building only where the public map has it; otherwise it marks the neighbourhood and says so.
+- `vachan/real.py` runs our sums on the real cases, and the landing page shows the answers live.
 - The reader is tested on short clauses that copy the wording and scanning errors of the published agreements, not yet on a full agreement from start to finish.
 - The AI reader has been tested with stand-in answers only, not with a live key.
 - No society has used Vachan yet.
