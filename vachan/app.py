@@ -23,8 +23,8 @@ def store():
     return STORE
 
 
-def ai():
-    return (lambda parts: talk.ask(parts, 40)) if talk.ai_on() else None
+def ai(wait=40):
+    return (lambda parts: talk.ask(parts, wait)) if talk.ai_on() else None
 
 
 def limit(ip, what, n, secs=3600):
@@ -121,7 +121,7 @@ def route(method, p, d, ip):
                 book.act(b, role, f, d['cmd'])
             if d.get('q'):
                 v = book.view(b, role, f)
-                return asker.reply(b, v, role, f, str(d['q'])[:300], d.get('lang'), ai=ai())
+                return asker.reply(b, v, role, f, str(d['q'])[:300], d.get('lang'), ai=ai(22))
             if d.get('if'):
                 return stop(b, d['if'])
         return {'book': b, 'view': {**book.view(b, role, f), 'practice': True}}
@@ -143,7 +143,7 @@ def route(method, p, d, ip):
                 return {'view': book.view(b, role, f)}
             if d.get('q'):
                 limit(ip, 'ask', 120)
-                return asker.reply(b, book.view(b, role, f), role, f, str(d['q'])[:300], d.get('lang'), ai=ai())
+                return asker.reply(b, book.view(b, role, f), role, f, str(d['q'])[:300], d.get('lang'), ai=ai(22))
             if d.get('if'):
                 return stop(b, d['if'])
             if d.get('img'):

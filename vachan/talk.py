@@ -55,11 +55,13 @@ def ask(parts, wait=24, who=None, good=None, via=None):
     end, last, weak = time.time() + wait, None, None
     for i, (use, model) in enumerate(L):
         left = end - time.time()
-        if left < 3:
+        keep = min(12, wait * .4) if use is not groq and L[-1][0] is groq else 0   # time kept for Groq, the backup
+        if left - keep < 3:
+            if keep:
+                continue                                     # skip the other Gemini models, go to Groq
             break
-        spare = i < len(L) - 1 and L[-1][0] is groq            # keep some time for the backup
         try:
-            said = use(model, parts, left * .6 if spare else min(left, 13) if i < len(L) - 1 else left)
+            said = use(model, parts, min(left - keep, 14) if i < len(L) - 1 else left)
             data = json.loads(re.sub(r'^\s*```(?:json)?|```\s*$', '', said))
             data = data if isinstance(data, dict) else {'steps': data, 'items': data}
             if via is not None:
