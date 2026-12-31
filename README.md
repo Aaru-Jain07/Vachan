@@ -21,6 +21,8 @@ In Chembur, 22 families left in 2014. By April 2026 their unpaid rent was ₹7,3
 | Build | Add dated photos | Delay, penalty, "what if the builder stops" | Work stages |
 | Keys | Check the flat size, list repairs | Occupancy certificate | Mark repairs done |
 
+Guided tours: one each for the committee, a family and the builder, three steps each. A step ticks only when the building's own record shows it was done. The two-minute demo follows the same story ([docs/DEMO-SCRIPT.md](docs/DEMO-SCRIPT.md)).
+
 Also: Ask Vachan by voice or text in English, Hindi and Marathi, an evidence file, a letter to the builder, calendar reminders and a history that shows if an old line was changed.
 
 ## How a promise is read
@@ -52,7 +54,7 @@ No packages to install. On Vercel, add Upstash keys to save real buildings and a
 
 - The four agreements, six court cases and the 2019 state directions are real and linked. Two of the agreements are drafts with blanks.
 - The practice building uses real promises. Its payments are only what the visitor types.
-- The street on the landing page is a 3D set we built and rendered with Blender (`film/`). It is not any real society.
+- The street on the landing page is a 3D set we built and rendered with Blender (`film/`). It is not any real society. The city behind it (old blocks with water tanks and grilles, newer towers, a site with a crane) is modelled in `film/far/` and rendered into the same pictures.
 - On the map, buildings and streets are OpenStreetMap's. A red pin is on the society's own building only where the public map has it; otherwise it marks the neighbourhood and says so.
 - `vachan/real.py` runs our sums on the real cases, and the landing page shows the answers live.
 - The reader is tested on short clauses that copy the wording and scanning errors of the published agreements, not yet on a full agreement from start to finish.

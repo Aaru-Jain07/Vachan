@@ -1,5 +1,39 @@
 // key|English|हिन्दी|मराठी
 const R = `
+tr_h|Guided tour|गाइडेड टूर|मार्गदर्शक फेरी
+tr_p|Pick a side. Each tour has three steps you do yourself, and each step ticks when the building's record shows it.|एक पक्ष चुनिए। हर टूर में तीन काम हैं जो आप खुद करते हैं। रिकॉर्ड में दिखते ही काम पर टिक लग जाता है।|एक बाजू निवडा. प्रत्येक फेरीत तीन कामे आहेत जी तुम्ही स्वतः करता. नोंदीत दिसताच कामावर खूण होते.
+tr_close|Close the tour|टूर बंद करें|फेरी बंद करा
+tr_c|Committee: read the agreement|कमेटी: करारनामा पढ़वाएँ|कमिटी: करार वाचून घ्या
+tr_cp|Find every promise, check it, hold the move-out|हर वादा ढूँढें, जाँचें, घर छोड़ना रोकें|प्रत्येक वचन शोधा, तपासा, घर सोडणे थांबवा
+tr_f|Family: track your rent|परिवार: अपना किराया देखें|कुटुंब: आपले भाडे पाहा
+tr_fp|Mark what came, ask a question, note what you pay|जो मिला वह लिखें, सवाल पूछें, अपना खर्च लिखें|जे मिळाले ते नोंदवा, प्रश्न विचारा, आपला खर्च लिहा
+tr_b|Builder: show what you paid|बिल्डर: जो दिया वह दिखाएँ|बिल्डर: जे दिले ते दाखवा
+tr_bp|Say a payment went, the family confirms, mark the work|भुगतान बताएँ, परिवार पुष्टि करे, काम दर्ज करें|पैसे दिल्याचे सांगा, कुटुंब खात्री करते, काम नोंदवा
+tr_of|{a} of {b} done|{b} में से {a} पूरे|{b} पैकी {a} पूर्ण
+tr_done|All done|सब पूरा|सर्व पूर्ण
+tr_fill|Paste the agreement's own words|करारनामे के असली शब्द चिपकाएँ|कराराचे खरे शब्द चिकटवा
+tr_c1|Read the agreement|करारनामा पढ़वाएँ|करार वाचून घ्या
+tr_c1h|In Sign, add the PDF or paste its text, then press Read it. Vachan lists each promise with its clause.|करार टैब में PDF डालें या टेक्स्ट चिपकाएँ, फिर पढ़ें दबाएँ। Vachan हर वादा उसकी धारा के साथ दिखाता है।|करार टॅबमध्ये PDF टाका किंवा मजकूर चिकटवा, मग वाचा दाबा. Vachan प्रत्येक वचन त्याच्या कलमासह दाखवते.
+tr_c2|Check a promise|एक वादा जाँचें|एक वचन तपासा
+tr_c2h|Compare a figure with the quoted words and press This is right. Only checked promises are counted.|रकम को उद्धृत शब्दों से मिलाएँ और यह सही है दबाएँ। सिर्फ़ जाँचे गए वादे गिने जाते हैं।|रक्कम उद्धृत शब्दांशी जुळवा आणि हे बरोबर आहे दाबा. फक्त तपासलेली वचने मोजली जातात.
+tr_c3|Tick a check before anyone moves out|घर छोड़ने से पहले एक जाँच पर टिक करें|घर सोडण्यापूर्वी एका तपासणीवर खूण करा
+tr_c3h|In Move out, tick one of the six things that must be in hand, like the bank guarantee.|घर छोड़ना टैब में छह में से एक चीज़ पर टिक करें, जैसे बैंक गारंटी।|घर सोडणे टॅबमध्ये सहापैकी एकावर खूण करा, उदा. बँक हमी.
+tr_end_c|The committee's side is done. Families now see only promises you checked.|कमेटी का हिस्सा पूरा। परिवार अब सिर्फ़ आपके जाँचे वादे देखते हैं।|कमिटीचा भाग पूर्ण. कुटुंबे आता फक्त तुम्ही तपासलेली वचने पाहतात.
+tr_f1|Mark one month's rent|एक महीने का किराया दर्ज करें|एका महिन्याचे भाडे नोंदवा
+tr_f1h|In Rent, press It came or Did not come on any month. Your window on the building changes with it.|किराया टैब में किसी भी महीने पर मिल गया या नहीं आया दबाएँ। बिल्डिंग पर आपकी खिड़की बदल जाती है।|भाडे टॅबमध्ये कोणत्याही महिन्यावर मिळाले किंवा आले नाही दाबा. इमारतीवरची तुमची खिडकी बदलते.
+tr_f2|Ask Vachan a question|Vachan से सवाल पूछें|Vachan ला प्रश्न विचारा
+tr_f2h|Type or speak, in English, Hindi or Marathi. The answer names the clause it comes from.|लिखें या बोलें, हिंदी, मराठी या अंग्रेज़ी में। जवाब में वह धारा होती है जिससे वह आया।|लिहा किंवा बोला, मराठी, हिंदी किंवा इंग्रजीत. उत्तरात ते ज्या कलमातून आले ते असते.
+tr_f3|Write the rent you really pay|जो किराया आप सच में देते हैं वह लिखें|तुम्ही खरोखर देता ते भाडे लिहा
+tr_f3h|At the bottom of Rent. Vachan shows how much comes from your own pocket. Only you and the committee see it.|किराया टैब के नीचे। Vachan दिखाता है कि आपकी जेब से कितना जा रहा है। यह सिर्फ़ आप और कमेटी देखते हैं।|भाडे टॅबच्या तळाशी. तुमच्या खिशातून किती जाते ते Vachan दाखवते. हे फक्त तुम्ही आणि कमिटी पाहता.
+tr_end_f|The family's side is done. The committee sees your marks in its building view.|परिवार का हिस्सा पूरा। कमेटी अपनी बिल्डिंग में आपके निशान देखती है।|कुटुंबाचा भाग पूर्ण. कमिटी तिच्या इमारतीत तुमच्या नोंदी पाहते.
+tr_b1|Say a rent payment went out|बताएँ कि किराया भेजा गया|भाडे पाठवल्याचे सांगा
+tr_b1h|As the builder, press I paid this on a month and give the bank reference.|बिल्डर बनकर किसी महीने पर मैंने दे दिया दबाएँ और बैंक रेफ़रेंस दें।|बिल्डर म्हणून एका महिन्यावर मी दिले दाबा आणि बँक संदर्भ द्या.
+tr_b2|Confirm it as the family|परिवार बनकर पुष्टि करें|कुटुंब म्हणून खात्री करा
+tr_b2h|Now you are the family. Press It came on the same month. Only families and the committee can say money arrived.|अब आप परिवार हैं। उसी महीने पर मिल गया दबाएँ। पैसा आया, यह सिर्फ़ परिवार या कमेटी कह सकते हैं।|आता तुम्ही कुटुंब आहात. त्याच महिन्यावर मिळाले दाबा. पैसे आले हे फक्त कुटुंब किंवा कमिटी सांगू शकते.
+tr_b3|Mark a work stage done|काम का एक चरण दर्ज करें|कामाचा एक टप्पा नोंदवा
+tr_b3h|In Build, set the date for a stage. The committee's date sits next to yours.|निर्माण टैब में किसी चरण की तारीख डालें। कमेटी की तारीख आपकी तारीख के साथ दिखती है।|बांधकाम टॅबमध्ये एका टप्प्याची तारीख टाका. कमिटीची तारीख तुमच्या शेजारी दिसते.
+tr_end_b|The builder's side is done. Every payment shows who said it and who confirmed it.|बिल्डर का हिस्सा पूरा। हर भुगतान पर लिखा है किसने कहा और किसने पुष्टि की।|बिल्डरचा भाग पूर्ण. प्रत्येक पैशावर कोणी सांगितले आणि कोणी खात्री केली ते दिसते.
+tr_land|Take a guided tour|गाइडेड टूर लें|मार्गदर्शक फेरी घ्या
 home|Home|होम|मुख्य
 feat|What it does|क्या करता है|काय करते
 cases|Real cases|असली मामले|खरी प्रकरणे
