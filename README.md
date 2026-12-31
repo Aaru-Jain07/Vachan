@@ -14,7 +14,8 @@ In Chembur, 22 families left in 2014. By April 2026 their unpaid rent was ₹7,3
 
 | Stage | Family | Committee | Builder |
 |---|---|---|---|
-| Choose | See how many members must agree | Meeting numbers, notice date, offers side by side | |
+| Home / Desk | My home: what is due, the five papers to keep (points 18.4, 18.6, 18.8, 12), questions with answers | | Desk: one bank reference for the whole month, the record so far, answers to families, RERA number |
+| Choose | See how many members must agree | Seven steps before signing with the dates the 2019 directions set; meeting numbers, notice date, offers side by side | |
 | Sign | See every promise with its exact words | Read the PDF, confirm each promise, see what is missing | See the confirmed promises |
 | Move out | See what is still open | Six checks before anyone leaves | |
 | Rent | Mark what came, what did not, and what they pay themselves | The whole building at a glance | Say what was paid, with the bank reference |
@@ -23,7 +24,13 @@ In Chembur, 22 families left in 2014. By April 2026 their unpaid rent was ₹7,3
 
 Guided tours: one each for the committee, a family and the builder, three steps each. A step ticks only when the building's own record shows it was done. The two-minute demo follows the same story ([docs/DEMO-SCRIPT.md](docs/DEMO-SCRIPT.md)).
 
-Also: Ask Vachan by voice or text in English, Hindi and Marathi, an evidence file, a letter to the builder, calendar reminders and a history that shows if an old line was changed.
+Also: **Ask Vachan AI**, on every page, answers questions about the whole process from the Maharashtra government's 2019 directions and the real cases, and names the point it used; inside a building it answers from that building's agreement and record. Voice or text. An evidence file, a letter to the builder, calendar reminders and a history that shows if an old line was changed.
+
+**Find your building, anywhere in India.** Suggestions come as you type, grouped by town and state (Photon, from OpenStreetMap; our server asks it when the browser cannot). Building outlines and heights come from Overture Maps, which joins OpenStreetMap, Google Open Buildings and Microsoft's outlines, so most Indian buildings are on it, about three times what OpenStreetMap alone has in Chembur. Tap a building for its name, address, floors, height and where the outline comes from, then "Use this building". Where a browser cannot draw 3D, search and details still work.
+
+**Languages.** English, Hindi and Marathi throughout. Gujarati, Bengali, Tamil, Telugu and Kannada for the first screens, the map and the chat; the rest of the app stays in English in those languages until a native speaker checks it. Ask Vachan answers in all eight.
+
+**The whole journey** on the landing page: twelve steps from the first meeting to the last repair, each with what the 2019 directions ask and what Vachan does there.
 
 ## How a promise is read
 
@@ -55,7 +62,10 @@ No packages to install. On Vercel, add Upstash keys to save real buildings and a
 - The four agreements, six court cases and the 2019 state directions are real and linked. Two of the agreements are drafts with blanks.
 - The practice building uses real promises. Its payments are only what the visitor types.
 - The street on the landing page is a 3D set we built and rendered with Blender (`film/`). It is not any real society. The city behind it (old blocks with water tanks and grilles, newer towers, a site with a crane) is modelled in `film/far/` and rendered into the same pictures.
-- On the map, buildings and streets are OpenStreetMap's. A red pin is on the society's own building only where the public map has it; otherwise it marks the neighbourhood and says so.
+- On the map, streets are OpenStreetMap's and building outlines are Overture Maps' (release 2026-12-16, kept online until about 15 Feb 2027; change `OVERTURE` in `web/js/map.js` to the next release). Pale buildings have no height on the public maps; we never guess one.
+- The 2019 directions are Maharashtra's. Other states have their own rules; the record, sums and proof work for any agreement.
+- Gujarati, Bengali, Tamil, Telugu and Kannada text has not been checked by native speakers yet.
+- Buildings and streets near the red pins are OpenStreetMap's. A red pin is on the society's own building only where the public map has it; otherwise it marks the neighbourhood and says so.
 - `vachan/real.py` runs our sums on the real cases, and the landing page shows the answers live.
 - The reader is tested on short clauses that copy the wording and scanning errors of the published agreements, not yet on a full agreement from start to finish.
 - The AI reader has been tested with stand-in answers only, not with a live key.
