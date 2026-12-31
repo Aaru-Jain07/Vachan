@@ -3,7 +3,7 @@ import { helpChat } from './chat.js';
 import { front, SIGN } from './front.js';
 import { paper, letter, ics } from './paper.js';
 import { want } from './tour.js';
-import { places } from './map.js';
+import { find } from './map.js';
 const deb = (f, ms) => { let h; return (...a) => { clearTimeout(h); h = setTimeout(() => f(...a), ms); }; };
 const $ = (s, e = document) => e.querySelector(s), $$ = (s, e = document) => [...e.querySelectorAll(s)], root = $('#app');
 const mem = { get(k, d) { try { return JSON.parse(localStorage.getItem('vachan-' + k)) ?? d; } catch { return d; } }, set(k, v) { try { localStorage.setItem('vachan-' + k, JSON.stringify(v)); } catch { say(t('off')); } } };
@@ -163,9 +163,16 @@ function start() {
 }
 let sugs = [];
 const findIn = deb(async q => { const u = $('#fsug'), i = $('[data-find]'); if (!u) return; if (q.trim().length < 3) { u.hidden = true; i.setAttribute('aria-expanded', 'false'); return; }
-  try { sugs = (await places(q)).slice(0, 8); } catch { sugs = []; } if (!$('#fsug')) return;
-  u.innerHTML = sugs.length ? sugs.map((x, n) => `<li role="option"><button type="button" data-pk="${n}"><b>${esc(x.name)}</b><small>${esc([x.sub, x.g].filter(Boolean).join(', '))}</small></button></li>`).join('') : `<li class="mute">${t('w_findn')}</li>`; u.hidden = false; i.setAttribute('aria-expanded', 'true'); }, 300);
+  let r = { P: null, list: [] }; try { r = await find(q); } catch { /* the map search is down: what was typed still works */ } if (!$('#fsug') || $('[data-find]').value !== q) return;
+  const P = r.P || { name: q.trim(), area: '' }, B = r.list.filter(x => x.k === 'b' && x.fit >= 2.5).slice(0, 3), A = r.list.filter(x => !B.includes(x)).slice(0, 6);
+  sugs = [{ typed: true, name: P.name, place: P.area }, ...B, ...A];
+  const row = (x, n) => `<li role="option"><button type="button" data-pk="${n}"><b>${esc(x.name)}</b><small>${esc([x.sub, x.g].filter(Boolean).join(', '))}</small></button></li>`, grp = s => `<li class="grp" role="presentation">${s}</li>`;
+  u.innerHTML = grp(t('w_typed')) + `<li role="option"><button type="button" data-pk="0"><b>${esc(P.name)}</b><small>${esc(P.area || t('w_typedp'))}</small></button></li>`
+    + (B.length ? grp(t('w_bld')) + B.map((x, n) => row(x, n + 1)).join('') : '')
+    + (A.length ? grp(P.area ? t('w_areas', { a: esc(P.area) }) : t('w_more')) + A.map((x, n) => row(x, n + 1 + B.length)).join('') : `<li class="mute">${t('w_findn')}</li>`);
+  u.hidden = false; i.setAttribute('aria-expanded', 'true'); }, 350);
 document.addEventListener('input', e => { if (e.target.matches?.('[data-find]')) findIn(e.target.value); });
+document.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.matches?.('[data-find]')) { e.preventDefault(); $('#fsug [data-pk]')?.click(); } });
 const homes = (fl, per, x = {}) => Array.from({ length: fl * per }, (_, i) => ({ no: `${(i / per | 0) + 1}${String(i % per + 1).padStart(2, '0')}`, floor: (i / per | 0) + 1, ...x }));
 async function go() {
   const h = decodeURIComponent(location.hash.slice(1)).trim(); chat = []; sel = ''; sim = null; V = null; if (/^(case|paper)=\w+$/.test(h)) { const [a, i] = h.split('='); key = ''; start(); if (!P) return; if (a === 'paper') { $('[name=paper]').value = i; return $('[data-form=practice]').requestSubmit(); } try { const r = await api('local', { new: { case: i } }); mem.set('practice', r.book); mem.set('pics', {}); role = 'c'; mem.set('role', 'c'); tab = P.cases.find(c => c.id === i)?.tab || 'build'; location.hash = 'practice'; } catch (e) { say(e.message, 1); } return; }
@@ -206,7 +213,9 @@ document.addEventListener('click', async e => {
   if (on('copy')) { sent(d.sent); return copy(d.copy); } if (on('paperopen')) { opened = true; tell(); } if (on('paperopen')) return paper(V, mine(), key === 'p' ? mem.get('pics', {}) : pics); if (on('letter')) return letter(V); if (on('cal')) return ics(V, mine());
   if (on('askopen')) { $('#ask').showModal(); $('#ask input').focus(); return; } if (on('askclose')) return $('#ask').close(); if (on('q')) return question(d.q); if (on('hear')) { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(d.hear); u.lang = SPEECH[lang]; return speechSynthesis.speak(u); }
   if (on('mic')) { const S = window.SpeechRecognition || window.webkitSpeechRecognition, r = new S(); r.lang = SPEECH[lang]; b.textContent = t('a_hear'); r.onresult = x => question(x.results[0][0].transcript); r.onerror = x => say(x.error, 1); r.onend = () => b.textContent = t('a_mic'); return r.start(); }
-  if (on('pk')) { const x = sugs[+d.pk], f = $('[data-form=new]'); if (!x || !f) return; pick = { name: x.name, place: [...new Set([x.sub, x.g].join(', ').split(', ').filter(Boolean))].join(', ').slice(0, 60), spot: [+x.at[1].toFixed(5), +x.at[0].toFixed(5)] }; sessionStorage.setItem('pick', JSON.stringify(pick)); f.querySelector('[name=name]').value = x.name; f.querySelector('[name=place]').value = pick.place; $('#fsug').hidden = true; $('[data-find]').value = x.name; $('[data-find]').setAttribute('aria-expanded', 'false'); f.querySelector('[name=builder]').focus(); return; }
+  if (on('pk')) { const x = sugs[+d.pk], f = $('[data-form=new]'); if (!x || !f) return; const T = sugs[0], uniq = L => [...new Set(L.join(', ').split(', ').filter(Boolean))].join(', '), area = x.typed ? x.place : T.place ? uniq([T.place, x.g]) : uniq([x.name, x.sub, x.g]), mine = x.typed || x.k !== 'b';
+    pick = { name: mine ? T.name : x.name, place: (mine ? area : uniq([x.sub, x.g])).slice(0, 60), ...(x.typed ? {} : { spot: [+x.at[1].toFixed(5), +x.at[0].toFixed(5)] }) }; sessionStorage.setItem('pick', JSON.stringify(pick));
+    f.querySelector('[name=name]').value = pick.name; f.querySelector('[name=place]').value = pick.place; $('#fsug').hidden = true; $('[data-find]').setAttribute('aria-expanded', 'false'); $('#fdp').textContent = t(x.typed ? (x.place ? 'w_gotp' : 'w_got') : x.k === 'b' ? 'w_gotb' : 'w_gota'); f.querySelector('[name=builder]').focus(); return; }
   if (on('goon')) { location.hash = 'practice'; }
   if (on('gdhide') || on('gdshow')) { const h = mem.get('gdhide', {}); h[key] = on('gdhide'); mem.set('gdhide', h); return draw(); }
   if (on('gd')) { tab = d.gd; draw(); const x = $(d.at); if (x) { x.classList.add('here'); x.scrollIntoView({ block: 'center', behavior: 'smooth' }); setTimeout(() => x.classList.remove('here'), 6000); } return; }

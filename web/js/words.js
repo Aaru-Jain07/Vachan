@@ -464,6 +464,15 @@ gd_6|Send the builder its link|बिल्डर को उसका लिं�
 gd_6h|The builder's link lets them say what was paid, with the bank reference. Only families and you can say it came.|बिल्डर के लिंक से वह बताता है कि क्या दिया, बैंक रेफ़रेंस के साथ। मिला यह सिर्फ़ परिवार और आप कह सकते हैं।|बिल्डरच्या लिंकमधून तो काय दिले ते बँक संदर्भासह सांगतो. मिळाले हे फक्त कुटुंबे आणि तुम्ही सांगू शकता.
 hw_nav|How to use|कैसे इस्तेमाल करें|कसे वापरावे
 w_findph|Society, street or area|सोसाइटी, गली या इलाक़ा|सोसायटी, रस्ता किंवा परिसर
+w_typed|Use what you typed|जैसा आपने लिखा, वही रखें|तुम्ही लिहिले तसेच ठेवा
+w_typedp|Add the area in the box below|इलाक़ा नीचे के ख़ाने में जोड़ें|परिसर खालच्या रकान्यात जोडा
+w_bld|Buildings with this name|इस नाम की बिल्डिंगें|या नावाच्या इमारती
+w_areas|Areas that match {a}, so the pin sits close|{a} से मिलते इलाक़े, ताकि पिन पास रहे|{a} शी जुळणारे परिसर, म्हणजे पिन जवळ राहील
+w_more|Other places|और जगहें|इतर ठिकाणे
+w_got|Name filled in. Add the area in the box below.|नाम भर गया। इलाक़ा नीचे के ख़ाने में जोड़ें।|नाव भरले. परिसर खालच्या रकान्यात जोडा.
+w_gotp|Name and area filled in from what you typed. To put a pin on the map too, type again and pick your area from the list.|नाम और इलाक़ा आपके लिखे से भर गए। नक़्शे पर पिन भी चाहिए तो फिर लिखें और सूची से अपना इलाक़ा चुनें।|नाव आणि परिसर तुम्ही लिहिल्याप्रमाणे भरले. नकाशावर पिनही हवी असेल तर पुन्हा लिहा आणि यादीतून तुमचा परिसर निवडा.
+w_gota|Your society's name is kept, and the pin goes on that area. The exact building is not on the open map yet.|आपकी सोसाइटी का नाम रखा गया, और पिन उस इलाक़े पर लगेगी। ठीक वही बिल्डिंग अभी खुले नक़्शे पर नहीं है।|तुमच्या सोसायटीचे नाव ठेवले, आणि पिन त्या परिसरावर लागेल. नेमकी इमारत अजून खुल्या नकाशावर नाही.
+w_gotb|Filled in from the map, with a pin on the building.|नक़्शे से भरा गया, बिल्डिंग पर पिन के साथ।|नकाशावरून भरले, इमारतीवर पिनसह.
 `;
 export const W = {}; for (const l of R.trim().split('\n')) { const [k, ...v] = l.split('|'); if (W[k] || v.length !== 3) throw Error('words: ' + k); W[k] = v; }
 // English, Hindi and Marathi sit in the tables. Every other language is one file in lang/, a key to its words, read only when it is chosen.

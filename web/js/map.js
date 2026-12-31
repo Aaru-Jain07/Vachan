@@ -3,6 +3,7 @@
 // Nothing about a person is looked up: only the place that was typed or tapped.
 import { M } from './more.js';
 import { lang, inr, esc, li } from './words.js';
+import { search } from './find.js';
 const x = (k, o = {}) => li(M[k], k).replace(/\{(\w+)\}/g, (_, b) => o[b]);
 const add = (tag, o) => new Promise((ok, no) => document.head.append(Object.assign(document.createElement(tag), o, { onload: ok, onerror: no })));
 const lib = () => window.maplibregl ? Promise.resolve() : Promise.all([add('link', { rel: 'stylesheet', href: '/vendor/map.css' }), add('script', { src: '/vendor/map.js' }), add('script', { src: '/vendor/pmtiles.js' })]);
@@ -11,12 +12,16 @@ const INDIA = [68.1, 6.5, 97.5, 35.7], SRC = { OpenStreetMap: 'OpenStreetMap', '
 const kind = p => p.osm_key === 'building' || p.type === 'house' ? 'b' : p.type === 'street' ? 's' : ['city', 'state', 'county'].includes(p.type) ? 'c' : 'a';
 const deb = (f, ms) => { let h; return (...a) => { clearTimeout(h); h = setTimeout(() => f(...a), ms); }; };
 
-/** Places in India that match what was typed: buildings, streets, areas and towns. */
-export const places = async q => {
+/** One search of the open map, for exactly the words given. */
+const one = async q => {
     let r; try { r = await fetch(`https://photon.komoot.io/api/?limit=12&bbox=${INDIA.join(',')}&q=${encodeURIComponent(q)}`).then(r => { if (!r.ok) throw 0; return r.json(); }); }
     catch { r = await fetch('/api/place', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ q }) }).then(r => { if (!r.ok) throw 0; return r.json(); }); }   // the same search, asked by our server
     return (r.features || []).filter(f => f.properties.countrycode === 'IN' && (f.properties.name || f.properties.street)).map(f => { const p = f.properties, k = kind(p); return { k, name: p.name || [p.housenumber, p.street].filter(Boolean).join(' '), sub: [p.street !== p.name && p.street, p.district || p.locality, p.city !== p.name && p.city].filter(Boolean).join(', '), g: [p.city || p.county, p.state].filter((v, i, A) => v && A.indexOf(v) === i).join(', ') || 'India', at: f.geometry.coordinates, ext: p.extent }; }).filter((s, i, A) => A.findIndex(o => o.name === s.name && o.sub === s.sub && o.k === s.k) === i);
 };
+
+/** Places in India that match what was typed: buildings, streets, areas and towns, best match first. */
+export const find = q => search(q, one);
+export const places = q => find(q).then(r => r.list);
 
 export async function mapBox(el, D) {
   el.innerHTML = `<form class="find" autocomplete="off"><div class="combo"><input name="q" required placeholder="${x('ms')}" aria-label="${x('ms')}" role="combobox" aria-expanded="false" aria-controls="sugs" aria-autocomplete="list"><ul id="sugs" role="listbox" hidden></ul></div><button class="yes">${x('mb')}</button><button type="button" data-near>${x('mn')}</button><span role="status">${x('mz0')}</span></form><div class="map"></div><p class="mute small">${x('msrc')}</p>`;
