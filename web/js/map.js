@@ -15,11 +15,21 @@ export async function mapBox(el, D) {
   el.innerHTML = `<form class="find" autocomplete="off"><div class="combo"><input name="q" required placeholder="${x('ms')}" aria-label="${x('ms')}" role="combobox" aria-expanded="false" aria-controls="sugs" aria-autocomplete="list"><ul id="sugs" role="listbox" hidden></ul></div><button class="yes">${x('mb')}</button><button type="button" data-near>${x('mn')}</button><span role="status">${x('mz0')}</span></form><div class="map"></div><p class="mute small">${x('msrc')}</p>`;
   const st = el.querySelector('[role=status]'), box = el.querySelector('input'), list = el.querySelector('#sugs'), P = [...D.cases.map(c => ({ ...c, open: c.flats ? 'case' : '' })), ...D.papers.map(p => ({ ...p, area: D.spots[p.id][2], spot: D.spots[p.id][0], exact: D.spots[p.id][1], open: 'paper' }))];
   const bug = e => { if (/debug/.test(location.search)) st.textContent = 'Map: ' + (e?.message || e); };
-  try { await lib(); } catch (e) { st.textContent = x('mo'); bug(e); return; }
-  const g = window.maplibregl, pm = window.pmtiles; let ob = false;
+  const pick = (name, place, fl, lat, lng) => { sessionStorage.setItem('pick', JSON.stringify({ name, place: String(place).slice(0, 60), fl: fl ? Math.min(40, fl) : 4, spot: [+(+lat).toFixed(5), +(+lng).toFixed(5)] })); location.href = '/app#new'; };
+  // where the browser cannot draw a map: the place found, its details, and the same button
+  const plain = async s => { const [lng, lat] = s.at; flat.innerHTML = `<div class="spot"><h4>${esc(s.name)}</h4><p>${esc([s.sub, s.g].filter(Boolean).join(', '))}</p><p class="mute">…</p></div>`;
+    let fl = 0, year = '', place = [s.sub, s.g].filter(Boolean).join(', ');
+    try { const r = await fetch(`https://nominatim.openstreetmap.org/reverse?format=jsonv2&zoom=18&extratags=1&lat=${lat.toFixed(5)}&lon=${lng.toFixed(5)}&accept-language=${lang},en`).then(r => r.json()), e = r.extratags || {}; fl = +e['building:levels'] || 0; year = e.start_date || ''; place = r.display_name ? r.display_name.split(', ').slice(0, 5).join(', ') : place; } catch {}
+    const rows = [x('mk_' + s.k), fl ? x('mf', { n: fl }) : s.k === 'b' ? x('mnf') : '', year ? x('myr', { y: esc(year) }) : ''].filter(Boolean);
+    flat.innerHTML = `<div class="spot"><h4>${esc(s.name)}</h4><p>${esc(place)}</p><ul class="facts">${rows.map(r => `<li>${r}</li>`).join('')}</ul><p><button class="yes" data-use>${x('mu')}</button></p></div>`;
+    flat.querySelector('[data-use]').onclick = () => pick(s.name, place, fl, lat, lng); };
+  let map = null, ob = false, about = null, hit = () => null;
+  const flat = el.querySelector('.map');
   try {
+  await lib();
+  const g = window.maplibregl, pm = window.pmtiles;
   if (pm && !g.__pm) { g.addProtocol('pmtiles', new pm.Protocol().tile); g.__pm = 1; }
-  const map = new g.Map({ container: el.querySelector('.map'), style: 'https://tiles.openfreemap.org/styles/liberty', bounds: INDIA, fitBoundsOptions: { padding: 10 }, maxBounds: [[60, 2], [104, 40]], pitch: 0, maxPitch: 65, attributionControl: { compact: true, customAttribution: '<a href="https://docs.overturemaps.org/attribution" target="_blank" rel="noopener">Overture Maps</a>' }, cooperativeGestures: true });
+  map = new g.Map({ container: el.querySelector('.map'), style: 'https://tiles.openfreemap.org/styles/liberty', bounds: INDIA, fitBoundsOptions: { padding: 10 }, maxBounds: [[60, 2], [104, 40]], pitch: 0, maxPitch: 65, attributionControl: { compact: true, customAttribution: '<a href="https://docs.overturemaps.org/attribution" target="_blank" rel="noopener">Overture Maps</a>' }, cooperativeGestures: true });
   map.addControl(new g.NavigationControl(), 'top-right'); window.vmap = map;
   const card = h => new g.Popup({ maxWidth: '310px', offset: 14 }).setHTML(h);
   for (const c of P) { const b = document.createElement('button'); b.className = 'pin'; b.title = c.name; b.setAttribute('aria-label', c.name); new g.Marker({ element: b, anchor: 'bottom' }).setLngLat([c.spot[1], c.spot[0]]).setPopup(card(`<h4>${esc(c.name)}</h4><p>${esc(c.area)}</p>${c.due ? `<p class="big">${inr(c.due)}</p>` : ''}<small>${x(c.exact ? 'me' : 'ma')}</small>${c.open ? `<p><a class="btn yes" href="/app#${c.open}=${c.id}">${x(c.open === 'case' ? 'mr' : 'mt')}</a></p>` : ''}<a href="${c.url}" target="_blank" rel="noopener">${esc(c.court || c.what)}</a>`)).addTo(map); b.onclick = () => map.easeTo({ center: [c.spot[1], c.spot[0]], zoom: c.exact ? 17 : 15, pitch: 50 }); }
@@ -38,7 +48,7 @@ export async function mapBox(el, D) {
   map.on('zoomend', () => { const z = map.getZoom(); st.textContent = x(z < 8 ? 'mz0' : z < 14.5 ? 'mz' : 'mz2'); });
 
   const mid = r => [r.reduce((a, p) => a + p[0], 0) / r.length, r.reduce((a, p) => a + p[1], 0) / r.length];
-  async function about(f, at) {
+  about = async function (f, at) {
     const pr = f.properties || {}, G = f.geometry.type === 'Polygon' ? [f.geometry.coordinates] : f.geometry.type === 'MultiPolygon' ? f.geometry.coordinates : [],
       far = p => { const c = map.project(mid(p[0])); return Math.hypot(c.x - at.x, c.y - at.y); }, one = G.sort((a, b) => far(a) - far(b))[0];
     const h = +pr.height || +pr.render_height || 0, floors = +pr.num_floors || (h > 6 ? Math.round(h / 3.1) : 0);
@@ -51,11 +61,12 @@ export async function mapBox(el, D) {
     const fl = floors || lev, src = SRC[pr['@geometry_source']] || pr['@geometry_source'] || (ob ? '' : 'OpenStreetMap'), what = String(pr.class || use || '').replace(/_/g, ' ');
     const rows = [fl ? x('mf', { n: fl }) : x('mnf'), h ? x('mht', { n: Math.round(h) }) : '', what ? x('mty', { t: esc(what) }) : '', year ? x('myr', { y: esc(year) }) : '', src ? x('mso', { s: esc(src) }) : ''].filter(Boolean);
     pop.setHTML(`<h4>${esc(name || place.split(',').slice(0, 2).join(',') || x('mu'))}</h4><p>${esc(place)}</p><ul class="facts">${rows.map(r => `<li>${r}</li>`).join('')}</ul><p><button class="yes" data-use>${x('mu')}</button></p>`);
-    pop.getElement().querySelector('[data-use]').onclick = () => { sessionStorage.setItem('pick', JSON.stringify({ name, place: place.slice(0, 60), fl: fl ? Math.min(40, fl) : 4, spot: [+lat.toFixed(5), +lng.toFixed(5)] })); location.href = '/app#new'; };
-  }
-  const hit = p => map.queryRenderedFeatures(p, { layers: (ob ? ['ob'] : osm()).filter(id => map.getLayer(id)) })[0];
+    pop.getElement().querySelector('[data-use]').onclick = () => pick(name, place, fl, lat, lng);
+  };
+  hit = p => map.queryRenderedFeatures(p, { layers: (ob ? ['ob'] : osm()).filter(id => map.getLayer(id)) })[0];
   map.on('click', e => { if (e.originalEvent.target.closest('.pin')) return; if (map.getZoom() < 14.5) { st.textContent = x('mz'); return; } const f = hit(e.point); if (f) about(f, e.point); });
 
+  } catch (e) { map = null; flat.classList.add('none'); flat.innerHTML = `<p>${x('mo2')}</p>`; st.textContent = x('mz0'); bug(e); }
   // suggestions while typing, grouped by town or district
   let S = [], at = -1, asked = '';
   const shut = () => { list.hidden = true; box.setAttribute('aria-expanded', 'false'); at = -1; };
@@ -70,6 +81,7 @@ export async function mapBox(el, D) {
     return (r.features || []).filter(f => f.properties.countrycode === 'IN' && (f.properties.name || f.properties.street)).map(f => { const p = f.properties, k = kind(p); return { k, name: p.name || [p.housenumber, p.street].filter(Boolean).join(' '), sub: [p.street !== p.name && p.street, p.district || p.locality, p.city !== p.name && p.city].filter(Boolean).join(', '), g: [p.city || p.county, p.state].filter((v, i, A) => v && A.indexOf(v) === i).join(', ') || 'India', at: f.geometry.coordinates, ext: p.extent }; });
   };
   const go = s => { shut(); box.value = s.name; st.textContent = x(s.k === 'b' ? 'mz2' : 'mz');
+    if (!map) return plain(s);
     if (s.ext && s.k === 'c') map.fitBounds([[s.ext[0], s.ext[3]], [s.ext[2], s.ext[1]]], { padding: 20, pitch: 0 });
     else map.flyTo({ center: s.at, zoom: { b: 17.8, s: 16.4, a: 15.6, c: 12 }[s.k], pitch: s.k === 'c' ? 0 : 52 });
     if (s.k === 'b') map.once('idle', () => { const p = map.project(s.at), f = hit(p); if (f) about(f, p); });
@@ -81,7 +93,6 @@ export async function mapBox(el, D) {
   el.querySelector('form').onsubmit = async e => { e.preventDefault(); if (at >= 0 && S[at]) return go(S[at]); const q = box.value.trim(); st.textContent = '…';
     try { if (!S.length || asked !== q) { S = await look(q); asked = q; } if (S[0]) return go(S[0]);
       const r = await fetch('https://nominatim.openstreetmap.org/search?format=jsonv2&countrycodes=in&limit=1&q=' + encodeURIComponent(q)).then(r => r.json());
-      if (!r[0]) return st.textContent = x('mx'); map.flyTo({ center: [+r[0].lon, +r[0].lat], zoom: ['building', 'amenity'].includes(r[0].category) ? 17.6 : 15.6, pitch: 50 }); st.textContent = x('mz'); } catch { st.textContent = x('mo'); } };
-  el.querySelector('[data-near]').onclick = () => navigator.geolocation?.getCurrentPosition(p => map.flyTo({ center: [p.coords.longitude, p.coords.latitude], zoom: 17, pitch: 50 }), () => { st.textContent = x('mx'); });
-  } catch (e) { st.textContent = x('mo'); bug(e); console.error(e); }
+      if (!r[0]) return st.textContent = x('mx'); if (!map) return plain({ k: 'a', name: r[0].name || q, sub: r[0].display_name, g: '', at: [+r[0].lon, +r[0].lat] }); map.flyTo({ center: [+r[0].lon, +r[0].lat], zoom: ['building', 'amenity'].includes(r[0].category) ? 17.6 : 15.6, pitch: 50 }); st.textContent = x('mz'); } catch { st.textContent = x('mo'); } };
+  el.querySelector('[data-near]').onclick = () => navigator.geolocation?.getCurrentPosition(p => map ? map.flyTo({ center: [p.coords.longitude, p.coords.latitude], zoom: 17, pitch: 50 }) : st.textContent = x('mo2'), () => { st.textContent = x('mx'); });
 }
