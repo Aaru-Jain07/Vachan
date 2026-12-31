@@ -169,4 +169,4 @@ document.addEventListener('submit', async e => {
 });
 addEventListener('hashchange', go);
 $('#lang').innerHTML = LANGS.map(([k, n]) => `<option value="${k}" ${k === lang ? 'selected' : ''}>${n}</option>`).join(''); $('#home').textContent = t('back'); document.documentElement.lang = lang;
-start(); api('papers').then(p => { P = p; if (location.hash) go(); else start(); }).catch(e => { say(e.message, 1); if (location.hash) go(); });
+if (location.hash.length > 1) { root.className = 'start'; root.innerHTML = `<main class="st"><p>${t('st_open')}</p></main>`; } else start(); api('papers').then(p => { P = p; if (location.hash) go(); else start(); }).catch(e => { say(e.message, 1); if (location.hash) go(); });
