@@ -78,6 +78,21 @@ def local(d):
     return b, role, (book.find(b, d['flat']) if role == 'f' else None)
 
 
+def place(q):
+    import urllib.parse, urllib.request
+    q = q.strip()
+    if len(q) < 3:
+        return {'features': []}
+    u = 'https://photon.komoot.io/api/?limit=12&bbox=68.1,6.5,97.5,35.7&q=' + urllib.parse.quote(q)
+    try:
+        with urllib.request.urlopen(urllib.request.Request(u, headers={'User-Agent': 'Vachan/1.0'}), timeout=8) as r:
+            j = json.loads(r.read())
+    except Exception:
+        raise Bad(502, 'Place search is not answering')
+    keep = ('name', 'street', 'housenumber', 'district', 'locality', 'city', 'county', 'state', 'countrycode', 'osm_key', 'type', 'extent')
+    return {'features': [{'geometry': f.get('geometry'), 'properties': {k: f['properties'][k] for k in keep if k in f.get('properties', {})}} for f in j.get('features', [])][:12]}
+
+
 def route(method, p, d, ip):
     if not isinstance(d, dict):
         raise Bad(400, 'Send a form')
@@ -93,6 +108,9 @@ def route(method, p, d, ip):
     if p == ['health', 'ai']:                                                 # which AI really answers now (no keys shown)
         limit(ip, 'aicheck', 12)
         return talk.works()
+    if p == ['place']:                                                        # place search when the browser cannot reach the map's own search
+        limit(ip, 'place', 120)
+        return place(str(d.get('q') or '')[:80])
     if method != 'POST' and p[:1] != ['b']:
         raise Bad(404, 'Not found')
     if p == ['help']:                                                         # general questions, from the 2019 directions and the real cases

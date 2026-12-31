@@ -77,7 +77,8 @@ export async function mapBox(el, D) {
     list.hidden = false; box.setAttribute('aria-expanded', 'true'); box.setAttribute('aria-activedescendant', at >= 0 ? 'sg' + at : '');
   };
   const look = async q => {
-    const r = await fetch(`https://photon.komoot.io/api/?limit=12&bbox=${INDIA.join(',')}&q=${encodeURIComponent(q)}`).then(r => r.json());
+    let r; try { r = await fetch(`https://photon.komoot.io/api/?limit=12&bbox=${INDIA.join(',')}&q=${encodeURIComponent(q)}`).then(r => { if (!r.ok) throw 0; return r.json(); }); }
+    catch { r = await fetch('/api/place', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ q }) }).then(r => { if (!r.ok) throw 0; return r.json(); }); }   // the same search, asked by our server
     return (r.features || []).filter(f => f.properties.countrycode === 'IN' && (f.properties.name || f.properties.street)).map(f => { const p = f.properties, k = kind(p); return { k, name: p.name || [p.housenumber, p.street].filter(Boolean).join(' '), sub: [p.street !== p.name && p.street, p.district || p.locality, p.city !== p.name && p.city].filter(Boolean).join(', '), g: [p.city || p.county, p.state].filter((v, i, A) => v && A.indexOf(v) === i).join(', ') || 'India', at: f.geometry.coordinates, ext: p.extent }; });
   };
   const go = s => { shut(); box.value = s.name; st.textContent = x(s.k === 'b' ? 'mz2' : 'mz');
