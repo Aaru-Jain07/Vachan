@@ -87,6 +87,7 @@ class Book(unittest.TestCase):
         v = ok(self.do(self.f, do='no', k='rent', m=0))['view']; self.assertEqual([f['s'] for f in v['flats']], ['red', 'ask'])
     def test_offer_and_ask(self):
         v = ok(self.do(self.c, do='offer', name='X', src='pantnagar', terms={k: p[0] for k, p in papers.PAPERS[1]['terms'].items()}))['view']; self.assertEqual(v['worth'][0]['parts']['rent'], 25000 * 12 + 27500 * 12 + 30250 * 12); self.assertEqual(v['worth'][0]['parts']['brokerage'], 50000); self.assertIsNone(v['worth'][0]['cover'])
+        for q in ('माझे किती पैसे बाकी आहेत?', 'मेरा कितना पैसा बाकी है?'): self.assertRegex(ok(self.do(self.f, q=q, lang='en'))['a'], '[\u0900-\u097f]')   # asked in Marathi or Hindi with the page in English
         self.assertIn('₹', ok(self.do(self.f, q='mera kitna paisa baki hai', lang='hi'))['a']); self.assertIn('6.12' if 0 else 'months', ok(self.do(self.c, q='what if builder stops paying?', lang='en'))['a'])
     def test_practice(self):
         r = ok(post('local', {'new': {'name': 'P', 'paper': 'saikrupa', 'flats': [{'no': '1'}], 'dates': {'handover': '2026-01-01'}}})); r = ok(post('local', {'book': r['book'], 'role': 'f', 'flat': r['book']['flats'][0]['id'], 'cmd': {'do': 'got', 'k': 'rent', 'm': 0}})); self.assertEqual(r['view']['total']['came'], 12000)
