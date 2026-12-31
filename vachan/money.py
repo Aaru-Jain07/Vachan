@@ -54,6 +54,8 @@ def rent(v, flat, m):
 
 def ends(b):
     """Promised finish date, and the date after which a delay penalty can start."""
+    if b.get('end'):                                   # a court paper that names the finish date itself
+        return day(b['end']), day(b['end'])
     v, g = val(b, 'months'), val(b, 'grace')
     start = day(b['dates'].get(v.get('from', 'handover'))) if v else None
     if not start:

@@ -243,9 +243,15 @@ a_mic|Speak|बोलिए|बोला
 a_hear|Listening|सुन रहा हूँ|ऐकत आहे
 a_say|Read aloud|पढ़कर सुनाएँ|वाचून दाखवा
 a_ai|Written by AI from the promises above. Check the clause.|ऊपर के वादों से AI ने लिखा। धारा देख लीजिए।|वरील वचनांवरून AI ने लिहिले. कलम पाहून घ्या.
+map|Find your building|अपनी बिल्डिंग ढूँढिए|तुमची इमारत शोधा
 st_h|Open your building|अपनी बिल्डिंग खोलिए|तुमची इमारत उघडा
 st_1|Practise with a real agreement|असली करारनामे के साथ अभ्यास|खऱ्या करारासह सराव
 st_1p|The promises come from a published agreement. No payments are filled in, because nobody's real payments are ours to show. You mark them and watch the windows.|वादे एक छपे करारनामे से हैं। कोई पैसा भरा नहीं है, क्योंकि किसी के असली पैसे दिखाना हमारा काम नहीं। आप दर्ज कीजिए और खिड़कियाँ देखिए।|वचने प्रकाशित करारातील आहेत. पैसे भरलेले नाहीत, कारण कुणाचे खरे व्यवहार दाखवणे आमचे काम नाही. तुम्ही नोंदवा आणि खिडक्या पाहा.
+p_real|A real society. Dates and terms are from {n}. Anything you enter stays on this device.|असली सोसाइटी। तारीख़ें और शर्तें यहाँ से हैं: {n}। आप जो भरें वह इसी फ़ोन में रहता है।|खरी सोसायटी. तारखा आणि अटी यातून आहेत: {n}. तुम्ही भरलेले याच फोनवर राहते.
+st_due|The court paper records {a} unpaid, about {b} per home.|अदालती काग़ज़ में {a} बकाया दर्ज है, हर घर का क़रीब {b}।|न्यायालयीन कागदात {a} थकबाकी नोंद आहे, प्रत्येक घराचे सुमारे {b}.
+st_npen|The court paper does not give a monthly penalty|अदालती काग़ज़ में मासिक जुर्माना नहीं दिया|न्यायालयीन कागदात मासिक दंड दिलेला नाही
+st_c|Look at a real society|असली सोसाइटी देखिए|खरी सोसायटी पाहा
+st_cp|Dates and sums are from the court papers. Flat numbers are only 1, 2, 3, because the papers do not list them.|तारीख़ें और रकमें अदालती काग़ज़ों से हैं। घर नंबर सिर्फ़ 1, 2, 3 हैं, क्योंकि काग़ज़ों में सूची नहीं है।|तारखा आणि रकमा न्यायालयीन कागदांतून आहेत. घर क्रमांक फक्त 1, 2, 3 आहेत, कारण कागदांत यादी नाही.
 st_2|Start our own building|अपनी बिल्डिंग शुरू करें|आपली इमारत सुरू करा
 st_2p|For the committee. Families and the builder get their own links.|कमेटी के लिए। परिवारों और बिल्डर को अपने लिंक मिलते हैं।|कमिटीसाठी. कुटुंबांना आणि बिल्डरला स्वतःच्या लिंक मिळतात.
 st_3|I have a link|मेरे पास लिंक है|माझ्याकडे लिंक आहे

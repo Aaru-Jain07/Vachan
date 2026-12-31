@@ -1,9 +1,5 @@
-- three.js r188, MIT (web/vendor/LICENSE-three.txt)
+- MapLibre GL JS 5, BSD 3-Clause (web/vendor/LICENSE-maplibre.txt); map tiles from OpenFreeMap; map data (c) OpenStreetMap contributors, ODbL; place search by Nominatim
 - PDF.js, Apache 2.0 (web/vendor/LICENSE-pdfjs.txt)
 - Tiro Devanagari Marathi and Mukta, SIL Open Font License 1.1 (web/fonts/OFL.txt)
+- The street in web/film is our own 3D set, rendered with Blender Cycles (scripts in film/). It uses scanned surfaces from Poly Haven (CC0), people and walking movement from Microsoft Rocketbox (MIT, Copyright (c) 2020 Microsoft) and leaf images from EZ-Tree (MIT, Copyright (c) Daniel Greenheck). Buildings, shops, scooters and vehicles are our own models; shop names are made up
 - Facts from published agreements, court orders and state directions are given in our own words with a link to each paper (vachan/papers.py)
-- GLTFLoader from three.js, MIT (web/vendor/gltf.js)
-- Scanned wall, slab, road, tile, shutter and wood surfaces from Poly Haven, CC0, resized (web/tex)
-- Bark and leaf images from EZ-Tree, MIT, Copyright (c) Daniel Greenheck (web/tex)
-- People and their walking movement from Microsoft Rocketbox, MIT, Copyright (c) 2020 Microsoft, reduced in size (web/models)
-- The tempo, auto, taxi and car are our own models

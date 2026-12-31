@@ -89,12 +89,20 @@ def flats(L):
 
 def new(d):
     b = {'v': 1, 'id': uid() + uid(), 'name': s(d.get('name'), 80) or 'Our building', 'place': s(d.get('place'), 60), 'builder': s(d.get('builder'), 80), 'at': stamp(), 'keys': {'c': key('c'), 'b': key('b')},
-         'flats': flats(d.get('flats')), 'dates': {e: when((d.get('dates') or {}).get(e)) for e in EVENTS}, 'terms': {}, 'paid': [], 'stages': {}, 'photos': [], 'snags': [], 'talk': [], 'ready': {}, 'offers': [], 'meet': {}, 'paper': '', 'log': []}
+         'flats': flats([{'no': '1'}] if d.get('case') else d.get('flats')), 'dates': {e: when((d.get('dates') or {}).get(e)) for e in EVENTS}, 'terms': {}, 'paid': [], 'stages': {}, 'photos': [], 'snags': [], 'talk': [], 'ready': {}, 'offers': [], 'meet': {}, 'paper': '', 'log': []}
     if d.get('paper'):
         try:
             b['terms'], b['paper'] = papers.terms(d['paper']), d['paper']
         except StopIteration:
             raise Bad(400, 'Unknown paper')
+    if d.get('case'):                                                         # a real society from a court paper: only what the paper says
+        try:
+            c, b['terms'] = papers.case(d['case'])
+        except StopIteration:
+            raise Bad(400, 'The paper does not give enough to open this building')
+        b.update(name=c['name'], place=c['area'], case=c['id'], end=c['end'], dates={**b['dates'], **c['dates']}, flats=flats([{'no': str(i + 1), 'floor': i // 4 + 1} for i in range(c['flats'])]))
+    if isinstance(d.get('spot'), list) and len(d['spot']) == 2:                # the building picked on the map
+        b['spot'] = [num(d['spot'][0], 6, 38, 'Latitude'), num(d['spot'][1], 68, 98, 'Longitude')]
     log(b, 'c', None, 'new', {'name': b['name'], 'flats': len(b['flats'])})
     return b
 
@@ -169,7 +177,7 @@ def view(b, role, flat, today=None):
     out = {'role': role, 'flat': flat and flat['id'], 'today': today.isoformat(), **{k: b[k] for k in ('id', 'name', 'place', 'builder', 'dates', 'stages', 'ready', 'paper', 'photos')}, 'terms': b['terms'], 'flats': F, 'society': soc, 'total': tot,
            'check': missing(b), 'whole': whole(b), 'lines': len(b['log']), 'print': b['log'][-1]['h'][:16] if b['log'] else '',
            'snags': [x for x in b['snags'] if role in 'cb' or (flat and x['flat'] == flat['id'])], 'talk': [x for x in b['talk'] if role == 'c' or x['to'] == 'all' or (role == 'b' and x['to'] == 'b') or (flat and x.get('flat') == flat['id'])][-60:],
-           'record': record(b, today), 'newArea': a}
+           'record': record(b, today), 'newArea': a, 'case': b.get('case', ''), 'spot': b.get('spot')}
     if role == 'c':
         out.update(keys=b['keys'], offers=b['offers'], worth=[money.offer(o, next((p['flats'] or None for p in papers.PAPERS if p['id'] == o['src']), None) if o['src'] else len(b['flats']), sum(f['area'] for f in b['flats']) / len(b['flats'])) for o in b['offers']], meet=b['meet'], need=money.meeting(len(b['flats']), b['meet'].get('present'), b['meet'].get('yes')))
     if role in 'cf':

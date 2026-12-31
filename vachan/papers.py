@@ -17,14 +17,32 @@ PAPERS = [
       terms={'rent': ({'unit': 'flat', 'amt': 18000, 'kinds': {'1 RK': 18000, '1 BHK': 24000}, 'up': [5, 15], 'every': 11, 'once': True}, 'Recital L'), 'brokerage': ({'unit': 'months', 'amt': 1}, 'Recital L(d)'), 'shifting': ({'unit': 'flat', 'amt': 20000}, 'Recital L(c)'),
              'months': ({'amt': 30, 'from': 'cc'}, 'Recital L(e)'), 'defect': ({'amt': 5}, 'Annexure A')}),
 ]
+# Real societies. Dates written as year-month in the paper are counted from the last day of that month, so no sum is ever too high.
+# 'spot' is the society's own building when it is on the public map (exact), otherwise its neighbourhood.
 CASES = [
-    L(id='maruthi', name='Maruthi CHS, Chembur', flats=22, due=73507670, court='Bombay High Court, 16 October 2026, 2026:BHC-OS:22683', url='https://www.livelawbiz.com/pdf_upload/2026/10/19/maruthi-co-operative-707342.pdf',
-      steps=[('2013-07-10', 'Agreement signed'), ('2014-06', 'All 22 families have left, expecting new homes in about two years'), ('2018-01-21', 'The agreed time runs out'), ('2026-04-07', 'The society ends the agreement. Unpaid rent: ₹7,35,07,670'), ('2026-10-16', 'The court lets the society bring in a new builder and orders the unpaid rent to be paid')],
-      learn='A bare frame stood at ten floors. The families waited twelve years.'),
-    L(id='mulund', name='The Mulund Endeavour CHS, Mulund East', flats=None, due=97700000, court='Bombay High Court, 16 February 2026', url='https://future.indiankanoon.org/doc/169693241/',
-      steps=[('2016-07-02', 'Agreement signed'), ('2020-01-05', 'Families hand over their homes'), ('2021-01-27', 'First permission to build arrives, a year after they left'), ('2023-01', 'Rent and other payments stop, says the society'), ('2025-02-28', 'The society ends the agreement'), ('2026-02-16', 'The court orders the site to be handed back')],
-      learn='They moved out a year before the permission to build came.'),
+    L(id='maruthi', name='Maruthi CHS', area='Chembur, Mumbai', spot=[19.05482, 72.89797], exact=False, flats=22, builder='', due=73507670, dates={'agreed': '2013-07-10', 'handover': '2014-06-30'}, end='2018-01-21', terms={}, court='Bombay High Court, 16 October 2026, 2026:BHC-OS:22683', url='https://www.livelawbiz.com/pdf_upload/2026/10/19/maruthi-co-operative-707342.pdf',
+      steps=[('2013-07-10', 'Agreement signed'), ('2014-06', 'All 22 families have left, expecting new homes in about two years'), ('2018-01-21', 'The agreed time runs out'), ('2026-04-07', 'The society ends the agreement. Unpaid rent: \u20b97,35,07,670'), ('2026-10-16', 'The court lets the society bring in a new builder and orders the unpaid rent to be paid')]),
+    L(id='goregaon', name='Goregaon Pearl CHS', area='Siddharth Nagar, Goregaon West, Mumbai', spot=[19.15183, 72.84345], exact=True, flats=60, builder='', due=70853695, dates={'agreed': '2007-09-26', 'handover': '2007-12-31'}, end='', terms={'guarantee': ({'amt': 50000000}, 'judgment')}, court='Bombay High Court, 30 March 2026, Commercial Arbitration Petition 354 of 2024', url='https://squarefeatindia.substack.com/p/bombay-hc-upholds-goregaon-pearl',
+      steps=[('2007-09-26', 'Agreement signed'), ('2007-12', 'Families hand over their homes'), ('2011-08', 'The city stops the work'), ('2018-06-09', 'The society ends the agreement'), ('2023-06-24', 'Award for the society: \u20b97,08,53,695 for unpaid rent, interest and costs'), ('2026-03-30', 'The High Court upholds that award, and tells the society to refund what the builder paid for extra building rights')]),
+    L(id='sangat', name='Sangat Sadan CHS', area='Nahur, Mumbai', spot=[19.15913, 72.94644], exact=False, flats=20, builder='', due=5392556, dates={'agreed': '2020-09-30', 'handover': '2021-09-30', 'cc': '2022-05-02'}, end='', terms={'months': ({'amt': 30, 'from': 'cc'}, 'order'), 'grace': ({'amt': 6}, 'order')}, court='Bombay High Court, reported 2 November 2026, (2026) ibclaw.in 6308 HC', url='https://ibclaw.in/bombay-high-court-orders-transit-rent-in-stalled-society-redevelopment-dispute/',
+      steps=[('2020-09-30', 'Agreement signed'), ('2021-09', 'Families hand over their homes'), ('2022-05-02', 'First permission to build'), ('2023-12', 'Work stops, says the society'), ('2025-02', 'Rent stops, says the society'), ('2025-10', 'The society ends the agreement'), ('2026-11-02', 'Reported: the court orders \u20b953,92,556 of unpaid rent and the site back')]),
+    L(id='mulund', name='The Mulund Endeavour CHS', area='Mulund East, Mumbai', spot=[19.17047, 72.96104], exact=False, flats=None, builder='', due=97700000, dates={'agreed': '2016-07-02', 'handover': '2020-01-05', 'cc': '2021-01-27'}, end='2025-01-26', terms={}, court='Bombay High Court, 16 February 2026', url='https://future.indiankanoon.org/doc/169693241/',
+      steps=[('2016-07-02', 'Agreement signed'), ('2020-01-05', 'Families hand over their homes'), ('2021-01-27', 'First permission to build arrives, a year after they left'), ('2023-01', 'Rent and other payments stop, says the society'), ('2025-02-28', 'The society ends the agreement'), ('2026-02-16', 'The court orders the site to be handed back')]),
+    L(id='shivmurti', name='Chembur Shivmurti CHS', area='Subhash Nagar, Chembur, Mumbai', spot=[19.05796, 72.90557], exact=False, flats=36, builder='', due=0, dates={'agreed': '2007-10-25'}, end='', terms={}, court='Bombay High Court, 18 November 2026', url='https://www.freepressjournal.in/mumbai/bombay-hc-allows-chembur-society-redevelopment-says-members-cannot-be-made-to-wait-over-15-year-old-dispute',
+      steps=[('2007-10-25', 'Agreement signed'), ('2019-08-08', 'The society ends the agreement and picks a new builder'), ('2025-07-31', 'MahaRERA freezes the project'), ('2026-01-06', 'The freeze is lifted'), ('2026-11-18', 'The High Court lets the new builder go ahead')]),
+    L(id='pritam', name='Pritam Sadan', area='Ideal Colony, Kothrud, Pune', spot=[18.51011, 73.81716], exact=False, flats=18, builder='', due=0, dates={'agreed': '2026-03-31', 'cc': '2025-08-13', 'handover': '2026-05-31'}, end='', terms={}, court='Bombay High Court, 5 November 2026, 2026:BHC-AS:45405', url='https://www.legalrepublic.in/high-courts/bombay-hc/pritam-sadan-society-v-jyotsna-rajopadhya-bombay-hc-redevelopment-holdout-mandatory-injunction/',
+      steps=[('2018-07-29', 'Members decide to redevelop'), ('2022-07-20', '17 of 18 members choose the builder'), ('2026-03-31', 'Agreement signed'), ('2026-05-31', '17 of 18 families have left and rent is being paid'), ('2026-11-05', 'The court orders the last flat to be handed over')]),
 ]
+SPOTS = {'saikrupa': ([19.0610, 73.0100], False, 'Sector 10, Sanpada, Navi Mumbai'), 'pantnagar': ([19.08333, 72.91150], False, 'Pant Nagar, Ghatkopar East, Mumbai'), 'simla': ([18.95888, 72.80223], True, 'Nepean Sea Road, Mumbai'), 'kanjur': ([19.1300, 72.9280], False, 'Kanjurmarg, Mumbai')}
+
+
+def case(cid):
+    c = next(x for x in CASES if x['id'] == cid)
+    if not c['flats']:
+        raise StopIteration
+    return c, {k: {'v': dict(v), 'clause': cl, 'quote': '', 'ok': True, 'by': 'paper'} for k, (v, cl) in c['terms'].items()}
+
+
 RULE = L(name='Government of Maharashtra directions under Section 79A, 4 July 2019', url='https://maharashtrahousingandbuildinglaws.com/revised-guidelines-for-redevelopment-of-co-operative-society-buildings-in-maharashtra-g-r-dated-4th-july-2019/')
 COURT = L(name='Bombay High Court on the bank guarantee, reported 8 July 2026', url='https://www.livelawbiz.com/arbitration/high-court/absence-of-bank-guarantee-no-ground-to-deny-interim-relief-in-redevelopment-arbitration-bombay-high-court-540305')
 

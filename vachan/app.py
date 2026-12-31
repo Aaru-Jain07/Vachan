@@ -5,7 +5,7 @@ import json
 import re
 import time
 
-from . import ask as asker
+from . import ask as asker, real
 from . import book, money, papers, reader, talk
 from .book import Bad
 from .store import open_store
@@ -82,7 +82,7 @@ def route(method, p, d, ip):
     if not isinstance(d, dict):
         raise Bad(400, 'Send a form')
     if p == ['papers']:
-        return {'papers': [{**x, 'terms': {k: {'v': v, 'clause': c} for k, (v, c) in x['terms'].items()}} for x in papers.PAPERS], 'cases': papers.CASES, 'rule': papers.RULE, 'court': papers.COURT}
+        return {'papers': [{**x, 'terms': {k: {'v': v, 'clause': c} for k, (v, c) in x['terms'].items()}} for x in papers.PAPERS], 'cases': papers.CASES, 'spots': papers.SPOTS, 'tests': real.tests(), 'rule': papers.RULE, 'court': papers.COURT}
     if p == ['health']:
         try:
             store()

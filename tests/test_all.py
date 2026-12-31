@@ -31,6 +31,13 @@ class Money(unittest.TestCase):
     def test_meeting(self):
         self.assertEqual({k: money.meeting(96)[k] for k in ('quorum', 'yes', 'ask')}, {'quorum': 64, 'yes': 49, 'ask': 20}); self.assertEqual(money.meeting(22)['yes'], 12)
 
+    def test_real_cases(self):
+        from vachan import real
+        A = {(t['who'], t['ask']): t['v'] for t in real.tests(date(2026, 12, 31))}; self.assertEqual(A['Sangat Sadan CHS', 'when']['d'], '2025-05-02'); self.assertEqual(A['The Mulund Endeavour CHS', 'early']['n'], 12); self.assertEqual(A['Maruthi CHS', 'each']['a'], 3341258); self.assertEqual(A['Maruthi CHS', 'late']['n'], 107)
+        for c in papers.CASES:
+            if c['flats']: v = book.view(book.new({'case': c['id']}), 'c', None); self.assertEqual((v['name'], len(v['flats']), v['total']['left']), (c['name'], c['flats'], 0))
+        with self.assertRaises(book.Bad): book.new({'case': 'mulund'})
+
 
 class Reader(unittest.TestCase):
     """Short clauses in the wording, and with the scanning errors, of the published agreements."""
