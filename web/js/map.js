@@ -136,5 +136,5 @@ export async function pinMap(el, at, done) {
       mk?.remove(); mk = new g.Marker({ color: '#9a2a2c' }).setLngLat(c).addTo(map);
       st.textContent = x(one ? 'mpin_b' : 'mpin_s'); done({ spot: [+c[1].toFixed(5), +c[0].toFixed(5)], fl, outline: !!one });
     });
-  } catch { box.classList.add('none'); box.innerHTML = `<p>${x('mo3')}</p>`; st.textContent = ''; }
+  } catch { box.classList.add('none'); box.innerHTML = `<p>${x('mo3')}</p>`; st.textContent = ''; el.parentElement?.querySelector('h3')?.remove(); }
 }

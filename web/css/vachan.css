@@ -63,4 +63,4 @@ ol.how{display:grid;gap:.45rem;margin:.6rem 0}ol.how li{display:flex;gap:.6rem;a
 .tour li>button.yes,.tour li>button.yes:hover{width:auto;background:var(--red);border:1px solid var(--red);color:#fff;font-weight:600;margin:.2rem 0 .4rem 1.9rem;padding:.4rem .85rem;min-height:40px}.tour li>button.yes:hover{background:#7e2022}
 .sugl .grp{font-size:.78rem;letter-spacing:.04em;text-transform:uppercase;color:var(--soft);padding:.55rem .8rem .15rem}
 
-.pinbox{margin-top:.8rem}.pinbox h3{font-size:1.05rem;margin:.2rem 0 .4rem}.pinbox .map{height:min(52vh,420px);border:1px solid var(--line);border-radius:8px}.pinbox .map.none{height:auto;padding:1rem;background:var(--paper,#f6f3ec)}
+.pinbox{margin-top:.8rem}.pinbox h3{font-size:1.05rem;margin:.2rem 0 .4rem}.pinbox .map{height:min(52vh,420px);border:1px solid var(--line);border-radius:8px}.pinbox .map.none{font:inherit;font-size:.95rem;height:auto;padding:1rem;background:var(--paper,#f6f3ec)}
