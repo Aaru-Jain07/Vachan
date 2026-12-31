@@ -37,6 +37,7 @@ tr_b3h|In Build, set the date for a stage. The committee's date sits next to you
 tr_end_b|The builder's side is done. Every payment shows who said it and who confirmed it.|बिल्डर का हिस्सा पूरा। हर भुगतान पर लिखा है किसने कहा और किसने पुष्टि की।|बिल्डरचा भाग पूर्ण. प्रत्येक पैशावर कोणी सांगितले आणि कोणी खात्री केली ते दिसते.
 tr_land|Take a guided tour|गाइडेड टूर लें|मार्गदर्शक फेरी घ्या
 home|Home|होम|मुख्य
+jour|Journey|सफ़र|प्रवास
 feat|What it does|क्या करता है|काय करते
 cases|Real cases|असली मामले|खरी प्रकरणे
 faq|Questions|सवाल|प्रश्न
