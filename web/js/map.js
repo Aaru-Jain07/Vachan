@@ -14,9 +14,9 @@ const deb = (f, ms) => { let h; return (...a) => { clearTimeout(h); h = setTimeo
 
 /** One search of the open map, for exactly the words given. */
 const one = async q => {
-    let r; try { r = await fetch(`https://photon.komoot.io/api/?limit=12&bbox=${INDIA.join(',')}&q=${encodeURIComponent(q)}`).then(r => { if (!r.ok) throw 0; return r.json(); }); }
+    let r; try { r = await fetch(`https://photon.komoot.io/api/?limit=20&bbox=${INDIA.join(',')}&q=${encodeURIComponent(q)}`).then(r => { if (!r.ok) throw 0; return r.json(); }); }
     catch { r = await fetch('/api/place', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ q }) }).then(r => { if (!r.ok) throw 0; return r.json(); }); }   // the same search, asked by our server
-    return (r.features || []).filter(f => f.properties.countrycode === 'IN' && (f.properties.name || f.properties.street)).map(f => { const p = f.properties, k = kind(p); return { k, name: p.name || [p.housenumber, p.street].filter(Boolean).join(' '), sub: [p.street !== p.name && p.street, p.district || p.locality, p.city !== p.name && p.city].filter(Boolean).join(', '), g: [p.city || p.county, p.state].filter((v, i, A) => v && A.indexOf(v) === i).join(', ') || 'India', at: f.geometry.coordinates, ext: p.extent }; }).filter((s, i, A) => A.findIndex(o => o.name === s.name && o.sub === s.sub && o.k === s.k) === i);
+    return (r.features || []).filter(f => f.properties.countrycode === 'IN' && (f.properties.name || f.properties.street)).map(f => { const p = f.properties, k = kind(p); return { k, name: p.name || [p.housenumber, p.street].filter(Boolean).join(' '), sub: [p.street !== p.name && p.street, p.district || p.locality, p.city !== p.name && p.city].filter(Boolean).join(', '), g: [p.city || p.county, p.state].filter((v, i, A) => v && A.indexOf(v) === i).join(', ') || 'India', at: f.geometry.coordinates, ext: p.extent, pin: p.postcode || '' }; }).filter((s, i, A) => A.findIndex(o => o.name === s.name && o.sub === s.sub && o.k === s.k) === i);
 };
 
 /** Places in India that match what was typed: buildings, streets, areas and towns, best match first. */
@@ -147,7 +147,7 @@ export async function pinMap(el, at, done) {
       const h = +pr.height || +pr.render_height || 0, fl = +pr.num_floors || (h > 6 ? Math.round(h / 3.1) : 0), c = one ? centre(one[0]) : e.lngLat.toArray();
       map.getSource('mine')?.setData(one ? { type: 'Feature', properties: {}, geometry: { type: 'Polygon', coordinates: one } } : { type: 'FeatureCollection', features: [] });
       mk?.remove(); mk = new g.Marker({ color: '#9a2a2c' }).setLngLat(c).addTo(map);
-      st.textContent = x(one ? 'mpin_b' : sat ? 'mpin_r' : 'mpin_s'); done({ spot: [+c[1].toFixed(5), +c[0].toFixed(5)], fl, outline: !!one });
+      st.textContent = x(one ? 'mpin_b' : sat ? 'mpin_r' : 'mpin_s'); done({ spot: [+c[1].toFixed(5), +c[0].toFixed(5)], fl, outline: !!one, name: pr['@name'] || '', kind: String(pr.class || '').replace(/_/g, ' ') });
     });
   } catch { box.classList.add('none'); box.innerHTML = `<p>${x('mo3')}</p>`; st.textContent = ''; sb.remove(); el.parentElement?.querySelector('h3')?.remove(); }
 }

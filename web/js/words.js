@@ -521,6 +521,8 @@ gm_open|Open in Google Maps|Google Maps में खोलें|Google Maps �
 gm_none|Google Maps doesn't have floors, the number of flats, the builder or the year built. Fill those in below.|Google Maps में मंज़िलें, फ़्लैटों की गिनती, बिल्डर या बनने का साल नहीं होता। ये नीचे भरिए।|Google Maps मध्ये मजले, फ्लॅटची संख्या, बिल्डर किंवा बांधणीचे वर्ष नसते. हे खाली भरा.
 gm_load|Getting the details from Google Maps…|Google Maps से जानकारी ला रहे हैं…|Google Maps वरून माहिती आणत आहे…
 gm_fail|Google Maps didn't answer. Fill in the boxes below, or try again.|Google Maps ने जवाब नहीं दिया। नीचे के ख़ाने भरिए, या फिर कोशिश कीजिए।|Google Maps ने उत्तर दिले नाही. खालचे रकाने भरा, किंवा पुन्हा प्रयत्न करा.
+om_h|What the open maps know about it|खुले नक़्शे इसके बारे में क्या जानते हैं|खुले नकाशे याबद्दल काय जाणतात
+om_none|From OpenStreetMap, free and open. It rarely has floors, flat counts, the builder or the year built, so fill those in below. A society's name shows only where someone has mapped it.|OpenStreetMap से, मुफ़्त और खुला। इसमें मंज़िलें, फ़्लैटों की गिनती, बिल्डर या बनने का साल कम ही होते हैं, वे नीचे भरिए। सोसाइटी का नाम वहीं दिखता है जहाँ किसी ने उसे नक़्शे पर डाला हो।|OpenStreetMap कडून, मोफत आणि खुले. त्यात मजले, फ्लॅटची संख्या, बिल्डर किंवा बांधणीचे वर्ष क्वचितच असते, ते खाली भरा. सोसायटीचे नाव तिथेच दिसते जिथे कोणी ते नकाशावर टाकले असेल.
 w_pinh|Now tap your exact building|अब अपनी असली बिल्डिंग दबाइए|आता तुमची नेमकी इमारत दाबा
 w_pinbtn|Tap your exact building on the map|नक़्शे पर अपनी असली बिल्डिंग दबाइए|नकाशावर तुमची नेमकी इमारत दाबा
 w_pinok|Pin moved onto the building you tapped. Your society's name stays as typed.|पिन आपकी दबाई बिल्डिंग पर आ गया। सोसाइटी का नाम वैसा ही रहा।|पिन तुम्ही दाबलेल्या इमारतीवर आला. सोसायटीचे नाव तसेच राहिले.

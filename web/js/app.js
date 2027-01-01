@@ -166,21 +166,28 @@ function start() {
   <section class="card" id="link"><h2>${t('w_3')}</h2><p>${t('w_3x')}</p></section><p class="mute">${t('adv')}</p></main>`;
 }
 let sugs = [];
-// The street and area at a spot, for the Area box. Only the spot is sent, to the map's own search or, failing that, to our server.
-async function where([lat, lng]) { let r; try { r = await fetch(`https://photon.komoot.io/reverse?lat=${lat}&lon=${lng}&limit=1`).then(x => { if (!x.ok) throw 0; return x.json(); }); } catch { r = await api('where', { lat, lng }); }
-  const p = r?.features?.[0]?.properties || {}; return [p.street, p.district || p.locality, p.city, p.state].filter((v, i, A) => v && A.indexOf(v) === i).join(', '); }
+// What the open maps know at a spot: building name where mapped, street, area, city and PIN code. Only the spot is sent,
+// to OpenStreetMap's own lookup or, failing that, through our server.
+async function lookup([lat, lng]) {
+  try { const r = await fetch(`https://nominatim.openstreetmap.org/reverse?format=jsonv2&zoom=18&addressdetails=1&accept-language=en&lat=${lat}&lon=${lng}`).then(x => { if (!x.ok) throw 0; return x.json(); }), a = r.address || {};
+    const named = r.name && !/^\d/.test(r.name) && ['building', 'amenity', 'place', 'landuse', 'shop', 'office', 'tourism'].includes(r.category) ? r.name : '';
+    return { name: named, address: (r.display_name || '').split(', ').filter(x => x !== 'India').join(', '), area: a.neighbourhood || a.suburb || a.quarter || a.city_district || '', city: a.city || a.town || a.village || a.county || '', state: a.state || '', pin: a.postcode || '', kind: r.category === 'building' && r.type !== 'yes' ? r.type : '', at: [lat, lng], url: '' }; }
+  catch { const r = await api('where', { lat, lng }), p = r?.features?.[0]?.properties || {};
+    return { name: '', address: [p.housenumber, p.street, p.district || p.locality, p.city, p.state, p.postcode].filter(Boolean).join(', '), area: p.district || p.locality || '', city: p.city || p.county || '', state: p.state || '', pin: p.postcode || '', kind: '', at: [lat, lng], url: '' }; } }
+const where = async at => { const g = await lookup(at); return [g.area, g.city].filter(Boolean).join(', ') + (g.pin ? ' ' + g.pin : ''); };
 // After an area or building is picked: a small map of that spot, to tap the exact building, however small.
 function pins(at) { at ||= pick.spot; const p = $('#pinbox'); if (!p || !at) return; p.hidden = false; $('[data-pinopen]')?.remove(); const f = $('[data-form=new]');
   gmap(p.querySelector('div'), at, g => { fillG(g); $('#fdp').textContent = t(g.name ? 'w_gtapn' : 'w_gtap'); }).then(ok => { if (ok) p.querySelector('h3').textContent = t('w_gpinh'); else open(); }).catch(() => open());
   function open() {
-  pinMap(p.querySelector('div'), [at[1], at[0]], r => { pick = { ...pick, spot: r.spot }; sessionStorage.setItem('pick', JSON.stringify(pick)); if (r.fl && f?.fl) f.fl.value = Math.min(40, r.fl); $('#fdp').textContent = t(r.outline ? 'w_pinok' : 'w_pinhere'); }); } }
+  pinMap(p.querySelector('div'), [at[1], at[0]], r => { pick = { ...pick, spot: r.spot }; sessionStorage.setItem('pick', JSON.stringify(pick)); if (r.fl && f?.fl) f.fl.value = Math.min(40, r.fl); lookup(r.spot).then(g => fillG({ ...g, name: r.name || g.name, at: r.spot, kind: g.kind || r.kind || '' })).catch(() => {}); $('#fdp').textContent = t(r.outline ? 'w_pinok' : 'w_pinhere'); }); } }
 // What Google Maps has on the building goes into the boxes; what it doesn't have is said plainly.
 function fillG(g) { const f = $('[data-form=new]'); if (!f) return; const nm = f.querySelector('[name=name]');
   if (g.name && (!nm.value || nm.dataset.auto)) { nm.value = g.name; nm.dataset.auto = '1'; }
   const area = [g.area, g.city].filter(Boolean).join(', ') + (g.pin ? ' ' + g.pin : ''); if (area) f.place.value = area.slice(0, 60);
   pick = { ...pick, name: nm.value, place: f.place.value, spot: g.at, address: g.address, pin: g.pin }; sessionStorage.setItem('pick', JSON.stringify(pick));
-  const box = $('#gfacts'); if (!box) return; box.hidden = false;
-  box.innerHTML = `<h3>${t('gm_h')}</h3><dl>${[['gm_name', g.name], ['gm_addr', g.address], ['gm_area', [g.area, g.city, g.state].filter(Boolean).join(', ')], ['gm_pin', g.pin], ['gm_kind', g.kind], ['gm_spot', g.at ? g.at.join(', ') : '']].filter(r => r[1]).map(([k, v]) => `<div><dt>${t(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>${g.url ? `<p><a href="${esc(g.url)}" target="_blank" rel="noopener">${t('gm_open')}</a></p>` : ''}<p class="mute">${t('gm_none')}</p>`; }
+  showFacts(g); }
+function showFacts(g) { const box = $('#gfacts'); if (!box) return; box.hidden = false;
+  box.innerHTML = `<h3>${t(g.url ? 'gm_h' : 'om_h')}</h3><dl>${[['gm_name', g.name], ['gm_addr', g.address], ['gm_area', [g.area, g.city, g.state].filter(Boolean).join(', ')], ['gm_pin', g.pin], ['gm_kind', g.kind], ['gm_spot', g.at ? g.at.join(', ') : '']].filter(r => r[1]).map(([k, v]) => `<div><dt>${t(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>${g.url ? `<p><a href="${esc(g.url)}" target="_blank" rel="noopener">${t('gm_open')}</a></p>` : ''}<p class="mute">${t(g.url ? 'gm_none' : 'om_none')}</p>`; }
 const findIn = deb(async q => { const u = $('#fsug'), i = $('[data-find]'); if (!u) return; if (q.trim().length < 3) { u.hidden = true; i.setAttribute('aria-expanded', 'false'); return; }
   let G = null; try { G = await gsuggest(q); } catch { G = null; }
   if (G) { if (!$('#fsug') || $('[data-find]').value !== q) return; const T = split(q); sugs = [{ typed: true, name: T.name, place: T.area }, ...G];   // Google Maps' own list
@@ -188,7 +195,7 @@ const findIn = deb(async q => { const u = $('#fsug'), i = $('[data-find]'); if (
       + (G.length ? `<li class="grp" role="presentation">${t('w_gfrom')}</li>` + G.map((x, n) => `<li role="option"><button type="button" data-pk="${n + 1}"><b>${esc(x.name)}</b><small>${esc(x.sub)}</small></button></li>`).join('') : `<li class="mute">${t('w_gnone')}</li>`);
     u.hidden = false; i.setAttribute('aria-expanded', 'true'); return; }
   let r = { P: null, list: [] }; try { r = await find(q); } catch { /* the map search is down: what was typed still works */ } if (!$('#fsug') || $('[data-find]').value !== q) return;
-  const P = r.P || { name: q.trim(), area: '' }, B = r.list.filter(x => x.k === 'b' && x.cm >= .5 && x.am >= .5).slice(0, 3), A = r.list.filter(x => !B.includes(x) && x.am >= .5).slice(0, 6), O = P.area ? r.list.filter(x => !B.includes(x) && !A.includes(x)).slice(0, 3) : [];
+  const P = r.P || { name: q.trim(), area: '' }, B = r.list.filter(x => x.k === 'b' && x.cm >= .5 && x.am >= .5).slice(0, 3), A = r.list.filter(x => !B.includes(x) && x.am >= .5).slice(0, 8), O = P.area ? r.list.filter(x => !B.includes(x) && !A.includes(x)).slice(0, 3) : [];
   sugs = [{ typed: true, name: P.name, place: P.area }, ...B.map(x => ({ ...x, own: true })), ...A, ...O];   // only a place whose name matches the society's counts as the building itself
   const row = (x, n) => `<li role="option"><button type="button" data-pk="${n}"><b>${esc(x.name)}</b><small>${esc([x.sub, x.g].filter(Boolean).join(', '))}</small></button></li>`, grp = s => `<li class="grp" role="presentation">${s}</li>`;
   u.innerHTML = grp(t('w_typed')) + `<li role="option"><button type="button" data-pk="0"><b>${esc(P.name)}</b><small>${esc(P.area || t('w_typedp'))}</small></button></li>`
@@ -242,11 +249,11 @@ document.addEventListener('click', async e => {
     try { const g = await gpick(x), T = sugs[0], f = $('[data-form=new]'); if (!g.name && T?.name) { f.querySelector('[name=name]').value = T.name; } fillG(g); $('#fdp').textContent = t('w_ggot'); f.querySelector('[name=builder]').focus(); pins(g.at); } catch { $('#fdp').textContent = t('gm_fail'); } return; }
   if (on('pk')) { const x = sugs[+d.pk], f = $('[data-form=new]'); if (!x || !f) return; const T = sugs[0], uniq = L => [...new Set(L.join(', ').split(', ').filter(Boolean))].join(', '), area = x.typed ? x.place : T.place ? uniq([T.place, x.g]) : uniq([x.name, x.sub, x.g]), mine = !x.own;
     pick = { name: mine ? T.name : x.name, place: (mine ? area : uniq([x.sub, x.g])).slice(0, 60), ...(x.typed ? {} : { spot: [+x.at[1].toFixed(5), +x.at[0].toFixed(5)] }) }; sessionStorage.setItem('pick', JSON.stringify(pick));
-    f.querySelector('[name=name]').value = pick.name; f.querySelector('[name=place]').value = pick.place; $('#fsug').hidden = true; $('[data-find]').setAttribute('aria-expanded', 'false'); $('#fdp').textContent = t(x.typed ? (x.place ? 'w_gotp' : 'w_got') : x.own ? 'w_gotb' : 'w_gota'); f.querySelector('[name=builder]').focus(); const A = x.typed ? sugs.filter(y => !y.typed && y.am >= .5 && y.at) : [], near = A[0] && A.filter(y => y.g === A[0].g).length * 2 >= A.length && A[0];   /* open the map on the typed area only when most matches sit in one place */ if (near && !pick.spot) { pick = { ...pick, spot: [+near.at[1].toFixed(5), +near.at[0].toFixed(5)] }; sessionStorage.setItem('pick', JSON.stringify(pick)); $('#fdp').textContent = t('w_gota'); } if (pick.spot) pins(); return; }
+    f.querySelector('[name=name]').value = pick.name; f.querySelector('[name=place]').value = pick.place; $('#fsug').hidden = true; $('[data-find]').setAttribute('aria-expanded', 'false'); $('#fdp').textContent = t(x.typed ? (x.place ? 'w_gotp' : 'w_got') : x.own ? 'w_gotb' : 'w_gota'); f.querySelector('[name=builder]').focus(); const A = x.typed ? sugs.filter(y => !y.typed && y.am >= .5 && y.at) : [], near = A[0] && A.filter(y => y.g === A[0].g).length * 2 >= A.length && A[0];   /* open the map on the typed area only when most matches sit in one place */ if (!x.typed && x.at) showFacts({ name: x.own ? x.name : '', address: [x.name, x.sub, x.g, x.pin].filter(Boolean).join(', '), area: x.sub, city: x.g, pin: x.pin || '', kind: '', at: [+x.at[1].toFixed(6), +x.at[0].toFixed(6)], url: '' }); if (near && !pick.spot) { pick = { ...pick, spot: [+near.at[1].toFixed(5), +near.at[0].toFixed(5)] }; sessionStorage.setItem('pick', JSON.stringify(pick)); $('#fdp').textContent = t('w_gota'); } if (pick.spot) pins(); return; }
   if (on('pinopen')) { b.remove(); return pins(); }
   if (on('here')) { const f = $('[data-form=new]'); if (!navigator.geolocation) { $('#fdp').textContent = t('w_locno'); return; } $('#fdp').textContent = t('w_locwait');
     return navigator.geolocation.getCurrentPosition(async g => { const at = [+g.coords.latitude.toFixed(5), +g.coords.longitude.toFixed(5)]; pick = { ...pick, spot: at }; sessionStorage.setItem('pick', JSON.stringify(pick)); pins(); $('#fdp').textContent = t('w_locok');
-      const w = (await gmaps()) ? '' : await where(at).catch(() => ''); if (w && f && !f.place.value) { f.place.value = w.slice(0, 60); pick.place = f.place.value; sessionStorage.setItem('pick', JSON.stringify(pick)); } },
+      if (!(await gmaps())) lookup(at).then(fillG).catch(() => {}); },
       () => { $('#fdp').textContent = t('w_locno'); }, { enableHighAccuracy: true, timeout: 15000, maximumAge: 60000 }); }
   if (on('goon')) { location.hash = 'practice'; }
   if (on('gdhide') || on('gdshow')) { const h = mem.get('gdhide', {}); h[key] = on('gdhide'); mem.set('gdhide', h); return draw(); }

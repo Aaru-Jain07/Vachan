@@ -90,7 +90,7 @@ def place(q):
             j = json.loads(r.read())
     except Exception:
         raise Bad(502, 'Place search is not answering')
-    keep = ('name', 'street', 'housenumber', 'district', 'locality', 'city', 'county', 'state', 'countrycode', 'osm_key', 'type', 'extent')
+    keep = ('name', 'street', 'housenumber', 'district', 'locality', 'city', 'county', 'state', 'postcode', 'countrycode', 'osm_key', 'type', 'extent')
     return {'features': [{'geometry': f.get('geometry'), 'properties': {k: f['properties'][k] for k in keep if k in f.get('properties', {})}} for f in j.get('features', [])][:12]}
 
 
@@ -107,7 +107,7 @@ def near(lat, lng):
             j = json.loads(r.read())
     except Exception:
         raise Bad(502, 'Place search is not answering')
-    keep = ('name', 'street', 'district', 'locality', 'city', 'county', 'state', 'countrycode')
+    keep = ('name', 'housenumber', 'street', 'district', 'locality', 'city', 'county', 'state', 'postcode', 'countrycode')
     return {'features': [{'properties': {k: f['properties'][k] for k in keep if k in f.get('properties', {})}} for f in j.get('features', [])][:1]}
 
 
