@@ -34,7 +34,7 @@ export function score(s, P) {
   let am = A.length ? hit(A, R) / A.length : 1;
   if (L) am = hit(L, R) === L.length ? Math.max(am, .9) : P.wide ? Math.min(am, .4) : am;   // "…, Malad": a Govind Nagar outside Malad is another Govind Nagar
   const inArea = am >= .5;   // a place with the society's name, but in another town, is probably another society
-  return { fit: (C.length ? 3 * hit(C, N) / C.length * (inArea ? 1 : .3) : 0) + (A.length ? 2 * hit(A, N) / A.length + am : 0) + hit([...C, ...A], R) * .1 + (A.length ? .3 * hit(words(P.area), N) / words(P.area).length : 0), am };   // the last part: 'Upper' in the name too breaks a tie
+  return { fit: (C.length ? 3 * hit(C, N) / C.length * (inArea ? 1 : .3) : 0) + (A.length ? 2 * hit(A, N) / A.length + am : 0) + hit([...C, ...A], R) * .1 + (A.length ? .3 * hit(words(P.area), N) / words(P.area).length : 0), am, cm: C.length ? hit(C, N) / C.length : 0 };   // the last part: 'Upper' in the name too breaks a tie
 }
 
 /** The searches to run: the name with its area, the area alone, each part of the area, and the area without words like Upper or East. */

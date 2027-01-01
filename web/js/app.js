@@ -188,7 +188,7 @@ const findIn = deb(async q => { const u = $('#fsug'), i = $('[data-find]'); if (
       + (G.length ? `<li class="grp" role="presentation">${t('w_gfrom')}</li>` + G.map((x, n) => `<li role="option"><button type="button" data-pk="${n + 1}"><b>${esc(x.name)}</b><small>${esc(x.sub)}</small></button></li>`).join('') : `<li class="mute">${t('w_gnone')}</li>`);
     u.hidden = false; i.setAttribute('aria-expanded', 'true'); return; }
   let r = { P: null, list: [] }; try { r = await find(q); } catch { /* the map search is down: what was typed still works */ } if (!$('#fsug') || $('[data-find]').value !== q) return;
-  const P = r.P || { name: q.trim(), area: '' }, B = r.list.filter(x => x.k === 'b' && x.fit >= 2.5 && x.am >= .5).slice(0, 3), A = r.list.filter(x => !B.includes(x) && x.am >= .5).slice(0, 6), O = P.area ? r.list.filter(x => !B.includes(x) && !A.includes(x)).slice(0, 3) : [];
+  const P = r.P || { name: q.trim(), area: '' }, B = r.list.filter(x => x.k === 'b' && x.cm >= .5 && x.am >= .5).slice(0, 3), A = r.list.filter(x => !B.includes(x) && x.am >= .5).slice(0, 6), O = P.area ? r.list.filter(x => !B.includes(x) && !A.includes(x)).slice(0, 3) : [];
   sugs = [{ typed: true, name: P.name, place: P.area }, ...B.map(x => ({ ...x, own: true })), ...A, ...O];   // only a place whose name matches the society's counts as the building itself
   const row = (x, n) => `<li role="option"><button type="button" data-pk="${n}"><b>${esc(x.name)}</b><small>${esc([x.sub, x.g].filter(Boolean).join(', '))}</small></button></li>`, grp = s => `<li class="grp" role="presentation">${s}</li>`;
   u.innerHTML = grp(t('w_typed')) + `<li role="option"><button type="button" data-pk="0"><b>${esc(P.name)}</b><small>${esc(P.area || t('w_typedp'))}</small></button></li>`
