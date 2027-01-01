@@ -2,6 +2,7 @@
 Practice buildings live on the visitor's own device: the page sends the whole book with each step and gets it back."""
 import hashlib
 import json
+import os
 import re
 import time
 
@@ -115,6 +116,9 @@ def route(method, p, d, ip):
         raise Bad(400, 'Send a form')
     if p == ['papers']:
         return {'papers': [{**x, 'terms': {k: {'v': v, 'clause': c} for k, (v, c) in x['terms'].items()}} for x in papers.PAPERS], 'cases': papers.CASES, 'spots': papers.SPOTS, 'tests': real.tests(), 'rule': papers.RULE, 'court': papers.COURT}
+    if p == ['config']:                                                       # the browser key for Google Maps, if the site has one (it is public by design; restrict it to this site in Google Cloud)
+        g = (os.environ.get('GOOGLE_MAPS_API_KEY') or os.environ.get('NEXT_PUBLIC_GOOGLE_MAPS_API_KEY') or '').strip()
+        return {'google': g or None}
     if p == ['health']:
         try:
             store()

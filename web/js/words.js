@@ -504,6 +504,23 @@ ai_2p|When you add photos instead of a PDF, the AI copies out the text word for 
 ai_3|Ask Vachan|Vachan से पूछिए|Vachan ला विचारा
 ai_3p|Questions by text or voice, in 8 languages, answered from the 2019 rules and your building's record. AI answers say so.|लिखकर या बोलकर सवाल, 8 भाषाओं में, 2019 के नियमों और आपकी बिल्डिंग के रिकॉर्ड से जवाब। AI के जवाब पर यह लिखा होता है।|लिहून किंवा बोलून प्रश्न, 8 भाषांमध्ये, 2019 च्या नियमांतून आणि तुमच्या इमारतीच्या नोंदीतून उत्तरे. AI च्या उत्तरावर तसे लिहिलेले असते.
 ai_no|Dates, delays, money owed and votes are worked out by fixed rules, never by the AI.|तारीख़ें, देरी, बाक़ी पैसे और वोट तय नियमों से गिने जाते हैं, AI से कभी नहीं।|तारखा, उशीर, बाकी पैसे आणि मते ठरलेल्या नियमांनी मोजली जातात, AI ने कधीच नाही.
+w_gfrom|From Google Maps|Google Maps से|Google Maps वरून
+w_gnone|Google Maps has nothing by that name. Pick the first row to keep what you typed, or use your location.|Google Maps पर इस नाम से कुछ नहीं मिला। लिखा हुआ रखने के लिए पहली पंक्ति चुनिए, या अपनी लोकेशन लीजिए।|Google Maps वर या नावाने काही सापडले नाही. लिहिलेले ठेवण्यासाठी पहिली ओळ निवडा, किंवा तुमचे लोकेशन वापरा.
+w_ggot|Filled in from Google Maps. It has no floors or flat count, so add those below.|Google Maps से भरा गया। उसमें मंज़िलें या फ़्लैटों की गिनती नहीं होती, वे नीचे भरिए।|Google Maps वरून भरले. त्यात मजले किंवा फ्लॅटची संख्या नसते, ती खाली भरा.
+w_gpinh|Is this your building? Tap it on the map to be sure|क्या यही आपकी बिल्डिंग है? पक्का करने के लिए नक़्शे पर दबाइए|हीच तुमची इमारत आहे का? खात्रीसाठी नकाशावर दाबा
+w_gtap|Address filled in from where you tapped. Google Maps has no name for that building, so your typed name stays.|आपने जहाँ दबाया, वहाँ का पता भर गया। Google Maps पर उस बिल्डिंग का नाम नहीं है, इसलिए आपका लिखा नाम रहेगा।|तुम्ही जिथे दाबले तिथला पत्ता भरला. Google Maps वर त्या इमारतीचे नाव नाही, म्हणून तुमचे लिहिलेले नाव राहील.
+w_gtapn|Filled in from the place you tapped on Google Maps.|Google Maps पर दबाई जगह से भरा गया।|Google Maps वर दाबलेल्या जागेवरून भरले.
+gm_h|What Google Maps has on it|Google Maps पर इसकी जानकारी|Google Maps वर याची माहिती
+gm_name|Name|नाम|नाव
+gm_addr|Full address|पूरा पता|पूर्ण पत्ता
+gm_area|Area|इलाक़ा|भाग
+gm_pin|PIN code|पिन कोड|पिन कोड
+gm_kind|Kind of place|जगह का प्रकार|ठिकाणाचा प्रकार
+gm_spot|Map point|नक़्शे पर जगह|नकाशावरील जागा
+gm_open|Open in Google Maps|Google Maps में खोलें|Google Maps मध्ये उघडा
+gm_none|Google Maps doesn't have floors, the number of flats, the builder or the year built. Fill those in below.|Google Maps में मंज़िलें, फ़्लैटों की गिनती, बिल्डर या बनने का साल नहीं होता। ये नीचे भरिए।|Google Maps मध्ये मजले, फ्लॅटची संख्या, बिल्डर किंवा बांधणीचे वर्ष नसते. हे खाली भरा.
+gm_load|Getting the details from Google Maps…|Google Maps से जानकारी ला रहे हैं…|Google Maps वरून माहिती आणत आहे…
+gm_fail|Google Maps didn't answer. Fill in the boxes below, or try again.|Google Maps ने जवाब नहीं दिया। नीचे के ख़ाने भरिए, या फिर कोशिश कीजिए।|Google Maps ने उत्तर दिले नाही. खालचे रकाने भरा, किंवा पुन्हा प्रयत्न करा.
 w_pinh|Now tap your exact building|अब अपनी असली बिल्डिंग दबाइए|आता तुमची नेमकी इमारत दाबा
 w_pinbtn|Tap your exact building on the map|नक़्शे पर अपनी असली बिल्डिंग दबाइए|नकाशावर तुमची नेमकी इमारत दाबा
 w_pinok|Pin moved onto the building you tapped. Your society's name stays as typed.|पिन आपकी दबाई बिल्डिंग पर आ गया। सोसाइटी का नाम वैसा ही रहा।|पिन तुम्ही दाबलेल्या इमारतीवर आला. सोसायटीचे नाव तसेच राहिले.

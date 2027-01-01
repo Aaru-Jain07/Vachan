@@ -82,3 +82,11 @@ No packages to install. On Vercel, add Upstash keys to save real buildings and a
 - Vachan is not legal advice.
 
 Team Mariners
+
+## Google Maps (optional)
+With a Google Maps key, "Find your building" lists Google Maps' own matches and fills in the name, full address, area, PIN code and map point. Tapping a building on the Google map fills in its address. Without a key, the open map (OpenStreetMap, Overture, Photon) is used as before.
+1. In Google Cloud, make a project and add a billing account (Google's free monthly usage only applies with billing on).
+2. Turn on: Maps JavaScript API, Places API (New) and Geocoding API.
+3. Make an API key. Restrict it to websites `https://vachan-lake.vercel.app/*` and to those three APIs.
+4. In Vercel, add it as the environment variable `GOOGLE_MAPS_API_KEY` and redeploy.
+Google Maps does not give floors, flat counts, the builder or the year built; people fill those in.
