@@ -475,6 +475,35 @@ w_got|Name filled in. Add the area in the box below.|नाम भर गया�
 w_gotp|Name and area filled in from what you typed. To put a pin on the map too, type again and pick your area from the list.|नाम और इलाक़ा आपके लिखे से भर गए। नक़्शे पर पिन भी चाहिए तो फिर लिखें और सूची से अपना इलाक़ा चुनें।|नाव आणि परिसर तुम्ही लिहिल्याप्रमाणे भरले. नकाशावर पिनही हवी असेल तर पुन्हा लिहा आणि यादीतून तुमचा परिसर निवडा.
 w_gota|Your society's name is kept, and the pin starts on that area. Tap your exact building on the map below.|आपकी सोसाइटी का नाम रखा गया, और पिन उस इलाक़े पर है। नीचे नक़्शे पर अपनी असली बिल्डिंग दबाइए।|तुमच्या सोसायटीचे नाव ठेवले, आणि पिन त्या भागावर आहे. खाली नकाशावर तुमची नेमकी इमारत दाबा.
 w_gotb|Filled in from the map, with a pin on the building.|नक़्शे से भरा गया, बिल्डिंग पर पिन के साथ।|नकाशावरून भरले, इमारतीवर पिनसह.
+w_loc|Use my location|मेरी लोकेशन लें|माझे लोकेशन वापरा
+w_locp|Stand at your building, press this, then tap your building on the map.|अपनी बिल्डिंग के पास खड़े होकर इसे दबाइए, फिर नक़्शे पर अपनी बिल्डिंग दबाइए।|तुमच्या इमारतीजवळ उभे राहून हे दाबा, मग नकाशावर तुमची इमारत दाबा.
+w_locwait|Finding where you are. Your phone may ask to share your location.|आप कहाँ हैं, यह देखा जा रहा है। फ़ोन लोकेशन देने की इजाज़त माँग सकता है।|तुम्ही कुठे आहात ते पाहत आहे. फोन लोकेशन देण्याची परवानगी मागू शकतो.
+w_locok|Map opened where you are. Tap your building on it. Only the spot is used, and nothing about you is saved.|नक़्शा वहीं खुला जहाँ आप हैं। उस पर अपनी बिल्डिंग दबाइए। सिर्फ़ जगह इस्तेमाल होती है, आपके बारे में कुछ सेव नहीं होता।|नकाशा तुम्ही जिथे आहात तिथे उघडला. त्यावर तुमची इमारत दाबा. फक्त जागा वापरली जाते, तुमच्याबद्दल काहीही सेव्ह होत नाही.
+w_locno|Location is off or was not allowed. Turn it on in your phone's settings, or type your area instead.|लोकेशन बंद है या इजाज़त नहीं मिली। फ़ोन की सेटिंग में चालू कीजिए, या अपना इलाक़ा लिखिए।|लोकेशन बंद आहे किंवा परवानगी मिळाली नाही. फोनच्या सेटिंगमध्ये चालू करा, किंवा तुमचा भाग लिहा.
+o_h|What you get once everything is filled in|सब भरने के बाद आपको क्या मिलता है|सगळे भरल्यावर तुम्हाला काय मिळते
+o_p|Each family, the committee and the builder see the same record, each from their own side.|हर परिवार, कमेटी और बिल्डर एक ही रिकॉर्ड देखते हैं, हर कोई अपनी तरफ़ से।|प्रत्येक कुटुंब, कमिटी आणि बिल्डर एकच नोंद पाहतात, प्रत्येकजण आपल्या बाजूने.
+o_1|Every promise, with its clause|हर वादा, उसकी धारा के साथ|प्रत्येक वचन, त्याच्या कलमासह
+o_1p|Rent, deposit, new flat size, handover date and penalty, each with the agreement's own words beside it.|किराया, डिपॉज़िट, नए फ़्लैट का आकार, सौंपने की तारीख़ और जुर्माना, हर एक के साथ अनुबंध के अपने शब्द।|भाडे, डिपॉझिट, नवीन फ्लॅटचा आकार, ताबा तारीख आणि दंड, प्रत्येकासोबत कराराचे स्वतःचे शब्द.
+o_2|How late it is|कितनी देर हो चुकी है|किती उशीर झाला आहे
+o_2p|Months past the promised date, and the penalty the agreement gives for that.|वादे की तारीख़ से कितने महीने ऊपर, और उसके लिए अनुबंध का जुर्माना।|वचन दिलेल्या तारखेपासून किती महिने, आणि त्यासाठी कराराचा दंड.
+o_3|What is owed, flat by flat|हर फ़्लैट का कितना बाक़ी|प्रत्येक फ्लॅटचे किती बाकी
+o_3p|Each month's rent marked came, part or not came by the family, with the total due, and interest where the agreement sets it.|हर महीने का किराया, परिवार ने आया, आधा या नहीं आया लिखा, कुल बाक़ी के साथ, और ब्याज जहाँ अनुबंध में तय हो।|प्रत्येक महिन्याचे भाडे, कुटुंबाने आले, अर्धे किंवा आले नाही असे लिहिलेले, एकूण बाकीसह, आणि व्याज जिथे करारात ठरले असेल.
+o_4|A letter to the builder|बिल्डर को पत्र|बिल्डरला पत्र
+o_4p|Ready to sign, naming the amounts, the delay and the clauses. You send it yourself.|दस्तख़त के लिए तैयार, रक़म, देरी और धाराओं के साथ। भेजते आप ख़ुद हैं।|सहीसाठी तयार, रक्कम, उशीर आणि कलमांसह. पाठवता तुम्ही स्वतः.
+o_5|An evidence file|सबूत की फ़ाइल|पुराव्याची फाइल
+o_5p|Every promise, payment and photo with dates, in a file you can print or save as PDF for a meeting, the registrar or a lawyer.|हर वादा, भुगतान और फ़ोटो तारीख़ों के साथ, एक फ़ाइल में जिसे मीटिंग, रजिस्ट्रार या वकील के लिए प्रिंट या PDF कर सकते हैं।|प्रत्येक वचन, पेमेंट आणि फोटो तारखांसह, एका फाइलमध्ये जी मीटिंग, रजिस्ट्रार किंवा वकिलासाठी प्रिंट किंवा PDF करता येते.
+o_6|Reminders and links|रिमाइंडर और लिंक|रिमाइंडर आणि लिंक
+o_6p|Rent dates in each family's phone calendar, and a private link for each flat and the builder.|हर परिवार के फ़ोन कैलेंडर में किराये की तारीख़ें, और हर फ़्लैट और बिल्डर के लिए अपना लिंक।|प्रत्येक कुटुंबाच्या फोन कॅलेंडरमध्ये भाड्याच्या तारखा, आणि प्रत्येक फ्लॅट व बिल्डरसाठी स्वतःची लिंक.
+o_see|See the dues worked out: Maruthi CHS|बाक़ी का हिसाब देखिए: मारुति CHS|बाकीचा हिशोब पाहा: मारुती CHS
+o_see2|See an agreement read: Sai Krupa CHS|पढ़ा गया अनुबंध देखिए: साई कृपा CHS|वाचलेला करार पाहा: साई कृपा CHS
+ai_h|Where the AI is used|AI कहाँ इस्तेमाल होता है|AI कुठे वापरले जाते
+ai_1|Reading the agreement|अनुबंध पढ़ना|करार वाचणे
+ai_1p|The AI and Vachan's own rules both read it. A promise is kept only if its exact words are found in the agreement, and a person checks each one.|AI और Vachan के अपने नियम, दोनों उसे पढ़ते हैं। वादा तभी रखा जाता है जब उसके शब्द अनुबंध में मिलें, और हर एक को इंसान जाँचता है।|AI आणि Vachan चे स्वतःचे नियम, दोघे तो वाचतात. वचन तेव्हाच ठेवले जाते जेव्हा त्याचे शब्द करारात सापडतात, आणि प्रत्येक एक माणूस तपासतो.
+ai_2|Photos of printed pages|छपे पन्नों की फ़ोटो|छापील पानांचे फोटो
+ai_2p|When you add photos instead of a PDF, the AI copies out the text word for word.|PDF की जगह फ़ोटो डालने पर AI पाठ को शब्दशः उतारता है।|PDF ऐवजी फोटो टाकल्यास AI मजकूर शब्दशः उतरवतो.
+ai_3|Ask Vachan|Vachan से पूछिए|Vachan ला विचारा
+ai_3p|Questions by text or voice, in 8 languages, answered from the 2019 rules and your building's record. AI answers say so.|लिखकर या बोलकर सवाल, 8 भाषाओं में, 2019 के नियमों और आपकी बिल्डिंग के रिकॉर्ड से जवाब। AI के जवाब पर यह लिखा होता है।|लिहून किंवा बोलून प्रश्न, 8 भाषांमध्ये, 2019 च्या नियमांतून आणि तुमच्या इमारतीच्या नोंदीतून उत्तरे. AI च्या उत्तरावर तसे लिहिलेले असते.
+ai_no|Dates, delays, money owed and votes are worked out by fixed rules, never by the AI.|तारीख़ें, देरी, बाक़ी पैसे और वोट तय नियमों से गिने जाते हैं, AI से कभी नहीं।|तारखा, उशीर, बाकी पैसे आणि मते ठरलेल्या नियमांनी मोजली जातात, AI ने कधीच नाही.
 w_pinh|Now tap your exact building|अब अपनी असली बिल्डिंग दबाइए|आता तुमची नेमकी इमारत दाबा
 w_pinbtn|Tap your exact building on the map|नक़्शे पर अपनी असली बिल्डिंग दबाइए|नकाशावर तुमची नेमकी इमारत दाबा
 w_pinok|Pin moved onto the building you tapped. Your society's name stays as typed.|पिन आपकी दबाई बिल्डिंग पर आ गया। सोसाइटी का नाम वैसा ही रहा।|पिन तुम्ही दाबलेल्या इमारतीवर आला. सोसायटीचे नाव तसेच राहिले.

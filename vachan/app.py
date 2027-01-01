@@ -93,6 +93,23 @@ def place(q):
     return {'features': [{'geometry': f.get('geometry'), 'properties': {k: f['properties'][k] for k in keep if k in f.get('properties', {})}} for f in j.get('features', [])][:12]}
 
 
+def near(lat, lng):
+    import urllib.request
+    try:
+        lat, lng = round(float(lat), 5), round(float(lng), 5)
+    except (TypeError, ValueError):
+        raise Bad(400, 'Send a spot')
+    if not (2 <= lat <= 40 and 60 <= lng <= 104):
+        raise Bad(400, 'That spot is outside India')
+    try:
+        with urllib.request.urlopen(urllib.request.Request(f'https://photon.komoot.io/reverse?lat={lat}&lon={lng}&limit=1', headers={'User-Agent': 'Vachan/1.0'}), timeout=8) as r:
+            j = json.loads(r.read())
+    except Exception:
+        raise Bad(502, 'Place search is not answering')
+    keep = ('name', 'street', 'district', 'locality', 'city', 'county', 'state', 'countrycode')
+    return {'features': [{'properties': {k: f['properties'][k] for k in keep if k in f.get('properties', {})}} for f in j.get('features', [])][:1]}
+
+
 def route(method, p, d, ip):
     if not isinstance(d, dict):
         raise Bad(400, 'Send a form')
@@ -108,6 +125,9 @@ def route(method, p, d, ip):
     if p == ['health', 'ai']:                                                 # which AI really answers now (no keys shown)
         limit(ip, 'aicheck', 12)
         return talk.works()
+    if p == ['where']:                                                        # the area at a spot, when the browser cannot reach the map's own search
+        limit(ip, 'place', 120)
+        return near(d.get('lat'), d.get('lng'))
     if p == ['place']:                                                        # place search when the browser cannot reach the map's own search
         limit(ip, 'place', 120)
         return place(str(d.get('q') or '')[:80])

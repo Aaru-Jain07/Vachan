@@ -64,3 +64,4 @@ ol.how{display:grid;gap:.45rem;margin:.6rem 0}ol.how li{display:flex;gap:.6rem;a
 .sugl .grp{font-size:.78rem;letter-spacing:.04em;text-transform:uppercase;color:var(--soft);padding:.55rem .8rem .15rem}
 
 .pinbox{margin-top:.8rem}.pinbox h3{font-size:1.05rem;margin:.2rem 0 .4rem}.pinbox .map{height:min(52vh,420px);border:1px solid var(--line);border-radius:8px}.pinbox .map.none{font:inherit;font-size:.95rem;height:auto;padding:1rem;background:var(--paper,#f6f3ec)}
+.locrow{margin:.5rem 0 0;display:flex;flex-wrap:wrap;gap:.5rem;align-items:center}.locrow .ic{width:1.05em;height:1.05em;margin-right:.3em;vertical-align:-.15em;fill:none;stroke:currentColor;stroke-width:1.6}.outs{list-style:none;padding:0;margin:.6rem 0;display:grid;gap:.55rem}.outs li{display:grid;gap:.1rem;padding:.55rem .8rem;border-left:3px solid var(--red,#9a2a2c);background:var(--paper,#f6f3ec)}.outs b{font-weight:600}.outs span{color:var(--ink)}#what h3{margin-top:1.2rem}

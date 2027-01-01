@@ -1,6 +1,6 @@
 // The front of the society's building. One window is one home: it lights up when the promises to that family are kept.
 import { t, esc } from './words.js';
-export const SIGN = { ok: 'M-5 0l3.5 4 7-8', ask: 'M-3-2.500a3 3 0 1 1 4.500 2.600c-1.300.8-1.500 1.200-1.500 2.400M0 5.500v.6', said: 'M-5-1h6M-5 3h4M3-1l2 2-2 2', red: 'M-4-4l8 8M4-4l-8 8', wait: 'M-4 0h8' };
+export const SIGN = { ok: 'M-5 0l3.5 4 7-8', ask: 'M-3-2.500a3 3 0 1 1 4.500 2.600c-1.300.8-1.500 1.200-1.500 2.400M0 5.500v.6', said: 'M-5-1h6M-5 3h4M3-1l2 2-2 2', red: 'M-4-4l8 8M4-4l-8 8', wait: 'M-4 0h8', pin: 'M0 7.500C-3.500 3-5 .5-5-2.500a5 5 0 0 1 10 0C5 .5 3.500 3 0 7.500zM0-4.500a2 2 0 1 0 .1 0' };
 export function front(F, { sel, w = 78, h = 74 } = {}) {
   const fl = [...new Set(F.map(f => f.floor))].sort((a, b) => b - a), per = Math.max(...fl.map(n => F.filter(f => f.floor === n).length)), W = Math.max(per * w, 220) + 56, top = 62, H = top + fl.length * h + 40; let o = '';
   const brick = (x, y, a, b, c) => `<rect x="${x}" y="${y}" width="${a}" height="${b}" class="${c}"/>`;
